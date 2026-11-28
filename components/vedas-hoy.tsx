@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { fechaDesdeISO, finPeriodoActual, proximoInicio, vedasData, type VedaData } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { MESES, unirLista, type Idioma } from "@/lib/i18n"
+import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
 // Días hacia adelante para "Próximas a iniciar".
 const HORIZONTE_DIAS = 30
@@ -83,7 +84,7 @@ const unicos = (valores: string[]) => [...new Set(valores.filter(Boolean))]
 
 function TarjetaVeda({ vedas, texto, tono }: Grupo & { tono: "activa" | "proxima" }) {
   const { idioma, ruta } = useIdioma()
-  const pesquerias = unicos(vedas.map((v) => v.pesqueria))
+  const pesquerias = unicos(vedas.map((v) => etiquetaPesqueria(idioma, v.pesqueria)))
   const especies = unicos(vedas.map((v) => v.nombreCientifico))
   return (
     <Link
@@ -94,7 +95,7 @@ function TarjetaVeda({ vedas, texto, tono }: Grupo & { tono: "activa" | "proxima
       }
     >
       <span className="truncate font-semibold text-gray-900 group-hover:text-teal-700">{unirLista(idioma, pesquerias)}</span>
-      <span className="truncate text-xs text-gray-500">{vedas[0].region}</span>
+      <span className="truncate text-xs text-gray-500">{etiquetaRegionVeda(idioma, vedas[0].region)}</span>
       {especies.length > 1 && (
         <span className="mt-1 line-clamp-2 text-xs text-gray-600" title={especies.join(", ")}>
           {especies.length} {TEXTOS[idioma].especies}: <span className="italic">{especies.join(", ")}</span>

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import type { VedaData } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaTipoVeda, etiquetaZona, fechaDiaMes, type Idioma } from "@/lib/i18n"
+import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
 const TEXTOS = {
   es: {
@@ -80,7 +81,7 @@ export function VedasList({ vedas }: VedasListProps) {
 
                   {/* Nombre y nombre científico */}
                   <div>
-                    <h3 className="text-base font-semibold leading-snug text-gray-900">{veda.pesqueria}</h3>
+                    <h3 className="text-base font-semibold leading-snug text-gray-900">{etiquetaPesqueria(idioma, veda.pesqueria)}</h3>
                     {veda.nombreCientifico && (
                       <p className="text-xs italic text-gray-500">{veda.nombreCientifico}</p>
                     )}
@@ -91,7 +92,7 @@ export function VedasList({ vedas }: VedasListProps) {
                     <div className="flex items-start gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
                       <span>
-                        {etiquetaZona(idioma, veda.zona)} · {veda.region} · {etiquetaTipoVeda(idioma, veda.tipoVeda)}
+                        {etiquetaZona(idioma, veda.zona)} · {etiquetaRegionVeda(idioma, veda.region)} · {etiquetaTipoVeda(idioma, veda.tipoVeda)}
                       </span>
                     </div>
                     <div className="flex items-start gap-1.5">

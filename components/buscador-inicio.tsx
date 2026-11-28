@@ -9,6 +9,8 @@ import { vedasData } from "@/lib/vedas-data"
 import { documents } from "@/lib/normativas-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaRegion, etiquetaTipoVeda, type Idioma } from "@/lib/i18n"
+import { etiquetaPesqueria, etiquetaRegionVeda, textosBusquedaVeda } from "@/lib/vedas-data.en"
+import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-data.en"
 
 // Minúsculas y sin acentos, para que "camaron" encuentre "Camarón".
 const normalizar = (texto: string) =>
@@ -97,23 +99,24 @@ export function BuscadorInicio() {
     const vedas: Resultado[] = []
     for (const v of vedasData) {
       if (vedas.length >= MAX_POR_GRUPO) break
-      if (vistas.has(v.pesqueria) || !coincide(v.pesqueria, v.nombreCientifico, v.region)) continue
+      if (vistas.has(v.pesqueria) || !coincide(...textosBusquedaVeda(idioma, v))) continue
       vistas.add(v.pesqueria)
       const regiones = vedasData.filter((o) => o.pesqueria === v.pesqueria).length
       vedas.push({
         clave: `v-${v.id}`,
-        titulo: v.pesqueria,
+        titulo: etiquetaPesqueria(idioma, v.pesqueria),
         detalle:
           regiones > 1
             ? `${regiones} ${t.nVedas} · ${etiquetaTipoVeda(idioma, v.tipoVeda)}`
-            : `${v.region} · ${etiquetaTipoVeda(idioma, v.tipoVeda)}`,
+            : `${etiquetaRegionVeda(idioma, v.region)} · ${etiquetaTipoVeda(idioma, v.tipoVeda)}`,
         href: `${ruta("/vedas")}?q=${encodeURIComponent(v.pesqueria)}`,
       })
     }
 
     const normas: Resultado[] = documents
-      .filter((d) => coincide(d.title, d.description, ...d.tags))
+      .filter((d) => coincide(...textosBusquedaDocumento(idioma, d)))
       .slice(0, MAX_POR_GRUPO)
+      .map((original) => documentoEnIdioma(idioma, original))
       .map((d) => ({
         clave: `d-${d.id}`,
         titulo: d.title,

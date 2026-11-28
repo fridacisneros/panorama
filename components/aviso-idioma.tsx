@@ -4,10 +4,18 @@ import { Languages } from "lucide-react"
 import { useIdioma } from "@/components/idioma-provider"
 import { cn } from "@/lib/utils"
 
-// En inglés sólo se traduce la interfaz: este aviso explica que los contenidos
-// (fichas de la CNP, vedas, normas) se muestran en el español de sus fuentes.
-// En español no se muestra.
-export function AvisoIdioma({ className }: { className?: string }) {
+// Aviso para quien lee en inglés: qué está traducido en cada sección y qué se
+// queda en el español de las fuentes oficiales. En español no se muestra.
+const AVISOS = {
+  fichas:
+    "Fishery profiles are shown in Spanish, as published in Mexico's National Fisheries Chart (Carta Nacional Pesquera).",
+  vedas:
+    "Species names and areas are translated for reference; the official closure notices in the Official Gazette of the Federation (DOF) are in Spanish.",
+  normativas:
+    "Titles are translated for reference; the laws, standards and plans themselves are official documents in Spanish.",
+}
+
+export function AvisoIdioma({ seccion, className }: { seccion: keyof typeof AVISOS; className?: string }) {
   const { idioma } = useIdioma()
   if (idioma !== "en") return null
   return (
@@ -18,10 +26,7 @@ export function AvisoIdioma({ className }: { className?: string }) {
       )}
     >
       <Languages className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      <span>
-        Fishery profiles, closure details and legal documents are shown in Spanish, as published by Mexico&apos;s
-        official sources (National Fisheries Chart and Official Gazette of the Federation).
-      </span>
+      <span>{AVISOS[seccion]}</span>
     </p>
   )
 }

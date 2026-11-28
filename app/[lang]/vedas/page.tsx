@@ -100,7 +100,7 @@ export default function VedasPage() {
       <div className="container mx-auto px-4 py-8">
         <PageHeader icon={Calendar} title={t.titulo} subtitle={t.subtitulo} />
 
-        <AvisoIdioma />
+        <AvisoIdioma seccion="vedas" />
 
         <VedasFilters vedas={vedasData} onFilter={setFilteredVedas} />
 

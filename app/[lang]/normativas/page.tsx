@@ -13,7 +13,9 @@ import { vedasData, type VedaData } from "@/lib/vedas-data"
 import { documents, CATEGORY_META, type DocumentItem, type LibraryCategory } from "@/lib/normativas-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { AvisoIdioma } from "@/components/aviso-idioma"
-import { CATEGORIAS_EN, fechaISO, type Idioma } from "@/lib/i18n"
+import { CATEGORIAS_EN, etiquetaTipoVeda, etiquetaZona, fechaISO, type Idioma } from "@/lib/i18n"
+import { textosBusquedaVeda } from "@/lib/vedas-data.en"
+import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-data.en"
 
 const TEXTOS = {
   es: {
@@ -75,23 +77,21 @@ export default function NormativasPage() {
 
   const filteredDocuments = useMemo(() => {
     return documents.filter((doc) => {
-      const matchesSearch =
-        doc.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        doc.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        doc.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase()))
+      const termino = searchTerm.toLowerCase()
+      const matchesSearch = textosBusquedaDocumento(idioma, doc).some((campo) => campo.toLowerCase().includes(termino))
       const matchesCategory = selectedCategory === "all" || doc.category === selectedCategory
       return matchesSearch && matchesCategory
     })
-  }, [searchTerm, selectedCategory])
+  }, [searchTerm, selectedCategory, idioma])
 
   const filteredVedas = useMemo<VedaData[]>(() => {
     const term = searchTerm.toLowerCase()
     return vedasData.filter((veda) =>
-      [veda.pesqueria, veda.nombreCientifico, veda.region, veda.zona, veda.tipoVeda].some((campo) =>
+      [...textosBusquedaVeda(idioma, veda), veda.zona, veda.tipoVeda, etiquetaZona(idioma, veda.zona), etiquetaTipoVeda(idioma, veda.tipoVeda)].some((campo) =>
         campo.toLowerCase().includes(term),
       ),
     )
-  }, [searchTerm])
+  }, [searchTerm, idioma])
 
   // Si la descarga falla, se abre el documento en el sitio oficial para no dejar
   // al usuario sin respuesta. Si el navegador bloquea la pestaña, se navega ahí.
@@ -135,7 +135,7 @@ export default function NormativasPage() {
           subtitle={t.subtitulo}
         />
 
-        <AvisoIdioma />
+        <AvisoIdioma seccion="normativas" />
 
         <FilterBar
           searchValue={searchTerm}
@@ -184,7 +184,7 @@ export default function NormativasPage() {
                   </Badge>
 
                   <h3 className="flex-1 text-base font-semibold leading-snug text-gray-900">
-                    {doc.title}
+                    {documentoEnIdioma(idioma, doc).title}
                   </h3>
 
                   <div className="mt-auto flex items-center justify-between gap-3">

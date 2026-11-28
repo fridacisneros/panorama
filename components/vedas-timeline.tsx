@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { type VedaData, isVedaActive } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { MESES_CORTOS, etiquetaTipoVeda, etiquetaZona, fechaDiaMes, type Idioma } from "@/lib/i18n"
+import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
 interface VedasTimelineProps {
   vedas: VedaData[]
@@ -107,8 +108,8 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
     const ordenar = (lista: VedaData[]) =>
       [...lista].sort(
         (a, b) =>
-          a.pesqueria.localeCompare(b.pesqueria, "es", { sensitivity: "base" }) ||
-          a.region.localeCompare(b.region, "es") ||
+          etiquetaPesqueria(idioma, a.pesqueria).localeCompare(etiquetaPesqueria(idioma, b.pesqueria), idioma, { sensitivity: "base" }) ||
+          etiquetaRegionVeda(idioma, a.region).localeCompare(etiquetaRegionVeda(idioma, b.region), idioma) ||
           a.nombreCientifico.localeCompare(b.nombreCientifico, "es"),
       )
     const continentales = vedas.filter((v) => v.zona === "Aguas continentales")
@@ -120,7 +121,7 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
     ]
       .filter((sec) => sec.vedas.length > 0)
       .map((sec) => ({ titulo: sec.titulo, filas: ordenar(sec.vedas).map((veda) => ({ veda, segs: segmentos(veda) })) }))
-  }, [vedas, t])
+  }, [vedas, t, idioma])
   const totalFilas = secciones.reduce((n, sec) => n + sec.filas.length, 0)
 
   const gridBg =
@@ -168,7 +169,7 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <h3 className="flex items-center text-lg font-bold text-gray-900">
                 <Fish className="mr-2 h-4 w-4 text-teal-600" />
-                {seleccion.pesqueria}
+                {etiquetaPesqueria(idioma, seleccion.pesqueria)}
               </h3>
               <Badge className={isVedaActive(seleccion) ? "bg-red-100 text-red-800" : "bg-gray-100 text-gray-700"}>
                 {isVedaActive(seleccion) ? t.activa : t.inactiva}
@@ -184,7 +185,7 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
                   </>
                 )}
                 <MapPin className="h-4 w-4 shrink-0 text-teal-600" />
-                <span>{seleccion.region} · {etiquetaZona(idioma, seleccion.zona)}</span>
+                <span>{etiquetaRegionVeda(idioma, seleccion.region)} · {etiquetaZona(idioma, seleccion.zona)}</span>
               </div>
               {seleccion.enlaceDOF && (
                 <a
@@ -252,8 +253,8 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
                               sel ? "bg-teal-100" : ""
                             }`}
                           >
-                            <div className="flex w-32 shrink-0 flex-col pr-2 sm:w-44" title={`${veda.pesqueria} · ${veda.region}`}>
-                              <span className="truncate text-xs font-medium text-gray-800 sm:text-sm">{veda.pesqueria}</span>
+                            <div className="flex w-32 shrink-0 flex-col pr-2 sm:w-44" title={`${etiquetaPesqueria(idioma, veda.pesqueria)} · ${etiquetaRegionVeda(idioma, veda.region)}`}>
+                              <span className="truncate text-xs font-medium text-gray-800 sm:text-sm">{etiquetaPesqueria(idioma, veda.pesqueria)}</span>
                               {veda.nombreCientifico && (
                                 <span className="truncate text-[10px] italic leading-tight text-gray-500 sm:text-xs">{veda.nombreCientifico}</span>
                               )}

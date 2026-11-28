@@ -8,6 +8,7 @@ import { FilterBar } from "@/components/filter-bar"
 import { type VedaData, isVedaActive } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaTipoVeda, etiquetaZona, unirLista, type Idioma } from "@/lib/i18n"
+import { etiquetaPesqueria, etiquetaRegionVeda, textosBusquedaVeda } from "@/lib/vedas-data.en"
 
 const TEXTOS = {
   es: {
@@ -80,11 +81,9 @@ export function VedasFilters({ vedas, onFilter }: VedasFiltersProps) {
 
     // Filtro por término de búsqueda
     if (searchTerm) {
-      filtered = filtered.filter(
-        (veda) =>
-          veda.pesqueria.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          veda.region.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          veda.nombreCientifico.toLowerCase().includes(searchTerm.toLowerCase()),
+      const termino = searchTerm.toLowerCase()
+      filtered = filtered.filter((veda) =>
+        textosBusquedaVeda(idioma, veda).some((campo) => campo.toLowerCase().includes(termino)),
       )
     }
 
@@ -107,7 +106,7 @@ export function VedasFilters({ vedas, onFilter }: VedasFiltersProps) {
     }
 
     onFilter(filtered)
-  }, [searchTerm, selectedEstado, selectedTipoVeda, selectedZona, idsSeleccionados, vedas, onFilter])
+  }, [searchTerm, selectedEstado, selectedTipoVeda, selectedZona, idsSeleccionados, vedas, onFilter, idioma])
 
   const quitarSeleccion = () => {
     setIdsSeleccionados(null)
@@ -117,8 +116,8 @@ export function VedasFilters({ vedas, onFilter }: VedasFiltersProps) {
   }
 
   const vedasSeleccionadas = idsSeleccionados ? vedas.filter((v) => idsSeleccionados.includes(v.id)) : []
-  const pesqueriasSeleccionadas = unirLista(idioma, [...new Set(vedasSeleccionadas.map((v) => v.pesqueria))])
-  const regionesSeleccionadas = [...new Set(vedasSeleccionadas.map((v) => v.region))].join(" · ")
+  const pesqueriasSeleccionadas = unirLista(idioma, [...new Set(vedasSeleccionadas.map((v) => etiquetaPesqueria(idioma, v.pesqueria)))])
+  const regionesSeleccionadas = [...new Set(vedasSeleccionadas.map((v) => etiquetaRegionVeda(idioma, v.region)))].join(" · ")
 
   const clearFilters = () => {
     quitarSeleccion()

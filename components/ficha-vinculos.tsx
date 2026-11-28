@@ -15,6 +15,8 @@ import { isVedaActive, type VedaData } from "@/lib/vedas-data"
 import { vinculosDe, type PlanVinculado } from "@/lib/vinculos-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { fechaDiaMes, type Idioma } from "@/lib/i18n"
+import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
+import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-data.en"
 
 const TEXTOS = {
   es: {
@@ -202,7 +204,8 @@ function SinDato({ children }: { children: React.ReactNode }) {
 }
 
 function EnlacesDocumentos({ docs }: { docs: PlanVinculado[] }) {
-  const t = TEXTOS[useIdioma().idioma]
+  const { idioma } = useIdioma()
+  const t = TEXTOS[idioma]
   return (
     <ul className="space-y-1.5">
       {docs.map((d) => (
@@ -218,7 +221,7 @@ function EnlacesDocumentos({ docs }: { docs: PlanVinculado[] }) {
             rel="noopener noreferrer"
             className="inline-flex items-start gap-1.5 text-sm font-medium text-teal-700 hover:underline"
           >
-            <span>{d.title}</span>
+            <span>{documentoEnIdioma(idioma, d).title}</span>
             <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
           {d.alcanceLocal && <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{d.alcanceLocal}</p>}
@@ -262,8 +265,8 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
                   return (
                     <li key={veda.id} className="text-sm">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="font-medium text-gray-800">{veda.pesqueria}</span>
-                        <span className="text-gray-500">· {veda.region}</span>
+                        <span className="font-medium text-gray-800">{etiquetaPesqueria(idioma, veda.pesqueria)}</span>
+                        <span className="text-gray-500">· {etiquetaRegionVeda(idioma, veda.region)}</span>
                         {activas && (
                           <span
                             className={cn(

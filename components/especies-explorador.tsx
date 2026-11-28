@@ -134,7 +134,7 @@ export function EspeciesExplorador({
           subtitle={t.subtitulo}
         />
 
-        <AvisoIdioma />
+        <AvisoIdioma seccion="fichas" />
 
         <FilterBar
           searchValue={searchTerm}

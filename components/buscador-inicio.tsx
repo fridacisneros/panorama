@@ -11,6 +11,7 @@ import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaRegion, etiquetaTipoVeda, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda, textosBusquedaVeda } from "@/lib/vedas-data.en"
 import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-data.en"
+import { especiesEnIdioma, textosBusquedaEspecie } from "@/lib/especies-data.en"
 
 // Minúsculas y sin acentos, para que "camaron" encuentre "Camarón".
 const normalizar = (texto: string) =>
@@ -84,8 +85,8 @@ export function BuscadorInicio() {
     const coincide = (...textos: (string | undefined)[]) =>
       textos.some((t) => t && normalizar(t).includes(termino))
 
-    const pesquerias: Resultado[] = especies
-      .filter((e) => coincide(e.nombre, e.nombreCientifico))
+    const pesquerias: Resultado[] = especiesEnIdioma(idioma)
+      .filter((e) => coincide(...textosBusquedaEspecie(idioma, e)))
       .slice(0, MAX_POR_GRUPO)
       .map((e) => ({
         clave: `e-${e.id}`,

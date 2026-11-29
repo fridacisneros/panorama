@@ -16,7 +16,8 @@ import { vinculosDe, type PlanVinculado } from "@/lib/vinculos-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { fechaDiaMes, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
-import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-data.en"
+import { documentoEnIdioma } from "@/lib/normativas-data.en"
+import { notaVinculo } from "@/lib/vinculos-data.en"
 
 const TEXTOS = {
   es: {
@@ -224,8 +225,8 @@ function EnlacesDocumentos({ docs }: { docs: PlanVinculado[] }) {
             <span>{documentoEnIdioma(idioma, d).title}</span>
             <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
-          {d.alcanceLocal && <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{d.alcanceLocal}</p>}
-          {d.nota && <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{d.nota}</p>}
+          {d.alcanceLocal && <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{notaVinculo(idioma, d.alcanceLocal)}</p>}
+          {d.nota && <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{notaVinculo(idioma, d.nota)}</p>}
         </li>
       ))}
     </ul>

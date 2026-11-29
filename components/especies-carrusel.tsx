@@ -16,6 +16,7 @@ import { EspecieImagen } from "@/components/especie-imagen"
 import { especies } from "@/lib/especies-data"
 import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaRegion } from "@/lib/i18n"
+import { especieEnIdioma } from "@/lib/especies-data.en"
 
 // Especies destacadas (más consultadas / de mayor relevancia comercial), de los
 // dos litorales. Se intercalan Golfo y Caribe con Pacífico para que el carrusel
@@ -90,13 +91,13 @@ export function EspeciesCarrusel() {
                 <div className="aspect-square w-full overflow-hidden bg-white">
                   <EspecieImagen
                     id={especie.id}
-                    nombre={especie.nombre}
+                    nombre={especieEnIdioma(idioma, especie).nombre}
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-2.5">
                   <h3 className="truncate text-sm font-bold leading-tight text-gray-900 transition-colors group-hover:text-teal-700">
-                    {especie.nombre}
+                    {especieEnIdioma(idioma, especie).nombre}
                   </h3>
                   <div className="mt-1 flex items-center text-[11px] text-gray-600">
                     <MapPin className="mr-1 h-3 w-3 flex-shrink-0 text-teal-600" />

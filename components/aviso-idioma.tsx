@@ -8,7 +8,9 @@ import { cn } from "@/lib/utils"
 // queda en el español de las fuentes oficiales. En español no se muestra.
 const AVISOS = {
   fichas:
-    "Fishery profiles are shown in Spanish, as published in Mexico's National Fisheries Chart (Carta Nacional Pesquera).",
+    "This fishery profile has not been translated yet and is shown in Spanish, as published in Mexico's National Fisheries Chart (Carta Nacional Pesquera).",
+  fichaTraducida:
+    "This fishery profile is translated for reference from Mexico's National Fisheries Chart (Carta Nacional Pesquera); the official text is in Spanish.",
   vedas:
     "Species names and areas are translated for reference; the official closure notices in the Official Gazette of the Federation (DOF) are in Spanish.",
   normativas:

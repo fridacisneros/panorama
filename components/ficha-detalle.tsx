@@ -215,7 +215,7 @@ const useTextos = () => TEXTOS[useIdioma().idioma]
 
 // Textos de relleno de la CNP que no aportan contenido por sí solos.
 const esRelleno = (texto: string) =>
-  /^(—|-|sin información\.?|por desarrollar\.?|no aplica\.?|en proceso( de \p{L}+)?\.?)$/iu.test(texto.trim())
+  /^(—|-|sin información\.?|por desarrollar\.?|no aplica\.?|en proceso( de \p{L}+)?\.?|no information\.?|to be developed\.?|not applicable\.?|in progress\.?)$/iu.test(texto.trim())
 
 export function FichaDetalle({ especie }: { especie: Especie }) {
   const { idioma } = useIdioma()
@@ -1153,7 +1153,7 @@ function Recomendaciones({ ficha }: { ficha: Ficha }) {
           {ficha.recomendaciones.map((row, i) => {
             // "Sin información", "Sin avance", "Sin datos" (o vacío) se consideran sin avance; el resto, con avance
             const conAvance =
-              Boolean(row.avance.trim()) && !/^sin\s+(informaci[oó]n|avance|dato)/i.test(row.avance.trim())
+              Boolean(row.avance.trim()) && !/^(sin\s+(informaci[oó]n|avance|dato)|no\s+(information|progress|data))/i.test(row.avance.trim())
             return (
               <li key={i} className="flex gap-4 px-4 py-4 transition-colors hover:bg-teal-50/40">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-sm font-bold tabular-nums text-teal-700">

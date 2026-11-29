@@ -22,6 +22,7 @@ import { siteName } from "@/lib/site"
 import { useIdioma } from "@/components/idioma-provider"
 import { AvisoIdioma } from "@/components/aviso-idioma"
 import { etiquetaRegion, type Idioma } from "@/lib/i18n"
+import { especiesEnIdioma, fichaTraducida, textosBusquedaEspecie } from "@/lib/especies-data.en"
 
 const toArray = <T,>(value: T | T[]): T[] => (Array.isArray(value) ? value : [value])
 
@@ -78,6 +79,7 @@ export function EspeciesExplorador({
 }) {
   const { idioma, ruta } = useIdioma()
   const t = TEXTOS[idioma]
+  const lista = especiesEnIdioma(idioma)
   const [searchTerm, setSearchTerm] = useState("")
   const [statusFilter, setStatusFilter] = useState("todos")
   const [regionFilter, setRegionFilter] = useState(regionInicial ?? "todas")
@@ -88,18 +90,17 @@ export function EspeciesExplorador({
 
   const filteredEspecies = useMemo(
     () =>
-      especies.filter((especie) => {
+      lista.filter((especie) => {
         const statusColors = especie.statusColor ? toArray(especie.statusColor) : []
         const term = searchTerm.toLowerCase()
-        const matchesSearch =
-          especie.nombre.toLowerCase().includes(term) ||
-          (especie.nombreCientifico?.toLowerCase().includes(term) ?? false) ||
-          (especie.zona?.toLowerCase().includes(term) ?? false)
+        const matchesSearch = textosBusquedaEspecie(idioma, especie).some((campo) =>
+          campo.toLowerCase().includes(term),
+        )
         const matchesStatus = statusFilter === "todos" || statusColors.includes(statusFilter)
         const matchesRegion = regionFilter === "todas" || especie.region === regionFilter
         return matchesSearch && matchesStatus && matchesRegion
       }),
-    [searchTerm, statusFilter, regionFilter],
+    [lista, idioma, searchTerm, statusFilter, regionFilter],
   )
 
   // Agrupa la lista por región para mostrar encabezados.
@@ -113,7 +114,7 @@ export function EspeciesExplorador({
     return [...groups.entries()]
   }, [filteredEspecies])
 
-  const selected = especies.find((e) => e.id === selectedId) ?? filteredEspecies[0] ?? especies[0]
+  const selected = lista.find((e) => e.id === selectedId) ?? filteredEspecies[0] ?? lista[0]
 
   // Cambia de ficha sin recargar y deja en la barra de direcciones la ruta propia
   // de la pesquería (/especies/{id}), que se puede compartir o recargar.
@@ -121,7 +122,7 @@ export function EspeciesExplorador({
     setSelectedId(id)
     setDetailOpenMobile(true)
     window.history.replaceState(null, "", ruta(`/especies/${encodeURIComponent(id)}`))
-    const nombre = especies.find((e) => e.id === id)?.nombre
+    const nombre = lista.find((e) => e.id === id)?.nombre
     if (nombre) document.title = `${nombre} · ${siteName}`
   }
 
@@ -134,7 +135,7 @@ export function EspeciesExplorador({
           subtitle={t.subtitulo}
         />
 
-        <AvisoIdioma seccion="fichas" />
+        <AvisoIdioma seccion={selected && fichaTraducida(selected.id) ? "fichaTraducida" : "fichas"} />
 
         <FilterBar
           searchValue={searchTerm}

@@ -4,6 +4,7 @@ import { EspeciesExplorador } from "@/components/especies-explorador"
 import { especies } from "@/lib/especies-data"
 import { metadataSeccion, siteName } from "@/lib/site"
 import { IDIOMAS, esIdioma, etiquetaRegion, type Idioma } from "@/lib/i18n"
+import { especieEnIdioma, fichaTraducida } from "@/lib/especies-data.en"
 
 // Ruta propia de cada pesquería, generada en el servidor al compilar: el HTML ya
 // incluye su ficha, así que se puede compartir y la indexan los buscadores.
@@ -25,17 +26,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, especie: id } = await params
   const idioma: Idioma = esIdioma(lang) ? lang : "es"
-  const especie = buscarEspecie(id)
-  if (!especie) return {}
+  const original = buscarEspecie(id)
+  if (!original) return {}
+  const especie = especieEnIdioma(idioma, original)
 
-  // Las fichas están en español: en inglés la descripción es genérica.
+  // En inglés, si la ficha aún no está traducida, la descripción es genérica.
   const descripcion =
-    idioma === "en"
+    idioma === "en" && !fichaTraducida(especie.id)
       ? `${especie.nombre} fishery (${etiquetaRegion("en", especie.region)}): profile from Mexico's National Fisheries Chart, with status, catch, closures and regulations.`
       : recortar(
           especie.ficha?.generalidades?.descripcion?.[0] ??
             especie.descripcion ??
-            `Pesquería de ${especie.nombre} (${especie.region}) según la Carta Nacional Pesquera.`,
+            (idioma === "en"
+              ? `${especie.nombre} fishery (${etiquetaRegion("en", especie.region)}) from Mexico's National Fisheries Chart.`
+              : `Pesquería de ${especie.nombre} (${especie.region}) según la Carta Nacional Pesquera.`),
         )
 
   return {

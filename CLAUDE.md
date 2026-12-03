@@ -87,7 +87,7 @@ Keep `loading.tsx` files out of routes that can `notFound()`: a `loading.tsx` ab
 
 ### Components
 
-`components/ui/` is generated shadcn/ui (see `components.json`) — treat as vendored primitives. App-specific components live directly under `components/`: `navbar`, `footer`, `page-header`, `filter-bar`, `especie-imagen` (photo from `public/images/especies/{id}.jpg` with icon fallback), `buscador-inicio`, `vedas-hoy`, `especies-carrusel`, `especies-explorador`, `ficha-detalle`, `vedas-filters`, `vedas-timeline`, `vedas-list`, `idioma-provider`, `selector-idioma`, `selector-tema`, `aviso-idioma`, `pantalla-carga`, `formulario-contacto`. `normativas-carrusel` and `panorama-graficas` (the old "El panorama en cifras" home charts) exist but aren't used by any page.
+`components/ui/` is generated shadcn/ui (see `components.json`) — treat as vendored primitives. App-specific components live directly under `components/`: `navbar`, `footer`, `page-header`, `filter-bar`, `especie-imagen` (photo from `public/images/especies/{id}.jpg` with icon fallback), `buscador-inicio`, `vedas-hoy`, `especies-carrusel`, `especies-explorador`, `ficha-detalle`, `vedas-filters`, `vedas-timeline`, `vedas-list`, `idioma-provider`, `selector-idioma`, `selector-tema`, `aviso-idioma`, `pantalla-carga`, `formulario-contacto`.
 
 ### Leftovers from the old Postgres version
 

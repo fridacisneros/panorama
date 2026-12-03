@@ -26,7 +26,7 @@ const WAVE_PATH =
 // Textos de la portada por idioma.
 const TEXTOS = {
   es: {
-    lema: "Vedas, pesquerías y normas de pesca de México, en un solo lugar",
+    lema: "Vedas, pesquerías y normas de pesca de México",
     acciones: {
       vedas: { titulo: "Vedas", texto: "Consulta cuándo y dónde no se puede pescar cada especie.", cifra: "vedas" },
       especies: { titulo: "Pesquerías", texto: "Estado, capturas, artes de pesca y regulación de cada pesquería.", cifra: "pesquerías" },
@@ -70,7 +70,7 @@ const TEXTOS = {
       "Series de producción, valor y captura por estado a partir de los anuarios estadísticos de pesca, para ver cómo ha cambiado cada pesquería.",
   },
   en: {
-    lema: "Mexico's fishing closures, fisheries and regulations in one place",
+    lema: "Mexico's fishing closures, fisheries and regulations",
     acciones: {
       vedas: { titulo: "Closures", texto: "See when and where each species can't be fished.", cifra: "closures" },
       especies: { titulo: "Fisheries", texto: "Status, catch, fishing gear and regulation of each fishery.", cifra: "fisheries" },

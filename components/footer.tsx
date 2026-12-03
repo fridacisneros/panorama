@@ -10,7 +10,7 @@ const enlaces = [
   { name: { es: "Pesquerías", en: "Fisheries" }, href: "/especies", icon: Fish },
   { name: { es: "Vedas", en: "Closures" }, href: "/vedas", icon: Calendar },
   { name: { es: "Normativas", en: "Regulations" }, href: "/normativas", icon: FileText },
-  { name: { es: "Contacto", en: "Contact" }, href: "/contacto", icon: Mail },
+  { name: { es: "Contacto", en: "Contact" }, href: "/contacto", icon: Mail, destacado: true },
 ]
 
 const TEXTOS: Record<
@@ -18,19 +18,19 @@ const TEXTOS: Record<
   { lema: string; avisoTitulo: string; avisoAntes: string; dof: string; avisoDespues: string; derechos: string }
 > = {
   es: {
-    lema: "Vedas, pesquerías y normas de pesca de México, en un solo lugar.",
+    lema: "Vedas, pesquerías y normas de pesca de México.",
     avisoTitulo: "Aviso legal:",
     avisoAntes:
-      "Panorama Pesquero es un sitio de carácter informativo y no oficial. La información sobre vedas y normativas puede estar desactualizada o contener errores. La única fuente con validez legal es el",
+      "Panorama Pesquero es un sitio de carácter informativo y no oficial. La única fuente con validez legal es el",
     dof: "Diario Oficial de la Federación (DOF)",
     avisoDespues: ". Antes de realizar cualquier actividad pesquera, verifica las disposiciones vigentes.",
     derechos: "Panorama Pesquero. Sistema de consulta en pesca sustentable.",
   },
   en: {
-    lema: "Mexico's fishing closures, fisheries and regulations in one place.",
+    lema: "Mexico's fishing closures, fisheries and regulations.",
     avisoTitulo: "Legal notice:",
     avisoAntes:
-      "Panorama Pesquero is an informational, unofficial website. Information on closures and regulations may be out of date or contain errors. The only legally valid source is the",
+      "Panorama Pesquero is an informational, unofficial website. The only legally valid source is the",
     dof: "Official Gazette of the Federation (DOF)",
     avisoDespues: ". Before any fishing activity, check the regulations currently in force.",
     derechos: "Panorama Pesquero. A reference system for sustainable fishing.",
@@ -59,16 +59,28 @@ export function Footer() {
           </p>
 
           {/* Enlaces en fila */}
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-6">
-            {enlaces.map((item) => (
-              <Link
-                key={item.href}
-                href={ruta(item.href)}
-                className="text-gray-400 hover:text-teal-400 transition-colors text-sm"
-              >
-                {item.name[idioma]}
-              </Link>
-            ))}
+          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-6">
+            {enlaces.map((item) =>
+              item.destacado ? (
+                // Contacto resaltado como botón para que se note más que el resto.
+                <Link
+                  key={item.href}
+                  href={ruta(item.href)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/60 bg-teal-400/10 px-3 py-1 text-sm font-medium text-teal-300 transition-colors hover:bg-teal-400 hover:text-gray-900"
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.name[idioma]}
+                </Link>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={ruta(item.href)}
+                  className="text-gray-400 hover:text-teal-400 transition-colors text-sm"
+                >
+                  {item.name[idioma]}
+                </Link>
+              ),
+            )}
           </nav>
 
           {/* Aviso legal */}

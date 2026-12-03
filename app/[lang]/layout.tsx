@@ -25,15 +25,15 @@ const TEXTOS: Record<Idioma, { titulo: string; descripcion: string; corta: strin
   es: {
     titulo: `${siteName} — Vedas, pesquerías y normas de pesca de México`,
     descripcion:
-      "Vedas, pesquerías y normas de pesca de México, en un solo lugar: consulta la Carta Nacional Pesquera, las vedas vigentes y las normas oficiales.",
-    corta: "Vedas, pesquerías y normas de pesca de México, en un solo lugar.",
+      "Vedas, pesquerías y normas de pesca de México: consulta la Carta Nacional Pesquera, las vedas vigentes y las normas oficiales.",
+    corta: "Vedas, pesquerías y normas de pesca de México.",
     keywords: ["pesca", "pesquerías", "vedas", "normativas", "Carta Nacional Pesquera", "legislación pesquera", "Panorama Pesquero", "México"],
   },
   en: {
     titulo: `${siteName} — Mexico's fishing closures, fisheries and regulations`,
     descripcion:
-      "Mexico's fishing closures, fisheries and regulations in one place: explore the National Fisheries Chart, current closures and official standards.",
-    corta: "Mexico's fishing closures, fisheries and regulations in one place.",
+      "Mexico's fishing closures, fisheries and regulations: explore the National Fisheries Chart, current closures and official standards.",
+    corta: "Mexico's fishing closures, fisheries and regulations.",
     keywords: ["fishing", "fisheries", "fishing closures", "regulations", "National Fisheries Chart", "fisheries law", "Panorama Pesquero", "Mexico"],
   },
 }

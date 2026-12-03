@@ -3,7 +3,7 @@ import { sql } from "@/lib/db"
 import { CORREO_REGEX, LIMITES, MOTIVOS, TIEMPO_MINIMO_MS, type Motivo } from "@/lib/contacto"
 import { esIdioma } from "@/lib/i18n"
 
-// Guarda en Neon (tabla mensajes_contacto, ver db/contacto.sql) los mensajes del
+// Guarda en Neon (tabla mensajes_contacto, ver db/migraciones/) los mensajes del
 // formulario de /contacto. No envía correos: los mensajes se leen en la base de datos.
 export async function POST(request: Request) {
   let datos: Record<string, unknown>

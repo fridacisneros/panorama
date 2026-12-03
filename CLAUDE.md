@@ -13,6 +13,7 @@ pnpm dev            # dev server at http://localhost:3000
 pnpm build          # production build
 pnpm start          # serve production build
 npx tsc --noEmit    # type check
+pnpm migrar         # apply pending DB migrations (needs DATABASE_URL; normally the Vercel production build does it)
 ```
 
 There is **no test suite** — no test runner is configured. ESLint is **not configured** either (`pnpm lint` / `next lint` would prompt to set it up).
@@ -20,6 +21,12 @@ There is **no test suite** — no test runner is configured. ESLint is **not con
 ## Git conventions
 
 **Never add a `Co-Authored-By` trailer (or any co-author line) to commits.** Commit messages should contain only the message itself, with no co-author attribution.
+
+## Database migrations
+
+Schema changes for the Neon database go in `db/migraciones/NNNN_descripcion.sql` (4-digit prefix, applied in order). `scripts/migrar.mjs` applies the pending ones, each in its own transaction, and records them with a SHA-256 checksum in the `_migraciones` table; it refuses to run if an already-applied file was edited, so **never edit an applied migration — add a new one**. It takes a session advisory lock, so it connects through Neon's **direct** endpoint (it strips `-pooler` from the host of `DATABASE_URL`).
+
+Vercel runs it: `vercel.json` sets `buildCommand` to `pnpm migrar && pnpm build`, so migrations are applied before each **production** build and a failed migration blocks the deploy. In preview deployments (which share the production database) the script exits without doing anything; local `pnpm build` doesn't run it. Instant rollbacks in Vercel don't undo migrations, so keep them backward-compatible with the code currently in production (add columns/tables first, remove them in a later deploy).
 
 ## Build caveats
 
@@ -54,7 +61,7 @@ Home-page counts are computed from these arrays (`especies.length`, etc.), not h
 
 ### API routes (`app/api/`)
 
-- `contacto/route.ts` — POST from the `/contacto` form (`components/formulario-contacto.tsx`); validates with the shared rules in `lib/contacto.ts`, drops bots silently (hidden honeypot field `sitio` + minimum time since the form was shown) and inserts into the `mensajes_contacto` table via `lib/db.ts` (`@neondatabase/serverless`). Schema in `db/contacto.sql` (run once in Neon's SQL editor). No email is sent; messages are read in Neon.
+- `contacto/route.ts` — POST from the `/contacto` form (`components/formulario-contacto.tsx`); validates with the shared rules in `lib/contacto.ts`, drops bots silently (hidden honeypot field `sitio` + minimum time since the form was shown) and inserts into the `mensajes_contacto` table via `lib/db.ts` (`@neondatabase/serverless`). Schema lives in migrations (see "Database migrations"). No email is sent; messages are read in Neon.
 - `download/route.ts` — Streams a PDF from an allow-listed official host (`dof.gob.mx`, `gob.mx`, `diputados.gob.mx`, `conapesca.gob.mx`, https only) to avoid acting as an open proxy (SSRF). Keep new hosts in `ALLOWED_HOSTS`.
 
 ### Languages (`app/[lang]/`, `lib/i18n.ts`)

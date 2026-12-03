@@ -1,5 +1,4 @@
 -- Tabla de mensajes del formulario de contacto (/contacto).
--- Ejecutar una vez en el SQL Editor de Neon (o con psql "$DATABASE_URL" -f db/contacto.sql).
 CREATE TABLE IF NOT EXISTS mensajes_contacto (
   id         BIGSERIAL PRIMARY KEY,
   nombre     TEXT        NOT NULL CHECK (char_length(nombre) BETWEEN 2 AND 100),

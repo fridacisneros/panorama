@@ -526,7 +526,7 @@ function GraficaEstados({ grafica }: { grafica: GraficaCapturaEstados }) {
                 />
               )}
               <Tooltip
-                formatter={(value: number, name: string) => [`${value.toLocaleString()} ${unidadDe(name)}`, name]}
+                formatter={(value, name) => [`${Number(value).toLocaleString()} ${unidadDe(String(name))}`, String(name)]}
                 labelFormatter={(label) => `${t.año}: ${label}`}
               />
               {grafica.series.length > 1 && <Legend />}
@@ -610,8 +610,8 @@ function FrecuenciaTallasCard({ grafica }: { grafica: GraficaFrecuenciaTallas })
                       />
                       <Tooltip
                         cursor={{ fill: "rgba(13, 148, 136, 0.08)" }}
-                        formatter={(value: number) => [`${value}${t.organismos}`, panel.estado]}
-                        labelFormatter={(label: number) => t.rango(label, label + grafica.anchoBin, unidad)}
+                        formatter={(value) => [`${value}${t.organismos}`, panel.estado]}
+                        labelFormatter={(label) => t.rango(Number(label), Number(label) + grafica.anchoBin, unidad)}
                       />
                       <Bar dataKey="porcentaje" fill="#0d9488" radius={[2, 2, 0, 0]} isAnimationActive={false}>
                         {/* Se etiqueta sólo el intervalo modal: una cifra por panel, no una por barra. */}
@@ -841,8 +841,8 @@ function Indicadores({ ficha }: { ficha: Ficha }) {
                   <XAxis dataKey="año" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 12 }} label={{ value: t.toneladas, angle: -90, position: "insideLeft" }} />
                   <Tooltip
-                    formatter={(value: number, name: string) => [
-                      `${value.toLocaleString()} ${name === "captura" ? "ton" : "MXN"}`,
+                    formatter={(value, name) => [
+                      `${Number(value).toLocaleString()} ${name === "captura" ? "ton" : "MXN"}`,
                       name === "captura" ? t.captura : t.valor,
                     ]}
                     labelFormatter={(label) => `${t.año}: ${label}`}

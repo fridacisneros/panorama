@@ -1,6 +1,6 @@
 // Idiomas del sitio. El español es el predeterminado y vive en las rutas sin
 // prefijo (/especies, /vedas…); el inglés, bajo /en (/en/especies…). Por dentro
-// todas las páginas están en app/[lang]/ y middleware.ts reescribe las rutas sin
+// todas las páginas están en app/[lang]/ y proxy.ts reescribe las rutas sin
 // prefijo a /es/….
 //
 // Sólo se traduce la interfaz: los contenidos (fichas de la CNP, vedas, normas)

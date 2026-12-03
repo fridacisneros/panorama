@@ -10,11 +10,11 @@ import { Navbar } from "@/components/navbar"
 import { ThemeProvider } from "@/components/theme-provider"
 import { IdiomaProvider } from "@/components/idioma-provider"
 import { IDIOMAS, LOCALE_OG, esIdioma, rutaLocal, type Idioma } from "@/lib/i18n"
-import { alternos, siteName, siteUrl } from "@/lib/site"
+import { alternos, imagenCompartir, siteName, siteUrl } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"] })
 
-// Layout raíz por idioma (/es se sirve sin prefijo; ver middleware.ts).
+// Layout raíz por idioma (/es se sirve sin prefijo; ver proxy.ts).
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -55,8 +55,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName,
       locale: LOCALE_OG[idioma],
       type: "website",
+      images: imagenCompartir,
     },
-    twitter: { card: "summary_large_image", title: t.titulo, description: t.corta },
+    twitter: { card: "summary_large_image", title: t.titulo, description: t.corta, images: imagenCompartir },
   }
 }
 

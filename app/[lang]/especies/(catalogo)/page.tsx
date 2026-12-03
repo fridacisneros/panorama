@@ -2,7 +2,7 @@ import { EspeciesExplorador } from "@/components/especies-explorador"
 import { especies } from "@/lib/especies-data"
 
 // Catálogo de pesquerías. Cada ficha tiene su propia ruta (/especies/{id});
-// los enlaces antiguos con ?id= los redirige middleware.ts.
+// los enlaces antiguos con ?id= los redirige proxy.ts.
 export default async function EspeciesPage({
   searchParams,
 }: {

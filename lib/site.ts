@@ -11,6 +11,13 @@ export const siteUrl = (
   (process.env.NODE_ENV === "production" ? "https://panoramapesca.org" : "http://localhost:3000")
 ).replace(/\/+$/, "")
 
+// Imagen al compartir (app/opengraph-image.tsx). Ese archivo queda fuera del layout
+// raíz (app/[lang]/layout.tsx) y Next 16 no la añade por sí solo a las páginas de
+// [lang], así que se enlaza explícitamente en openGraph y twitter.
+export const imagenCompartir = [
+  { url: "/opengraph-image", width: 1200, height: 630, type: "image/png", alt: siteName },
+]
+
 // Enlaces canónico y alternos (hreflang) de `path` ("/vedas") en cada idioma.
 export function alternos(idioma: Idioma, path: string) {
   return {
@@ -47,11 +54,13 @@ export function metadataSeccion({
       siteName,
       locale: LOCALE_OG[idioma],
       type: "website" as const,
+      images: imagenCompartir,
     },
     twitter: {
       card: "summary_large_image" as const,
       title: `${titulo} · ${siteName}`,
       description: descripcion,
+      images: imagenCompartir,
     },
   }
 }

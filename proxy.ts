@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server"
 // Idiomas: las páginas viven en app/[lang]/. El español se sirve sin prefijo
 // (/vedas se reescribe por dentro a /es/vedas) y el inglés con /en. Quien entra
 // sin prefijo ve siempre el español; no se redirige según el navegador.
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl
 
   // /es/… no es una URL pública: el español vive en la raíz.

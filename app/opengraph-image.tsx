@@ -3,7 +3,6 @@ import { siteName } from "@/lib/site"
 
 // Imagen que se muestra al compartir el enlace (WhatsApp, redes, etc.).
 // Se genera dinámicamente, sin necesidad de subir un archivo de imagen.
-export const runtime = "edge"
 export const alt = `${siteName} — Vedas, pesquerías y normas de pesca de México`
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"

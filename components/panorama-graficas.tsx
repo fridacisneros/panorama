@@ -420,7 +420,7 @@ export function PanoramaGraficas() {
                         ))}
                       </Pie>
                       <Tooltip
-                        formatter={(value: number, name: string) => [`${value} pesquerías`, name]}
+                        formatter={(value, name) => [`${value} pesquerías`, String(name)]}
                         contentStyle={TOOLTIP_STYLE}
                       />
                     </PieChart>
@@ -490,7 +490,7 @@ export function PanoramaGraficas() {
                       />
                       <Tooltip
                         cursor={{ fill: "#f0fdfa" }}
-                        formatter={(value: number) => [`${fmt.format(value)} t`, "Captura"]}
+                        formatter={(value) => [`${fmt.format(Number(value))} t`, "Captura"]}
                         contentStyle={TOOLTIP_STYLE}
                       />
                       <Bar

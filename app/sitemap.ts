@@ -11,6 +11,7 @@ const rutas: { path: string; priority: number }[] = [
   { path: "/especies", priority: 0.9 },
   { path: "/vedas", priority: 0.9 },
   { path: "/normativas", priority: 0.8 },
+  { path: "/contacto", priority: 0.3 },
   ...especies.map((e) => ({ path: `/especies/${e.id}`, priority: 0.7 })),
 ]
 

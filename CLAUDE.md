@@ -27,10 +27,9 @@ There is **no test suite** — no test runner is configured. ESLint is **not con
 
 ## Environment variables
 
-Only one, read in `lib/site.ts`:
-
 ```
-NEXT_PUBLIC_SITE_URL   # public site URL, used for metadataBase, OG image, robots.txt and sitemap.xml
+NEXT_PUBLIC_SITE_URL   # public site URL, used for metadataBase, OG image, robots.txt and sitemap.xml (read in lib/site.ts)
+DATABASE_URL           # Neon Postgres connection string, server-only, used by app/api/contacto (read in lib/db.ts)
 ```
 
 Defaults to `https://panoramapesca.org` in production and `http://localhost:3000` in development (trailing slashes stripped). The site name ("Panorama Pesquero") is `siteName` in the same file.
@@ -39,9 +38,9 @@ Defaults to `https://panoramapesca.org` in production and `http://localhost:3000
 
 Next.js 15 **App Router** + React 18 + TypeScript, styled with Tailwind + shadcn/ui (Radix), charts via Recharts, visits via `@vercel/analytics`. Path alias `@/*` maps to the repo root. Package manager is **pnpm**.
 
-### No database — all data is static TypeScript
+### No database for content — all data is static TypeScript
 
-There is **no database and no data API**. All content is hardcoded in `lib/`:
+All site content is hardcoded in `lib/` (no data API). The only database is a Neon Postgres used **write-only** by the contact form (see "API routes"):
 
 - `lib/especies-data.ts` — private `catalogo` array (92 fisheries from the CNP, `region` is `"Litoral del Pacífico"` or `"Golfo de México y Mar Caribe"`) and `fichas: Record<string, FichaPesqueria>` keyed by `id` (59 fichas), attached at the bottom via `especie.ficha = fichas[especie.id]`. The exported `especies` is `catalogo` filtered to entries **with** a ficha, so fisheries without one are hidden everywhere (catalog, search, counts, routes, sitemap) until their ficha is added. `especie.ficha` is the single source for the detail view.
 - `lib/vinculos-data.ts` — hand-curated links from each fishery id to veda ids and normativas document ids (NOM, planes, ZRP); rendered by `components/ficha-vinculos.tsx` (header summary + "Regulación de esta pesquería" card in the Normatividad tab).
@@ -55,7 +54,8 @@ Home-page counts are computed from these arrays (`especies.length`, etc.), not h
 
 ### API routes (`app/api/`)
 
-- `download/route.ts` — the **only** route. Streams a PDF from an allow-listed official host (`dof.gob.mx`, `gob.mx`, `diputados.gob.mx`, `conapesca.gob.mx`, https only) to avoid acting as an open proxy (SSRF). Keep new hosts in `ALLOWED_HOSTS`.
+- `contacto/route.ts` — POST from the `/contacto` form (`components/formulario-contacto.tsx`); validates with the shared rules in `lib/contacto.ts`, drops bots silently (hidden honeypot field `sitio` + minimum time since the form was shown) and inserts into the `mensajes_contacto` table via `lib/db.ts` (`@neondatabase/serverless`). Schema in `db/contacto.sql` (run once in Neon's SQL editor). No email is sent; messages are read in Neon.
+- `download/route.ts` — Streams a PDF from an allow-listed official host (`dof.gob.mx`, `gob.mx`, `diputados.gob.mx`, `conapesca.gob.mx`, https only) to avoid acting as an open proxy (SSRF). Keep new hosts in `ALLOWED_HOSTS`.
 
 ### Languages (`app/[lang]/`, `lib/i18n.ts`)
 
@@ -71,12 +71,13 @@ Keep `loading.tsx` files out of routes that can `notFound()`: a `loading.tsx` ab
 - `especies/(catalogo)/page.tsx` and `especies/[especie]/page.tsx` — server pages that both render the client `EspeciesExplorador` (catalog + side panel with `FichaDetalle`). Each fishery has its own statically generated route `/especies/{id}` (`generateStaticParams`, `dynamicParams = false`, per-species `generateMetadata`), so the initial HTML already contains that ficha — all its sections, not just the active tab (inactive ones are `hidden`; a `<noscript>` style shows them all and hides the tab bar). Picking another fishery swaps the panel client-side and `replaceState`s the URL to `/especies/{id}` (with `/en` in English). Old `/especies?id=…` links (and `/en/especies?id=…`) get a 308 from `middleware.ts` (not from the page: `loading.tsx` starts streaming before `redirect()` could set the status). `/especies?region=…` preselects the region filter.
 - `vedas/page.tsx` — `VedasFilters` + `VedasTimeline`.
 - `normativas/page.tsx` — document library (also lists vedas via `VedasList`).
+- `contacto/page.tsx` — server page (own `generateMetadata`) with the contact form; linked from the footer.
 - Pages under `vedas/` and `normativas/` are client components, so their metadata lives in the sibling `layout.tsx` (`generateMetadata` per language via `metadataSeccion()` in `lib/site.ts`, which also sets canonical + hreflang alternates; `especies/layout.tsx` too, for `/especies`). Its plain-string title drops the root `title.template` for children, so `/especies/{id}` sets `title.absolute` itself.
 - `layout.tsx` wraps everything with `IdiomaProvider`, `ThemeProvider` (light/dark, follows the system by default; toggle in `selector-tema.tsx`), `Navbar`, `Footer` and `<Analytics />`. `not-found.tsx` is a client component (to read the language). At the `app/` root stay `globals.css`, `opengraph-image.tsx`, `robots.ts` (disallows `/api/`), `sitemap.ts` (every page in both languages with hreflang alternates, including `/especies/{id}` for every published fishery), `icon.svg` and `api/`.
 
 ### Components
 
-`components/ui/` is generated shadcn/ui (see `components.json`) — treat as vendored primitives. App-specific components live directly under `components/`: `navbar`, `footer`, `page-header`, `filter-bar`, `especie-imagen` (photo from `public/images/especies/{id}.jpg` with icon fallback), `buscador-inicio`, `vedas-hoy`, `especies-carrusel`, `especies-explorador`, `ficha-detalle`, `vedas-filters`, `vedas-timeline`, `vedas-list`, `idioma-provider`, `selector-idioma`, `selector-tema`, `aviso-idioma`, `pantalla-carga`. `buzon-sugerencias`, `normativas-carrusel` and `panorama-graficas` (the old "El panorama en cifras" home charts) exist but aren't used by any page.
+`components/ui/` is generated shadcn/ui (see `components.json`) — treat as vendored primitives. App-specific components live directly under `components/`: `navbar`, `footer`, `page-header`, `filter-bar`, `especie-imagen` (photo from `public/images/especies/{id}.jpg` with icon fallback), `buscador-inicio`, `vedas-hoy`, `especies-carrusel`, `especies-explorador`, `ficha-detalle`, `vedas-filters`, `vedas-timeline`, `vedas-list`, `idioma-provider`, `selector-idioma`, `selector-tema`, `aviso-idioma`, `pantalla-carga`, `formulario-contacto`. `buzon-sugerencias`, `normativas-carrusel` and `panorama-graficas` (the old "El panorama en cifras" home charts) exist but aren't used by any page.
 
 ### Leftovers from the old Postgres version
 

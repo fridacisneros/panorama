@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Fish, Calendar, FileText, Home, Waves } from "lucide-react"
+import { Fish, Calendar, FileText, Home, Mail, Waves } from "lucide-react"
 import { useIdioma } from "@/components/idioma-provider"
 import type { Idioma } from "@/lib/i18n"
 
@@ -10,6 +10,7 @@ const enlaces = [
   { name: { es: "Pesquerías", en: "Fisheries" }, href: "/especies", icon: Fish },
   { name: { es: "Vedas", en: "Closures" }, href: "/vedas", icon: Calendar },
   { name: { es: "Normativas", en: "Regulations" }, href: "/normativas", icon: FileText },
+  { name: { es: "Contacto", en: "Contact" }, href: "/contacto", icon: Mail },
 ]
 
 const TEXTOS: Record<

@@ -15,7 +15,7 @@ import { Card } from "@/components/ui/card"
 import { EspecieImagen } from "@/components/especie-imagen"
 import { especies } from "@/lib/especies-data"
 import { useIdioma } from "@/components/idioma-provider"
-import { etiquetaRegion } from "@/lib/i18n"
+import { etiquetaRegion, type Idioma } from "@/lib/i18n"
 import { especieEnIdioma } from "@/lib/especies-data.en"
 
 // Especies destacadas (más consultadas / de mayor relevancia comercial), de los
@@ -51,8 +51,14 @@ const destacadas = (() => {
   return seleccion.length > 0 ? seleccion : especies.filter((e) => e.ficha)
 })()
 
+const TEXTOS = {
+  es: { anterior: "Pesquerías anteriores", siguiente: "Pesquerías siguientes" },
+  en: { anterior: "Previous fisheries", siguiente: "Next fisheries" },
+} satisfies Record<Idioma, unknown>
+
 export function EspeciesCarrusel() {
   const { idioma, ruta } = useIdioma()
+  const t = TEXTOS[idioma]
   const [api, setApi] = useState<CarouselApi>()
   const pausado = useRef(false)
 
@@ -109,8 +115,8 @@ export function EspeciesCarrusel() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="hidden sm:flex border-teal-200 text-teal-700 hover:bg-teal-50" />
-      <CarouselNext className="hidden sm:flex border-teal-200 text-teal-700 hover:bg-teal-50" />
+      <CarouselPrevious etiqueta={t.anterior} className="hidden sm:flex border-teal-200 text-teal-700 hover:bg-teal-50" />
+      <CarouselNext etiqueta={t.siguiente} className="hidden sm:flex border-teal-200 text-teal-700 hover:bg-teal-50" />
     </Carousel>
   )
 }

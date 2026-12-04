@@ -12,6 +12,6 @@ Imágenes de Wikimedia Commons. Verifica y respeta cada licencia y atribución.
 | camaron-rojo-roca | Sicyonia brevirostris | [Sicyonia_brevirostris.png](https://commons.wikimedia.org/wiki/File:Sicyonia_brevirostris.png) | Unknown authorUnknown author | Public domain |
 | langostinos | Macrobrachium carcinus | [Macrobrachium_carcinus.jpg](https://commons.wikimedia.org/wiki/File:Macrobrachium_carcinus.jpg) |  Hans Hillewaert | CC BY-SA 4.0 |
 | pepino-mar | Isostichopus badionotus | [Isostichopus_badionotus.jpg](https://commons.wikimedia.org/wiki/File:Isostichopus_badionotus.jpg) |  Hans Hillewaert | CC BY-SA 4.0 |
-| bagre-bandera | Bagre marinus | [Gafftop_cat_cropped.jpg](https://commons.wikimedia.org/wiki/File:Gafftop_cat_cropped.jpg) | https://www.inaturalist.org/users/3992463 | CC BY 4.0 |
+| bagres-marinos | Bagre marinus | [Gafftop_cat_cropped.jpg](https://commons.wikimedia.org/wiki/File:Gafftop_cat_cropped.jpg) | https://www.inaturalist.org/users/3992463 | CC BY 4.0 |
 | caracoles | Lobatus gigas | [Researcher_holding_juvenile_queen_conch.jpg](https://commons.wikimedia.org/wiki/File:Researcher_holding_juvenile_queen_conch.jpg) | Jennifer Doerr, NOAA SEFSC Galveston | Public domain |
 | almejas | Rangia cuneata | [GBSowerby_I_1832_pl225_upper_and_lower_figures_Rangia_cuneata.png](https://commons.wikimedia.org/wiki/File:GBSowerby_I_1832_pl225_upper_and_lower_figures_Rangia_cuneata.png) | George Brettingham Sowerby I (1788-1854) | Public domain |

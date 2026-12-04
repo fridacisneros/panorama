@@ -3,7 +3,7 @@
 
 import type { TraduccionEspecie } from "@/lib/especies-data.en"
 import f_almejas from "./almejas"
-import f_bagre_bandera from "./bagre-bandera"
+import f_bagres_marinos from "./bagres-marinos"
 import f_camaron_cafe from "./camaron-cafe"
 import f_camaron_rojo_roca from "./camaron-rojo-roca"
 import f_caracoles from "./caracoles"
@@ -64,7 +64,7 @@ import f_robalo_chucumite from "./robalo-chucumite"
 
 export const FICHAS_EN: Record<string, TraduccionEspecie> = {
   "almejas": f_almejas,
-  "bagre-bandera": f_bagre_bandera,
+  "bagres-marinos": f_bagres_marinos,
   "camaron-cafe": f_camaron_cafe,
   "camaron-rojo-roca": f_camaron_rojo_roca,
   "caracoles": f_caracoles,

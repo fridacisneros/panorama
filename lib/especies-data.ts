@@ -213,7 +213,7 @@ export interface Especie {
 // (sólo id, nombre, región y año). No se exporta: el sitio sólo muestra las que tienen ficha.
 const catalogo: Especie[] = [
   {
-    id: "bagre-bandera",
+    id: "bagres-marinos",
     nombre: "Bagres marinos",
     nombreCientifico: "Bagre marinus, Ariopsis felis",
     status: "Aprovechado al Máximo Sustentable",
@@ -7048,7 +7048,7 @@ fichas["pez-espada"] = {
   ],
 }
 
-fichas["bagre-bandera"] = {
+fichas["bagres-marinos"] = {
   generalidades: {
     descripcion: [
       "La pesquería artesanal de bagre bandera es muy importante, principalmente en las costas de Campeche y Tabasco, y la de bagre o curuco en Veracruz. Esta importancia se debe a la abundancia y al valor comercial de ambas especies.",

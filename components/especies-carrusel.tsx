@@ -29,7 +29,7 @@ const DESTACADAS_GOLFO = [
   "robalo-chucumite",
   "caracoles",
   "pez-espada",
-  "bagre-bandera",
+  "bagres-marinos",
 ]
 const DESTACADAS_PACIFICO = [
   "pac-camaron-del-pacifico",

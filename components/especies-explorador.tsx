@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   Fish,
   TrendingUp,
@@ -70,23 +70,25 @@ const TEXTOS = {
 // Catálogo + panel lateral de pesquerías. Lo usan /especies (sin selección) y
 // /especies/[especie] (con la pesquería elegida desde el servidor, para que el
 // HTML inicial ya contenga su ficha).
-export function EspeciesExplorador({
-  idInicial,
-  regionInicial,
-}: {
-  idInicial?: string
-  regionInicial?: string
-}) {
+export function EspeciesExplorador({ idInicial }: { idInicial?: string }) {
   const { idioma, ruta } = useIdioma()
   const t = TEXTOS[idioma]
   const lista = especiesEnIdioma(idioma)
   const [searchTerm, setSearchTerm] = useState("")
   const [statusFilter, setStatusFilter] = useState("todos")
-  const [regionFilter, setRegionFilter] = useState(regionInicial ?? "todas")
+  const [regionFilter, setRegionFilter] = useState("todas")
   const [selectedId, setSelectedId] = useState<string>(idInicial ?? especies[0]?.id ?? "")
   const [detailOpenMobile, setDetailOpenMobile] = useState(Boolean(idInicial))
 
   const uniqueRegions = useMemo(getUniqueRegions, [])
+
+  // /especies?region=… preselecciona la región. Se lee en el navegador y no en el
+  // servidor para que /especies siga siendo estática: leer searchParams la volvía
+  // dinámica y su HTML empezaba con la pantalla de carga en vez del catálogo.
+  useEffect(() => {
+    const region = new URLSearchParams(window.location.search).get("region")
+    if (region && uniqueRegions.includes(region)) setRegionFilter(region)
+  }, [uniqueRegions])
 
   const filteredEspecies = useMemo(
     () =>

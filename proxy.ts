@@ -24,8 +24,7 @@ export function proxy(request: NextRequest) {
 
   // Enlaces antiguos /especies?id=pulpo → /especies/pulpo (308 permanente, para que
   // los buscadores trasladen el enlace a la ruta propia de la pesquería). Se hace
-  // aquí y no en la página porque su loading.tsx empieza a enviar la respuesta
-  // antes de que redirect() pueda fijar el código HTTP.
+  // aquí y no en la página porque /especies es estática y no lee searchParams.
   const id = searchParams.get("id")
   if (resto === "/especies" && id) {
     const url = request.nextUrl.clone()

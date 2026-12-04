@@ -11,7 +11,8 @@ import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaRegion, etiquetaTipoVeda, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda, textosBusquedaVeda } from "@/lib/vedas-data.en"
 import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-data.en"
-import { especiesEnIdioma, textosBusquedaEspecie } from "@/lib/especies-data.en"
+import { especiesEnIdioma, especiesObjetivo, textosBusquedaEspecie } from "@/lib/especies-data.en"
+import type { EspecieRef } from "@/lib/especies-data"
 
 // Minúsculas y sin acentos, para que "camaron" encuentre "Camarón".
 const normalizar = (texto: string) =>
@@ -24,6 +25,9 @@ type Resultado = {
   clave: string
   titulo: string
   detalle: string
+  // Especie objetivo por la que apareció la pesquería, si no fue por su nombre
+  // (p. ej. "bosh" → Bagres marinos, por «Bagre, bosh, curuco»).
+  sinonimo?: EspecieRef
   href: string
   externo?: boolean
 }
@@ -42,21 +46,22 @@ const TEXTOS = {
     vedas: "Vedas",
     normas: "Normas",
     nVedas: "vedas",
-    etiqueta: "Busca una especie, veda o norma",
-    placeholder: "Busca una especie, veda o norma…",
+    etiqueta: "Busca una especie por su nombre común, local o científico, o una veda o norma",
+    placeholder: "Pulpo, bosh, Octopus maya, NOM…",
     borrar: "Borrar búsqueda",
-    sinResultados: (q: string) => `Sin resultados para “${q}”. Prueba con el nombre común o científico.`,
+    sinResultados: (q: string) =>
+      `Sin resultados para “${q}”. Prueba con otro nombre común, local o científico.`,
   },
   en: {
     pesquerias: "Fisheries",
     vedas: "Closures",
     normas: "Regulations",
     nVedas: "closures",
-    etiqueta: "Search for a species, closure or regulation",
-    placeholder: "Search for a species, closure or regulation…",
+    etiqueta: "Search for a species by its common, local or scientific name, or for a closure or regulation",
+    placeholder: "Octopus, bosh, Octopus maya, NOM…",
     borrar: "Clear search",
     sinResultados: (q: string) =>
-      `No results for “${q}”. Try the common or scientific name (common names are in Spanish).`,
+      `No results for “${q}”. Try another common, local or scientific name (local names are in Spanish).`,
   },
 } satisfies Record<Idioma, unknown>
 
@@ -85,13 +90,23 @@ export function BuscadorInicio() {
     const coincide = (...textos: (string | undefined)[]) =>
       textos.some((t) => t && normalizar(t).includes(termino))
 
+    // Primero las que coinciden por su nombre; después las que aparecen por un
+    // sinónimo (nombre local o científico de una de sus especies objetivo).
     const pesquerias: Resultado[] = especiesEnIdioma(idioma)
       .filter((e) => coincide(...textosBusquedaEspecie(idioma, e)))
-      .slice(0, MAX_POR_GRUPO)
       .map((e) => ({
+        e,
+        sinonimo: coincide(e.nombre)
+          ? undefined
+          : especiesObjetivo(idioma, e).find((r) => coincide(r.nombre, r.cientifico)),
+      }))
+      .sort((a, b) => Number(Boolean(a.sinonimo)) - Number(Boolean(b.sinonimo)))
+      .slice(0, MAX_POR_GRUPO)
+      .map(({ e, sinonimo }) => ({
         clave: `e-${e.id}`,
         titulo: e.nombre,
         detalle: etiquetaRegion(idioma, e.region),
+        sinonimo,
         href: ruta(`/especies/${encodeURIComponent(e.id)}`),
       }))
 
@@ -196,7 +211,14 @@ export function BuscadorInicio() {
                   const contenido = (
                     <>
                       <span className="block truncate text-sm font-medium">{r.titulo}</span>
-                      <span className="block truncate text-xs text-gray-500">{r.detalle}</span>
+                      <span className="block truncate text-xs text-gray-500">
+                        {r.sinonimo && (
+                          <>
+                            {r.sinonimo.nombre} (<i>{r.sinonimo.cientifico}</i>) ·{" "}
+                          </>
+                        )}
+                        {r.detalle}
+                      </span>
                     </>
                   )
                   const clase = "block rounded-lg px-3 py-2 hover:bg-teal-50 focus:bg-teal-50 focus:outline-none"

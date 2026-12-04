@@ -4,7 +4,7 @@
 // original. Lo que no esté traducido (un campo, un renglón o la ficha entera) se
 // muestra en español, así que se puede traducir por partes.
 
-import { especies, type Especie } from "@/lib/especies-data"
+import { especies, type Especie, type EspecieRef } from "@/lib/especies-data"
 import type { Idioma } from "@/lib/i18n"
 import { FICHAS_EN } from "@/lib/fichas-en"
 
@@ -59,10 +59,23 @@ const listaEn = especies.map((e) => especieEnIdioma("en", e))
 // Todas las pesquerías publicadas, en el idioma pedido (mismo orden que `especies`).
 export const especiesEnIdioma = (idioma: Idioma): Especie[] => (idioma === "en" ? listaEn : especies)
 
-// En inglés se busca también por el nombre en español (así "pulpo" y "octopus"
+// Especies objetivo de la ficha («Bagre, bosh, curuco» · Ariopsis felis). Sus nombres
+// locales sirven de sinónimos al buscar. En inglés van también los renglones en
+// español, para que "bosh" o "curuco" funcionen en los dos idiomas.
+export function especiesObjetivo(idioma: Idioma, especie: Especie): EspecieRef[] {
+  const propias = especie.ficha?.generalidades?.especiesObjetivo ?? []
+  if (idioma === "es") return propias
+  const original = especies.find((e) => e.id === especie.id)
+  return [...propias, ...(original?.ficha?.generalidades?.especiesObjetivo ?? [])]
+}
+
+// Textos en los que se busca una pesquería: nombre, nombre científico, zona y las
+// especies objetivo de su ficha (nombres comunes y locales, y científicos). En
+// inglés se busca también por el nombre en español (así "pulpo" y "octopus"
 // encuentran la misma ficha).
 export function textosBusquedaEspecie(idioma: Idioma, especie: Especie): string[] {
-  const base = [especie.nombre, especie.nombreCientifico ?? "", especie.zona ?? ""]
+  const objetivo = especiesObjetivo(idioma, especie).flatMap((r) => [r.nombre, r.cientifico])
+  const base = [especie.nombre, especie.nombreCientifico ?? "", especie.zona ?? "", ...objetivo]
   if (idioma === "es") return base
   const original = especies.find((e) => e.id === especie.id)
   return original ? [...base, original.nombre, original.zona ?? ""] : base

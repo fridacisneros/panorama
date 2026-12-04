@@ -5,6 +5,21 @@
 // Sólo se registra lo que coincide con las especies y la zona de la ficha; los FIP
 // inactivos y las certificaciones retiradas no se listan. Estos estados cambian:
 // al actualizar, revisar cada fuente y cambiar FECHA_CONSULTA.
+//
+// Seafood Watch: la lista completa en PDF ("Complete Recommendation List") sigue
+// fechada en febrero de 2024 y no recoge las reevaluaciones posteriores, así que las
+// calificaciones salen del informe vigente de cada pesquería (puntuación final de la
+// tabla "Final Ratings") y de los boletines "What's New" hasta marzo de 2026:
+// - Langosta del Caribe, México: informe 28268 (13/01/2025).
+// - Camarones de México (Pacífico y Golfo): informe 27877 (03/03/2025).
+// - Atunes y pelágicos mayores del Pacífico oriental: informe 28117 (07/04/2025).
+// - Huachinango y canané del Golfo de México: boletín de junio de 2025 (informe sin publicar en PDF).
+// - Mero rojo y negrillo, México: informe 28265 (07/07/2025).
+// - Pulpo de México (O. maya y O. americanus): informe 28271 (07/07/2025).
+// - Atún aleta azul del Pacífico oriental: informe 28408 (07/10/2024); la engorda en
+//   México no se reevaluó y sigue en rojo.
+// Jaiba azul de Campeche, jaibas de Sonora y Sinaloa y almeja catarina no tienen
+// reevaluación posterior a la lista de febrero de 2024.
 
 export const FECHA_CONSULTA = "2026-11-16"
 
@@ -12,8 +27,8 @@ export const FUENTES_SUSTENTABILIDAD = {
   msc: { nombre: "MSC – Track a Fishery", url: "https://fisheries.msc.org/en/fisheries/" },
   fip: { nombre: "FisheryProgress.org – FIP Directory", url: "https://fisheryprogress.org/fip-directory" },
   seafoodWatch: {
-    nombre: "Seafood Watch – Complete Recommendation List (febrero de 2024)",
-    url: "https://www.seafoodwatch.org/globalassets/sfw/pdf/whats-new/seafood-watch-complete-recommendation-list.pdf",
+    nombre: "Seafood Watch – Recommendation Search",
+    url: "https://www.seafoodwatch.org/recommendations/search",
   },
 }
 
@@ -43,7 +58,8 @@ export interface RecomendacionSFW {
   zona: string
   arte: string
   recomendacion: "Mejor opción" | "Buena alternativa" | "Evitar"
-  puntuacion: number
+  // Puntuación final del informe (0–5); se usa para ordenar. Falta si el informe no está publicado.
+  puntuacion?: number
 }
 
 export interface Sustentabilidad {
@@ -78,7 +94,7 @@ const sfw = (
   cientifico: string,
   zona: string,
   arte: string,
-  puntuacion: number,
+  puntuacion: number | undefined,
   color: "verde" | "amarillo" | "rojo",
 ): RecomendacionSFW => ({
   especie,
@@ -96,8 +112,8 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
   "mero-negrillo": {
     fips: [fip(338, "Mexico Yucatan red and black grouper - longline", "C", "Básico")],
     seafoodWatch: [
-      sfw("Mero rojo", "Epinephelus morio", "Golfo de México", "Palangre de fondo", 1.25, "rojo"),
-      sfw("Negrillo", "Mycteroperca bonaci", "Golfo de México", "Palangre de fondo", 1.435, "rojo"),
+      sfw("Mero rojo", "Epinephelus morio", "Golfo de México", "Palangre de fondo", 1.275, "rojo"),
+      sfw("Negrillo", "Mycteroperca bonaci", "Golfo de México", "Palangre de fondo", 1.275, "rojo"),
     ],
   },
   pulpo: {
@@ -119,10 +135,9 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
       ),
     ],
     seafoodWatch: [
-      sfw("Pulpo maya", "Octopus maya", "Golfo de México", "Gareteo", 2.068, "rojo"),
-      sfw("Pulpo común", "Octopus vulgaris (O. americanus)", "Golfo de México", "Gareteo", 2.068, "rojo"),
+      sfw("Pulpo maya", "Octopus maya", "Campeche y Yucatán", "Gareteo", 2.976, "amarillo"),
+      sfw("Pulpo común", "Octopus americanus (O. vulgaris)", "Campeche y Yucatán", "Gareteo", 2.976, "amarillo"),
     ],
-    nota: "Seafood Watch publicó en 2025 una nueva evaluación del pulpo de México; la calificación mostrada es la de la lista de febrero de 2024.",
   },
   "gm-jaiba-del-golfo-de-mexico": {
     fips: [fip(1356, "Mexico Yucatan Peninsula blue crab - dipnet/pot/trap", "D", "Básico")],
@@ -131,27 +146,31 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
   "camaron-cafe": {
     fips: [fip(24491, "Mexico Gulf of Mexico brown shrimp - bottom trawl", null, "Integral")],
     seafoodWatch: [
-      sfw("Camarón café", "Penaeus aztecus", "Golfo de México", "Atarraya", 2.984, "amarillo"),
-      sfw("Camarón café", "Penaeus aztecus", "Golfo de México", "Trampas", 2.289, "rojo"),
-      sfw("Camarón café", "Penaeus aztecus", "Golfo de México", "Red de arrastre de fondo", 1.765, "rojo"),
+      sfw("Camarón café", "Penaeus aztecus", "Golfo de México", "Atarraya", 3.159, "amarillo"),
+      sfw("Camarón café", "Penaeus aztecus", "Golfo de México", "Trampas (charangas)", 2.583, "amarillo"),
+      sfw("Camarón café", "Penaeus aztecus", "Golfo de México", "Red de arrastre de fondo", 1.868, "rojo"),
     ],
   },
   "gm-camaron-rosado-del-golfo-de-mexico": {
     seafoodWatch: [
-      sfw("Camarón rosado", "Penaeus duorarum", "Golfo de México", "Trampas", 2.289, "rojo"),
-      sfw("Camarón rosado", "Penaeus duorarum", "Golfo de México", "Red de arrastre de fondo", 1.588, "rojo"),
+      sfw("Camarón rosado", "Penaeus duorarum", "Golfo de México", "Trampas (charangas)", 2.583, "amarillo"),
+      sfw("Camarón rosado", "Penaeus duorarum", "Golfo de México", "Red de arrastre de fondo", 1.693, "rojo"),
     ],
   },
   "gm-huachinango-y-pargos-del-golfo-de-mexico-y-mar-caribe": {
     fips: [fip(12449, "Mexico Gulf of Mexico finfish - vertical and bottom longline", "D", "Integral")],
-    seafoodWatch: [sfw("Huachinango", "Lutjanus campechanus", "Golfo de México", "Líneas verticales", 1.297, "rojo")],
+    seafoodWatch: [
+      sfw("Huachinango", "Lutjanus campechanus", "Golfo de México", "Líneas de mano", undefined, "rojo"),
+      sfw("Huachinango", "Lutjanus campechanus", "Golfo de México", "Palangre de profundidad", undefined, "rojo"),
+      sfw("Canané", "Ocyurus chrysurus", "Golfo de México", "Líneas de mano", undefined, "rojo"),
+    ],
   },
   "gm-langosta-del-golfo-de-mexico-y-mar-caribe": {
     fips: [fip(84538, "PROSPECTIVE Mexico Sian Ka'an Caribbean spiny lobster - free diving casitas", null, "Prospectivo")],
     seafoodWatch: [
-      sfw("Langosta del Caribe", "Panulirus argus", "Quintana Roo sur", "Buceo", 2.61, "amarillo"),
-      sfw("Langosta del Caribe", "Panulirus argus", "Yucatán y Quintana Roo norte", "Buceo", 2.359, "rojo"),
-      sfw("Langosta del Caribe", "Panulirus argus", "Yucatán", "Trampas", 1.986, "rojo"),
+      sfw("Langosta del Caribe", "Panulirus argus", "Quintana Roo sur", "Buceo", 4.004, "verde"),
+      sfw("Langosta del Caribe", "Panulirus argus", "Yucatán y Quintana Roo norte", "Buceo", 2.678, "amarillo"),
+      sfw("Langosta del Caribe", "Panulirus argus", "Yucatán", "Trampas", 2.672, "amarillo"),
     ],
     nota: "La pesquería de langosta de Sian Ka'an y Banco Chinchorro obtuvo la certificación MSC en 2012, pero ya no aparece en el registro actual del MSC.",
   },
@@ -185,11 +204,9 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
   },
   "pac-dorado-pesca-deportiva": {
     seafoodWatch: [
-      sfw("Dorado", "Coryphaena hippurus", POE, "Red de cerco sobre cardúmenes libres", 2.354, "amarillo"),
-      sfw("Dorado", "Coryphaena hippurus", POE, "Palangre a la deriva", 1.789, "rojo"),
-      sfw("Dorado", "Coryphaena hippurus", POE, "Red de cerco con plantados (FAD)", 1.7, "rojo"),
+      sfw("Dorado", "Coryphaena hippurus", "Pacífico nororiental (todas las flotas)", "Palangre a la deriva", 1.7, "rojo"),
     ],
-    nota: "Seafood Watch evalúa la captura comercial de dorado en el Pacífico oriental; en México el dorado está reservado a la pesca deportivo-recreativa dentro de las 50 millas náuticas.",
+    nota: "Seafood Watch evalúa la captura comercial de dorado con palangre en el Pacífico oriental; en México el dorado está reservado a la pesca deportivo-recreativa dentro de las 50 millas náuticas.",
   },
   "pac-almeja-catarina": {
     seafoodWatch: [sfw("Almeja catarina", "Argopecten ventricosus", "Bahía Magdalena", "Buceo", 3.093, "amarillo")],
@@ -269,10 +286,11 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
       fip(83461, "PROSPECTIVE Eastern Pacific Ocean yellowfin tuna – purse seine (Pesca Azteca)", null, "Prospectivo"),
     ],
     seafoodWatch: [
-      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Red de cerco con lances sobre delfín", 2.656, "amarillo"),
-      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Red de cerco sobre cardúmenes libres", 2.656, "amarillo"),
-      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Palangre a la deriva", 2.018, "rojo"),
-      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Red de cerco con plantados (FAD)", 1.918, "rojo"),
+      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Red de cerco con lances sobre delfín", 2.952, "amarillo"),
+      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Red de cerco sobre cardúmenes libres", 2.952, "amarillo"),
+      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Red de cerco con plantados (FAD)", 2.656, "amarillo"),
+      sfw("Atún aleta amarilla", "Thunnus albacares", POE, "Palangre a la deriva", 1.918, "rojo"),
+      sfw("Atún aleta azul", "Thunnus orientalis", "México", "Red de cerco sobre cardúmenes libres", 3.52, "amarillo"),
       sfw("Atún aleta azul", "Thunnus orientalis", "México", "Engorda en encierros marinos", 2.87, "rojo"),
     ],
   },
@@ -295,27 +313,25 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
       fip(7091, "Mexico Sinaloa artisanal blue shrimp – drift/cast nets", "C", "Integral"),
     ],
     seafoodWatch: [
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa norte-centro", "Suripera", 2.354, "amarillo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Baja California", "Red de arrastre de fondo", 2.241, "amarillo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Costa occidental de Baja California", "Suripera", 3.496, "verde"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa norte-centro", "Suripera", 2.981, "amarillo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa norte-centro", "Redes agalleras", 2.583, "amarillo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Costa occidental de Baja California", "Red Magdalena (arrastre artesanal)", 2.549, "amarillo"),
       sfw("Camarón azul", "Litopenaeus stylirostris", "Sonora", "Redes agalleras", 2.196, "rojo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Golfo de California", "Red de arrastre de fondo", 2.016, "rojo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa norte-centro", "Redes agalleras", 1.914, "rojo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Nayarit", "Red de arrastre de fondo", 1.758, "rojo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa norte-centro", "Red de arrastre de fondo", 1.758, "rojo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa sur", "Red de arrastre de fondo", 1.758, "rojo"),
-      sfw("Camarón azul", "Litopenaeus stylirostris", "Sonora", "Red de arrastre de fondo", 1.758, "rojo"),
-      sfw("Camarón blanco", "Litopenaeus vannamei", "Sinaloa sur", "Atarraya", 2.984, "amarillo"),
-      sfw("Camarón blanco", "Litopenaeus vannamei", "Golfo de Tehuantepec", "Red de arrastre de fondo", 2.241, "amarillo"),
-      sfw("Camarón blanco", "Litopenaeus vannamei", "Nayarit", "Red de arrastre de fondo", 1.954, "rojo"),
-      sfw("Camarón blanco", "Litopenaeus vannamei", "Sinaloa norte-centro", "Red de arrastre de fondo", 1.954, "rojo"),
-      sfw("Camarón blanco", "Litopenaeus vannamei", "Sinaloa sur", "Red de arrastre de fondo", 1.954, "rojo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Golfo de California", "Red de arrastre de fondo", 2.241, "amarillo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Golfo de Tehuantepec", "Red de arrastre de fondo", 2.241, "amarillo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Baja California", "Red de arrastre de fondo", 2.241, "amarillo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Nayarit", "Red de arrastre de fondo", 1.954, "rojo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Sinaloa norte-centro", "Red de arrastre de fondo", 1.954, "rojo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Sinaloa sur", "Red de arrastre de fondo", 1.954, "rojo"),
-      sfw("Camarón café", "Farfantepenaeus californiensis", "Sonora", "Red de arrastre de fondo", 1.758, "rojo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa norte-centro", "Red de arrastre de fondo", 2.144, "rojo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Alto Golfo de California", "Red de arrastre de fondo", 2.025, "rojo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Sinaloa sur y Nayarit", "Red de arrastre de fondo", 1.822, "rojo"),
+      sfw("Camarón azul", "Litopenaeus stylirostris", "Sonora", "Red de arrastre de fondo", 1.822, "rojo"),
+      sfw("Camarón blanco", "Litopenaeus vannamei", "Sinaloa sur y Nayarit", "Atarraya", 2.685, "rojo"),
+      sfw("Camarón blanco", "Litopenaeus vannamei", "Sinaloa norte-centro", "Red de arrastre de fondo", 2.144, "rojo"),
+      sfw("Camarón blanco", "Litopenaeus vannamei", "Golfo de Tehuantepec", "Red de arrastre de fondo", 2.144, "rojo"),
+      sfw("Camarón blanco", "Litopenaeus vannamei", "Sinaloa sur y Nayarit", "Red de arrastre de fondo", 1.822, "rojo"),
+      sfw("Camarón café", "Farfantepenaeus californiensis", "Costa occidental de Baja California", "Red Magdalena (arrastre artesanal)", 2.549, "amarillo"),
+      sfw("Camarón café", "Farfantepenaeus californiensis", "Sinaloa norte-centro", "Red de arrastre de fondo", 2.025, "rojo"),
+      sfw("Camarón café", "Farfantepenaeus californiensis", "Sinaloa sur y Nayarit", "Red de arrastre de fondo", 2.025, "rojo"),
+      sfw("Camarón café", "Farfantepenaeus californiensis", "Sonora", "Red de arrastre de fondo", 2.025, "rojo"),
+      sfw("Camarón café", "Farfantepenaeus californiensis", "Golfo de Tehuantepec", "Red de arrastre de fondo", 2.025, "rojo"),
+      sfw("Camarón café", "Farfantepenaeus californiensis", "Costa occidental de Baja California", "Red de arrastre de fondo", 1.822, "rojo"),
     ],
   },
 }

@@ -232,7 +232,7 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
   }
   const gruposSFW = [...grupos.values()].map((filas) =>
     [...filas].sort(
-      (a, b) => ORDEN_SFW.indexOf(a.recomendacion) - ORDEN_SFW.indexOf(b.recomendacion) || b.puntuacion - a.puntuacion,
+      (a, b) => ORDEN_SFW.indexOf(a.recomendacion) - ORDEN_SFW.indexOf(b.recomendacion) || (b.puntuacion ?? 0) - (a.puntuacion ?? 0),
     ),
   )
   // Con pocas filas se muestra todo abierto; con muchas, cada especie se despliega.

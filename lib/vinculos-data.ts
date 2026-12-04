@@ -108,6 +108,15 @@ export interface VinculosResueltos {
 const vedaPorId = new Map(vedasData.map((v) => [v.id, v]))
 const documentoPorId = new Map(documents.map((d) => [d.id, d]))
 
+// Al revés: id de veda → ids de las pesquerías (con ficha) a las que está vinculada.
+// Una veda puede ser de varias (p. ej. tiburón ballena, en el Golfo y en el Pacífico).
+export function pesqueriasPorVeda(): Record<string, string[]> {
+  const r: Record<string, string[]> = {}
+  for (const [especieId, v] of Object.entries(vinculos))
+    for (const vedaId of v.vedas ?? []) (r[vedaId] ??= []).push(especieId)
+  return r
+}
+
 export function vinculosDe(especieId: string): VinculosResueltos {
   const v = vinculos[especieId]
   const vedas = (v?.vedas ?? []).map((id) => vedaPorId.get(id)).filter((x): x is VedaData => !!x)

@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { Fish, MapPin, Clock, X, ExternalLink } from "lucide-react"
+import Link from "next/link"
+import { Fish, MapPin, Clock, X, ExternalLink, ChevronRight } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { type VedaData, isVedaActive } from "@/lib/vedas-data"
@@ -10,8 +11,13 @@ import { CientificoVeda } from "@/components/texto-cientifico"
 import { MESES_CORTOS, etiquetaTipoVeda, etiquetaZona, fechaDiaMes, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
+// id de veda → fichas de las pesquerías vinculadas (lib/vinculos-data.ts), con el
+// nombre ya en el idioma de la página.
+export type FichasPorVeda = Record<string, { id: string; nombre: string }[]>
+
 interface VedasTimelineProps {
   vedas: VedaData[]
+  fichasPorVeda?: FichasPorVeda
 }
 
 const TEXTOS = {
@@ -26,6 +32,8 @@ const TEXTOS = {
     activa: "ACTIVA",
     inactiva: "INACTIVA",
     verDOF: "Ver DOF",
+    verFicha: "Ver ficha",
+    verFichaAria: (nombre: string) => `Ver la ficha de la pesquería ${nombre}`,
     todoElAño: "Todo el año",
     pie: (n: number) => `${n} ${n === 1 ? "veda" : "vedas"} · la línea vertical marca el día de hoy`,
   },
@@ -40,6 +48,8 @@ const TEXTOS = {
     activa: "ACTIVE",
     inactiva: "INACTIVE",
     verDOF: "See DOF",
+    verFicha: "See profile",
+    verFichaAria: (nombre: string) => `See the ${nombre} fishery profile`,
     todoElAño: "All year",
     pie: (n: number) => `${n} ${n === 1 ? "closure" : "closures"} · the vertical line marks today`,
   },
@@ -87,8 +97,8 @@ function segmentos(veda: VedaData): { left: number; width: number }[] {
   return segs
 }
 
-export function VedasTimeline({ vedas }: VedasTimelineProps) {
-  const { idioma } = useIdioma()
+export function VedasTimeline({ vedas, fichasPorVeda = {} }: VedasTimelineProps) {
+  const { idioma, ruta } = useIdioma()
   const t = TEXTOS[idioma]
   const [seleccion, setSeleccion] = useState<VedaData | null>(null)
   const [hoy, setHoy] = useState<number | null>(null)
@@ -213,6 +223,23 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
                     .map(([a, b]) => `${fechaDiaMes(idioma, a)}–${fechaDiaMes(idioma, b)}`)
                     .join(" · ")}
             </div>
+            {/* Ficha de la pesquería a la que pertenece la veda (una o varias) */}
+            {(fichasPorVeda[seleccion.id]?.length ?? 0) > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-teal-200/70 pt-3">
+                {fichasPorVeda[seleccion.id].map((f) => (
+                  <Link
+                    key={f.id}
+                    href={ruta(`/especies/${encodeURIComponent(f.id)}`)}
+                    aria-label={t.verFichaAria(f.nombre)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-teal-200 bg-white px-3 py-1.5 text-xs font-medium text-teal-700 transition-colors hover:border-teal-300 hover:bg-teal-50"
+                  >
+                    <Fish className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t.verFicha}: {f.nombre}
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
           </CardContent>
         </Card>
       )}

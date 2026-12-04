@@ -5,7 +5,7 @@ import { AlertTriangle, Calendar, Info } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { VedasFilters } from "@/components/vedas-filters"
-import { VedasTimeline } from "@/components/vedas-timeline"
+import { VedasTimeline, type FichasPorVeda } from "@/components/vedas-timeline"
 import { PageHeader } from "@/components/page-header"
 import { vedasData } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
@@ -94,7 +94,9 @@ const TIPOS = [
   { titulo: "permanente", puntos: "permanentePuntos", caja: "bg-red-50 border-red-200", texto: "text-red-800", vineta: "text-red-600" },
 ] as const
 
-export default function VedasPage() {
+// Contenido de /vedas. La página (app/[lang]/vedas/page.tsx) es de servidor y le
+// pasa qué fichas corresponden a cada veda, para no cargar aquí los datos de las fichas.
+export function VedasPagina({ fichasPorVeda }: { fichasPorVeda: FichasPorVeda }) {
   const { idioma } = useIdioma()
   const t = TEXTOS[idioma]
   const [filteredVedas, setFilteredVedas] = useState(vedasData)
@@ -108,7 +110,7 @@ export default function VedasPage() {
 
         <VedasFilters vedas={vedasData} onFilter={setFilteredVedas} />
 
-        <VedasTimeline vedas={filteredVedas} />
+        <VedasTimeline vedas={filteredVedas} fichasPorVeda={fichasPorVeda} />
 
         {/* Información adicional */}
         <Card className="bg-white/90 backdrop-blur-sm border-teal-200 mt-8">

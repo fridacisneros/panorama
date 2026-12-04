@@ -1,23 +1,17 @@
 import Link from "next/link"
-import {
-  ArrowRight,
-  BarChart3,
-  Calendar,
-  FileText,
-  Fish,
-  Layers,
-  ShieldCheck,
-  Smartphone,
-  Waves,
-} from "lucide-react"
+import { ArrowRight, BarChart3, Calendar, FileText, Fish, Layers, ShieldCheck, Smartphone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BuscadorInicio } from "@/components/buscador-inicio"
 import { VedasHoy } from "@/components/vedas-hoy"
 import { EspeciesCarrusel } from "@/components/especies-carrusel"
+import { MapaLitorales, type ContinentalesMapa, type EstadoMapa, type LitoralMapa } from "@/components/mapa-litorales"
 import { especies } from "@/lib/especies-data"
+import { especiesEnIdioma } from "@/lib/especies-data.en"
+import { ESTADOS_LITORAL, ZONA_VEDA_LITORAL, estadosDeEspecie, estadosDeVeda, type Litoral } from "@/lib/estados-data"
+import { TRAZOS_ESTADOS, type ClaveEstado } from "@/lib/mapa-mexico"
 import { fechaHoyMexico, vedasData } from "@/lib/vedas-data"
 import { documents } from "@/lib/normativas-data"
-import { esIdioma, etiquetaRegion, rutaLocal, type Idioma } from "@/lib/i18n"
+import { esIdioma, rutaLocal, type Idioma } from "@/lib/i18n"
 
 // Trazo de ola que se repite (dos pistas idénticas) para animarse sin cortes.
 const WAVE_PATH =
@@ -50,11 +44,7 @@ const TEXTOS = {
       },
     ],
     litorales: "Explora por litoral",
-    litoralesTexto: "Elige una costa para ver sus pesquerías y sus vedas.",
-    alcancePacifico: "De Baja California a Chiapas",
-    alcanceGolfo: "De Tamaulipas a Quintana Roo",
-    pesquerias: "pesquerías",
-    vedas: "vedas",
+    litoralesTexto: "Elige en el mapa una costa, las aguas continentales o un estado para ver sus pesquerías y sus vedas.",
     ademas: "Además de las vedas de cada litoral, hay",
     nacional: "de alcance nacional",
     nacionalEjemplos: "(mamíferos marinos, tortugas, tiburones, mantarrayas y picudos, entre otras) y",
@@ -94,11 +84,7 @@ const TEXTOS = {
       },
     ],
     litorales: "Explore by coast",
-    litoralesTexto: "Choose a coast to see its fisheries and closures.",
-    alcancePacifico: "From Baja California to Chiapas",
-    alcanceGolfo: "From Tamaulipas to Quintana Roo",
-    pesquerias: "fisheries",
-    vedas: "closures",
+    litoralesTexto: "Choose a coast, inland waters or a state on the map to see its fisheries and closures.",
     ademas: "Besides each coast's closures, there are",
     nacional: "nationwide",
     nacionalEjemplos: "(marine mammals, turtles, sharks, manta rays and billfish, among others) and",
@@ -119,25 +105,51 @@ const TEXTOS = {
 const ICONOS_RAZONES = [Layers, Smartphone, ShieldCheck]
 
 // Pesquerías y vedas por litoral (las vedas nacionales y continentales no cuentan aquí).
-const litorales = [
-  {
-    clave: "alcancePacifico",
-    region: "Litoral del Pacífico",
-    zonaVeda: "Océano Pacífico",
-    fondo: "from-teal-600 to-cyan-600",
-  },
-  {
-    clave: "alcanceGolfo",
-    region: "Golfo de México y Mar Caribe",
-    zonaVeda: "Golfo de México y Mar Caribe",
-    fondo: "from-cyan-600 to-blue-700",
-  },
-].map((l) => ({
-  ...l,
-  clave: l.clave as "alcancePacifico" | "alcanceGolfo",
-  pesquerias: especies.filter((e) => e.region === l.region).length,
-  vedas: vedasData.filter((v) => v.zona === l.zonaVeda).length,
+const LITORALES = Object.keys(ESTADOS_LITORAL) as Litoral[]
+const estadosPorEspecie = new Map(especies.map((e) => [e.id, estadosDeEspecie(e)]))
+const vedasDeLitoral = (l: Litoral) => vedasData.filter((v) => v.zona === ZONA_VEDA_LITORAL[l])
+const litorales: LitoralMapa[] = LITORALES.map((l) => ({
+  region: l,
+  zonaVeda: ZONA_VEDA_LITORAL[l],
+  pesquerias: especies.filter((e) => e.region === l).length,
+  vedas: vedasDeLitoral(l).length,
+  pesqueriasGenerales: especies.filter((e) => e.region === l && estadosPorEspecie.get(e.id)!.length === 0).length,
+  vedasGenerales: vedasDeLitoral(l)
+    .filter((v) => estadosDeVeda(v).length === 0)
+    .map((v) => v.id),
 }))
+
+// Vedas en aguas continentales: las que nombran estados y las que no.
+const vedasEnContinentales = vedasData.filter((v) => v.zona === "Aguas continentales")
+const continentales: ContinentalesMapa = {
+  total: vedasEnContinentales.length,
+  generales: vedasEnContinentales.filter((v) => estadosDeVeda(v).length === 0).map((v) => v.id),
+}
+
+// Pesquerías (con su nombre en el idioma de la página) y vedas de cada estado:
+// las de litoral sólo en los costeros, las de aguas continentales en todos.
+function estadosDelMapa(idioma: Idioma): Partial<Record<ClaveEstado, EstadoMapa>> {
+  const resultado: Partial<Record<ClaveEstado, EstadoMapa>> = {}
+  const costeros = new Set(LITORALES.flatMap((l) => ESTADOS_LITORAL[l]))
+  for (const clave of Object.keys(TRAZOS_ESTADOS) as ClaveEstado[]) {
+    const vedasContinentales = vedasEnContinentales.filter((v) => estadosDeVeda(v).includes(clave)).map((v) => v.id)
+    if (!costeros.has(clave)) {
+      if (vedasContinentales.length > 0) resultado[clave] = { pesquerias: [], vedas: [], vedasContinentales }
+      continue
+    }
+    resultado[clave] = {
+      pesquerias: especiesEnIdioma(idioma)
+        .filter((e) => estadosPorEspecie.get(e.id)!.includes(clave))
+        .map((e) => ({ id: e.id, nombre: e.nombre }))
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, idioma)),
+      vedas: vedasData
+        .filter((v) => v.zona !== "Aguas continentales" && estadosDeVeda(v).includes(clave))
+        .map((v) => v.id),
+      vedasContinentales,
+    }
+  }
+  return resultado
+}
 
 // Vedas que no pertenecen a un solo litoral, para que las cifras de arriba
 // cuadren con el total del calendario.
@@ -264,31 +276,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2 text-center md:text-left">{t.litorales}</h2>
           <p className="text-lg text-gray-600 mb-8 text-center md:text-left">{t.litoralesTexto}</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {litorales.map((l) => (
-              <div key={l.region} className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${l.fondo} p-6 text-white shadow-lg md:p-8 tema-fijo`}>
-                <Waves className="absolute -right-6 -bottom-6 h-40 w-40 text-white/10" aria-hidden="true" />
-                <h3 className="text-2xl font-bold">{etiquetaRegion(idioma, l.region)}</h3>
-                <p className="text-teal-100">{t[l.clave]}</p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    href={`${ruta("/especies")}?region=${encodeURIComponent(l.region)}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium backdrop-blur-sm hover:bg-white/25"
-                  >
-                    <Fish className="h-4 w-4" aria-hidden="true" />
-                    <span className="tabular-nums">{l.pesquerias}</span> {t.pesquerias}
-                  </Link>
-                  <Link
-                    href={`${ruta("/vedas")}?zona=${encodeURIComponent(l.zonaVeda)}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium backdrop-blur-sm hover:bg-white/25"
-                  >
-                    <Calendar className="h-4 w-4" aria-hidden="true" />
-                    <span className="tabular-nums">{l.vedas}</span> {t.vedas}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          <MapaLitorales estados={estadosDelMapa(idioma)} litorales={litorales} continentales={continentales} />
           <p className="mt-4 text-sm text-gray-600 text-center md:text-left">
             {t.ademas}{" "}
             <Link href={`${ruta("/vedas")}?zona=${encodeURIComponent(vedasNacionales.zona)}`} className="font-medium text-teal-700 underline-offset-2 hover:underline">

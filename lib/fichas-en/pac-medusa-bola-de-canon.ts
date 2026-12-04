@@ -5,11 +5,11 @@ const ficha: TraduccionEspecie = {
   nombre: "Cannonball jellyfish",
   zona: "Pacific coast",
   captura: "13,000 tonnes",
-  descripcion: "Jellyfish (Stomolophus sp.) of the Gulf of California that forms large aggregations, caught with dip nets; a secondary spring fishery",
+  descripcion: "Jellyfish (Stomolophus sp) of the Gulf of California that forms large aggregations, caught with dip nets; a secondary spring fishery",
   ficha: {
     generalidades: {
       descripcion: [
-        "The cannonball jellyfish (Stomolophus sp.) forms breeding aggregations that can range from a few meters to tens of meters wide and kilometers long. Aggregations vary in space and time, but generally occur between March and May. In the Gulf of California the fishery takes place at specific coastal locations that can change from season to season; for example, in the 2013 season 19 processing plants were set up between Guaymas and Las Guásimas, along a 40-kilometer stretch. In Sonora, the main producing centers have been Las Guásimas and Golfo de Santa Clara. It has been an important economic activity since 2001, an alternative to resources such as sierra mackerel (Scomberomorus spp.) or others closed in spring (shrimp, swimming crab, sharks and rays).",
+        "The cannonball jellyfish (Stomolophus sp) forms breeding aggregations that can range from a few meters to tens of meters wide and kilometers long. Aggregations vary in space and time, but generally occur between March and May. In the Gulf of California the fishery takes place at specific coastal locations that can change from season to season; for example, in the 2013 season 19 processing plants were set up between Guaymas and Las Guásimas, along a 40-kilometer stretch. In Sonora, the main producing centers have been Las Guásimas and Golfo de Santa Clara. It has been an important economic activity since 2001, an alternative to resources such as sierra mackerel (Scomberomorus spp) or others closed in spring (shrimp, swimming crab, sharks and rays).",
       ],
       embarcaciones:
         "Fishing takes advantage of the resource's gregarious nature and is done in the strip 20 to 1,000 meters from the coast, usually near coastal lagoons or bays with sandy or muddy bottoms, 2 to 20 meters deep, on sunny, calm days. It is done from small boats with outboard engines of 25 to 80 horsepower and a carrying capacity of one to five tonnes, crewed by two to four fishers. Dip nets are used with a metal hoop 40 to 50 centimeters across and a handle about 2 meters long, holding a bag of fishing netting (usually 4 to 6 inch mesh). Occasionally a gillnet («rampa») is used as a barrier that, with the help of the current, brings the jellyfish to the surface, where they are caught with the dip net; this is more common in the Upper Gulf of California.",
@@ -80,7 +80,7 @@ const ficha: TraduccionEspecie = {
         avance: "No information",
       },
       {
-        recomendacion: "Promote the inclusion of Stomolophus sp. on the list of species imported by China and other destination countries for this fishery's product.",
+        recomendacion: "Promote the inclusion of Stomolophus sp on the list of species imported by China and other destination countries for this fishery's product.",
         avance: "No information",
       },
       REC.bitacoras,

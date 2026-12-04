@@ -84,7 +84,7 @@ const ficha: TraduccionEspecie = {
       ],
     },
     ambiente: [
-      "Rises and falls in snook (Centropomus spp.) catches reflect seasonal environmental changes and the effects of El Niño and La Niña. Dry years also affect reproduction, since coastal lagoons that close off need heavy rain to open their mouths so that males can leave the lagoons to meet the females that live at sea. The correlation between sea surface temperature and snook catch per unit effort has been analyzed, finding a negative trend in which sea surface temperature explained 48% of the variability.",
+      "Rises and falls in snook (Centropomus spp) catches reflect seasonal environmental changes and the effects of El Niño and La Niña. Dry years also affect reproduction, since coastal lagoons that close off need heavy rain to open their mouths so that males can leave the lagoons to meet the females that live at sea. The correlation between sea surface temperature and snook catch per unit effort has been analyzed, finding a negative trend in which sea surface temperature explained 48% of the variability.",
     ],
     normatividad: [
       {

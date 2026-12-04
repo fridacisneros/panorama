@@ -16,6 +16,7 @@ import {
   type RecomendacionSFW,
 } from "@/lib/sustentabilidad-data"
 import { useIdioma } from "@/components/idioma-provider"
+import { CientificoFicha } from "@/components/cientifico-ficha"
 import { etiquetaAval, fechaISO, type Idioma } from "@/lib/i18n"
 
 const TEXTOS = {
@@ -256,7 +257,7 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
         {nota && (
           <p className="flex gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{nota}</span>
+            <span><CientificoFicha texto={nota} /></span>
           </p>
         )}
 
@@ -273,13 +274,13 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
             {mscOrdenado.map((m) => (
               <li key={m.url}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <EnlaceExterno href={m.url}>{m.nombre}</EnlaceExterno>
+                  <EnlaceExterno href={m.url}><CientificoFicha texto={m.nombre} /></EnlaceExterno>
                   {msc.length > 1 && <Pastilla clase={claseMSC[m.estado]}>{et(m.estado)}</Pastilla>}
                 </div>
                 {m.alcance && (
-                  <p className="mt-1 text-xs font-medium text-amber-700">{t.alcance} {m.alcance}</p>
+                  <p className="mt-1 text-xs font-medium text-amber-700">{t.alcance} <CientificoFicha texto={m.alcance} /></p>
                 )}
-                {m.detalle && <p className="mt-0.5 text-gray-600">{m.detalle}</p>}
+                {m.detalle && <p className="mt-0.5 text-gray-600"><CientificoFicha texto={m.detalle} /></p>}
               </li>
             ))}
           </ul>
@@ -310,12 +311,12 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
                   </span>
                 </span>
                 <div className="min-w-0 flex-1">
-                  <EnlaceExterno href={f.url}>{f.nombre}</EnlaceExterno>
+                  <EnlaceExterno href={f.url}><CientificoFicha texto={f.nombre} /></EnlaceExterno>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     <Pastilla clase={SIN_DATO}>{t.tipoFip(et(f.tipo))}</Pastilla>
                     {f.estado !== "Activo" && <Pastilla clase={claseMSC["En evaluación"]}>{et(f.estado)}</Pastilla>}
                   </div>
-                  {f.nota && <p className="mt-1 text-xs text-amber-700">{f.nota}</p>}
+                  {f.nota && <p className="mt-1 text-xs text-amber-700"><CientificoFicha texto={f.nota} /></p>}
                 </div>
               </li>
             ))}
@@ -363,7 +364,7 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
               const nombre = (
                 <span className="min-w-0">
                   <span className="font-medium text-gray-800">{especie}</span>{" "}
-                  <span className="text-xs italic text-gray-500">{cientifico}</span>
+                  <span className="text-xs text-gray-500"><CientificoFicha texto={cientifico} /></span>
                 </span>
               )
               const conteos = (

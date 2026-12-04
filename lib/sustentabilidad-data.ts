@@ -248,7 +248,7 @@ export const sustentabilidad: Record<string, Sustentabilidad> = {
       {
         nombre: "Southern Gulf of California Thread Herring",
         estado: "Certificada",
-        detalle: "Sardina crinuda (Opisthonema spp.) con red de cerco, Sinaloa y Nayarit. Certificada desde 2016; vigente hasta el 14/04/2027.",
+        detalle: "Sardina crinuda (Opisthonema spp) con red de cerco, Sinaloa y Nayarit. Certificada desde 2016; vigente hasta el 14/04/2027.",
         url: "https://fisheries.msc.org/en/fisheries/southern-gulf-of-california-thread-herring/",
       },
     ],

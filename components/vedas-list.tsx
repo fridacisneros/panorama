@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import type { VedaData } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
+import { CientificoVeda } from "@/components/texto-cientifico"
 import { etiquetaTipoVeda, etiquetaZona, fechaDiaMes, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
@@ -83,7 +84,7 @@ export function VedasList({ vedas }: VedasListProps) {
                   <div>
                     <h3 className="text-base font-semibold leading-snug text-gray-900">{etiquetaPesqueria(idioma, veda.pesqueria)}</h3>
                     {veda.nombreCientifico && (
-                      <p className="text-xs italic text-gray-500">{veda.nombreCientifico}</p>
+                      <p className="text-xs text-gray-500"><CientificoVeda texto={veda.nombreCientifico} /></p>
                     )}
                   </div>
 

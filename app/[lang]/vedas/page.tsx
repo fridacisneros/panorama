@@ -24,12 +24,14 @@ const TEXTOS = {
     cumplimientoTexto:
       "El respeto a los períodos de veda es obligatorio y su incumplimiento está sujeto a sanciones establecidas en la normatividad pesquera vigente.",
     tipos: "Tipos de Vedas",
-    fija: "Veda Fija",
+    tiposIntro:
+      "Las vedas temporales prohíben la pesca solo durante una parte del año; fuera de ese periodo la especie se puede aprovechar conforme a su regulación. Pueden ser fijas o variables. Las permanentes, en cambio, rigen todo el año.",
+    fija: "Veda Temporal Fija",
     fijaPuntos: [
       "Tiene fechas específicas que se repiten todos los años.",
       "No cambia aunque varíen las condiciones climáticas o biológicas.",
     ],
-    variable: "Veda Variable",
+    variable: "Veda Temporal Variable",
     variablePuntos: [
       "No tiene fechas fijas: la autoridad la ajusta según información científica.",
       "Se basa en: periodos reales de reproducción, niveles de población, condiciones ambientales.",
@@ -58,12 +60,14 @@ const TEXTOS = {
     cumplimientoTexto:
       "Observing closure periods is mandatory, and violations are subject to the penalties set out in current fisheries regulations.",
     tipos: "Types of closures",
-    fija: "Fixed closure",
+    tiposIntro:
+      "Seasonal closures ban fishing only during part of the year; outside that period the species can be fished under its regulations. They can be fixed or variable. Permanent closures, by contrast, apply all year round.",
+    fija: "Fixed seasonal closure",
     fijaPuntos: [
       "It has specific dates that repeat every year.",
       "It doesn't change even if weather or biological conditions vary.",
     ],
-    variable: "Variable closure",
+    variable: "Variable seasonal closure",
     variablePuntos: [
       "It has no fixed dates: the authority adjusts it based on scientific information.",
       "It is based on actual spawning periods, population levels and environmental conditions.",
@@ -128,7 +132,8 @@ export default function VedasPage() {
 
             {/* Tipos de Vedas */}
             <div className="border-t border-gray-200 pt-6">
-              <h4 className="font-semibold text-gray-900 mb-4 text-lg">{t.tipos}</h4>
+              <h4 className="font-semibold text-gray-900 mb-2 text-lg">{t.tipos}</h4>
+              <p className="text-gray-700 text-sm mb-4">{t.tiposIntro}</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {TIPOS.map((tipo) => (
                   <div key={tipo.titulo} className={`${tipo.caja} border-2 rounded-lg p-4`}>

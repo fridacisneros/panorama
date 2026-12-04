@@ -42,7 +42,7 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "2. Fishery Management Plan",
-        disposicion: "Management Plan for the Geoduck (Panopea spp.) Fishery off the coasts of Baja California. Management Plan for the Geoduck (Panopea globosa) Fishery off the coasts of Sonora.",
+        disposicion: "Management Plan for the Geoduck (Panopea spp) Fishery off the coasts of Baja California. Management Plan for the Geoduck (Panopea globosa) Fishery off the coasts of Sonora.",
         sustento: "DOF: 23/03/2012 (Baja California) and 07/11/2012 (Sonora).",
       },
       { instrumento: "3. Type of access", disposicion: "Commercial fishing permit for geoduck.", sustento: SUSTENTO.opinion2023 },

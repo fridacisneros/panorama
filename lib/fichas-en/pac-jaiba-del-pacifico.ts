@@ -56,7 +56,7 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "2. Fishery Management Plan",
-        disposicion: "Fishery Management Plan for Swimming Crab (Callinectes spp.) of Sinaloa and Sonora.",
+        disposicion: "Fishery Management Plan for Swimming Crab (Callinectes spp) of Sinaloa and Sonora.",
         sustento: "DOF: 15/07/2014.",
       },
       { instrumento: "3. Type of access", disposicion: "Commercial fishing permit for swimming crab.", sustento: SUSTENTO.opinion2023 },

@@ -6,11 +6,11 @@ import { metadataSeccion } from "@/lib/site"
 const TEXTOS: Record<Idioma, { titulo: string; descripcion: string }> = {
   es: {
     titulo: "Biblioteca normativa",
-    descripcion: "Leyes, reglamentos, normas oficiales mexicanas y acuerdos que regulan la pesca en México, con enlaces para consultar y descargar cada documento.",
+    descripcion: "Leyes y reglamentos, normas oficiales mexicanas (NOM), avisos de autorización, planes de manejo, zonas de refugio pesquero, la Carta Nacional Pesquera y las vedas de México, con enlaces para consultar y descargar cada documento.",
   },
   en: {
     titulo: "Regulations library",
-    descripcion: "Laws, regulations, Official Mexican Standards and agreements governing fishing in Mexico, with links to view and download each document.",
+    descripcion: "Laws and regulations, Official Mexican Standards (NOM), authorization notices, management plans, fishery refuge zones, the National Fisheries Chart and fishing closures in Mexico, with links to view and download each document.",
   },
 }
 

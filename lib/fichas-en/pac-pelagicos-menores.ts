@@ -62,7 +62,7 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "4. Minimum size",
-        disposicion: "Pacific sardine (Sardinops sagax): 150 mm standard length. Thread herring (Opisthonema spp.): 160 mm standard length (140 mm in the southern Gulf of California). Northern anchovy (Engraulis mordax): 100 mm standard length. Maximum allowed share below minimum size: 33% for Pacific sardine, 38% for thread herring and 46% for anchovy.",
+        disposicion: "Pacific sardine (Sardinops sagax): 150 mm standard length. Thread herring (Opisthonema spp): 160 mm standard length (140 mm in the southern Gulf of California). Northern anchovy (Engraulis mordax): 100 mm standard length. Maximum allowed share below minimum size: 33% for Pacific sardine, 38% for thread herring and 46% for anchovy.",
         sustento: "Sections 4.2, 4.2.1, 4.2.2 and 4.2.3 of NOM-003-SAG/PESC-2018 (DOF: 12/03/2019); Regulatory agreement (DOF: 08/10/2019).",
       },
       {

@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { type VedaData, isVedaActive } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
+import { CientificoVeda } from "@/components/texto-cientifico"
 import { MESES_CORTOS, etiquetaTipoVeda, etiquetaZona, fechaDiaMes, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
@@ -180,7 +181,7 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {seleccion.nombreCientifico && (
                   <>
-                    <span className="italic text-gray-600">{seleccion.nombreCientifico}</span>
+                    <span className="text-gray-600"><CientificoVeda texto={seleccion.nombreCientifico} /></span>
                     <span className="text-gray-400">·</span>
                   </>
                 )}
@@ -256,7 +257,7 @@ export function VedasTimeline({ vedas }: VedasTimelineProps) {
                             <div className="flex w-32 shrink-0 flex-col pr-2 sm:w-44" title={`${etiquetaPesqueria(idioma, veda.pesqueria)} · ${etiquetaRegionVeda(idioma, veda.region)}`}>
                               <span className="truncate text-xs font-medium text-gray-800 sm:text-sm">{etiquetaPesqueria(idioma, veda.pesqueria)}</span>
                               {veda.nombreCientifico && (
-                                <span className="truncate text-[10px] italic leading-tight text-gray-500 sm:text-xs">{veda.nombreCientifico}</span>
+                                <span className="truncate text-[10px] leading-tight text-gray-500 sm:text-xs"><CientificoVeda texto={veda.nombreCientifico} /></span>
                               )}
                             </div>
                             <div className="relative h-5 flex-1 rounded" style={{ backgroundImage: gridBg }}>

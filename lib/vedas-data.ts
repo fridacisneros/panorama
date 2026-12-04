@@ -124,7 +124,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4888578&fecha=30/04/1999",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4947983&fecha=30/04/1999",
     "fechaPublicacion": "30/04/99",
     "nombreAcuerdo": "AVISO por el que se modifica la veda establecida en el diverso publicado el 16 de marzo de 1994",
     "status": "Activa"
@@ -142,7 +142,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4888578&fecha=30/04/1999",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4947983&fecha=30/04/1999",
     "fechaPublicacion": "30/04/99",
     "nombreAcuerdo": "AVISO por el que se modifica la veda establecida en el diverso publicado el 16 de marzo de 1994",
     "status": "Activa"
@@ -160,7 +160,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4888578&fecha=30/04/1999",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4947983&fecha=30/04/1999",
     "fechaPublicacion": "30/04/99",
     "nombreAcuerdo": "AVISO por el que se modifica la veda establecida en el diverso publicado el 16 de marzo de 1994",
     "status": "Activa"
@@ -178,7 +178,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",    
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4887135&fecha=04/11/1996",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4904547&fecha=04/11/1996",
     "fechaPublicacion": "04/11/96",
     "nombreAcuerdo": "AVISO por el que se modifica la veda establecida en el diverso publicado el 16 de marzo de 1994",
     "status": "Activa"
@@ -187,7 +187,7 @@ export const vedasData: VedaData[] = [
     "id": "9",
     "tipoVeda": "Permanente",
     "pesqueria": "Camarón sintético",
-    "nombreCientifico": "Trachypenaeus similis",
+    "nombreCientifico": "Rimapenaeus similis",
     "region": "Laguna de Términos, Campeche",
     "zona": "Golfo de México y Mar Caribe",
     "fechaInicio1": "01-01",
@@ -196,7 +196,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4887135&fecha=04/11/1996",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4904547&fecha=04/11/1996",
     "fechaPublicacion": "04/11/96",
     "nombreAcuerdo": "AVISO por el que se modifica la veda establecida en el diverso publicado el 16 de marzo de 1994",
     "status": "Activa"
@@ -205,7 +205,7 @@ export const vedasData: VedaData[] = [
     "id": "10",
     "tipoVeda": "Permanente",
     "pesqueria": "Camarón sintético",
-    "nombreCientifico": "Trachypenaeus constrictus",
+    "nombreCientifico": "Rimapenaeus constrictus",
     "region": "Campeche, Quintana Roo, Yucatán (Sistemas lagunares)",
     "zona": "Golfo de México y Mar Caribe",
     "fechaInicio1": "01-01",
@@ -214,7 +214,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4888263&fecha=23/09/1997",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4894919&fecha=23/09/1997",
     "fechaPublicacion": "23/09/97",
     "nombreAcuerdo": "AVISO por el que se modifica la veda establecida en el diverso publicado el 16 de marzo de 1994",
     "status": "Activa"
@@ -232,7 +232,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -241,7 +241,7 @@ export const vedasData: VedaData[] = [
     "id": "12",
     "tipoVeda": "Permanente",
     "pesqueria": "Caracol lanceta",
-    "nombreCientifico": "Strombus costatus",
+    "nombreCientifico": "Lobatus costatus",
     "region": "Yucatán (Litoral)",
     "zona": "Golfo de México y Mar Caribe",
     "fechaInicio1": "01-01",
@@ -250,7 +250,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -259,7 +259,7 @@ export const vedasData: VedaData[] = [
     "id": "13",
     "tipoVeda": "Permanente",
     "pesqueria": "Caracol tomburro",
-    "nombreCientifico": "Xancus sp",
+    "nombreCientifico": "Turbinella sp",
     "region": "Yucatán (Litoral)",
     "zona": "Golfo de México y Mar Caribe",
     "fechaInicio1": "01-01",
@@ -268,7 +268,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -286,7 +286,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -295,7 +295,7 @@ export const vedasData: VedaData[] = [
     "id": "15",
     "tipoVeda": "Permanente",
     "pesqueria": "Caracol chactel",
-    "nombreCientifico": "Pleuroploca gigantea",
+    "nombreCientifico": "Triplofusus giganteus",
     "region": "Yucatán (Litoral)",
     "zona": "Golfo de México y Mar Caribe",
     "fechaInicio1": "01-01",
@@ -304,7 +304,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -322,7 +322,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -349,7 +349,7 @@ export const vedasData: VedaData[] = [
     "id": "18",
     "tipoVeda": "Permanente",
     "pesqueria": "Elefante marino",
-    "nombreCientifico": "Macrorhinus angustirostris",
+    "nombreCientifico": "Mirounga angustirostris",
     "region": "Nacional",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -358,7 +358,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -376,7 +376,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -394,7 +394,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -412,7 +412,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -421,7 +421,7 @@ export const vedasData: VedaData[] = [
     "id": "22",
     "tipoVeda": "Permanente",
     "pesqueria": "Mantarraya gigante",
-    "nombreCientifico": "Manta birostris",
+    "nombreCientifico": "Mobula birostris",
     "region": "Revillagigedo, Guadalupe (12 millas náuticas)",
     "zona": "Océano Pacífico",
     "fechaInicio1": "01-01",
@@ -430,7 +430,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868397&fecha=25/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4681015&fecha=25/03/1994",
     "fechaPublicacion": "25/03/94",
     "nombreAcuerdo": "AVISO por el que se establece veda permanente para todas las especies de mantarraya",
     "status": "Activa"
@@ -439,7 +439,7 @@ export const vedasData: VedaData[] = [
     "id": "23",
     "tipoVeda": "Permanente",
     "pesqueria": "Mantarraya japonesa",
-    "nombreCientifico": "Mobula japanica",
+    "nombreCientifico": "Mobula mobular",
     "region": "Revillagigedo, Guadalupe (12 millas náuticas)",
     "zona": "Océano Pacífico",
     "fechaInicio1": "01-01",
@@ -448,7 +448,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868397&fecha=25/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4681015&fecha=25/03/1994",
     "fechaPublicacion": "25/03/94",
     "nombreAcuerdo": "AVISO por el que se establece veda permanente para todas las especies de mantarraya",
     "status": "Activa"
@@ -466,7 +466,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868397&fecha=25/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4681015&fecha=25/03/1994",
     "fechaPublicacion": "25/03/94",
     "nombreAcuerdo": "AVISO por el que se establece veda permanente para todas las especies de mantarraya",
     "status": "Activa"
@@ -475,7 +475,7 @@ export const vedasData: VedaData[] = [
     "id": "25",
     "tipoVeda": "Permanente",
     "pesqueria": "Mantarraya gigante",
-    "nombreCientifico": "Manta birostris",
+    "nombreCientifico": "Mobula birostris",
     "region": "Nacional",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -493,7 +493,7 @@ export const vedasData: VedaData[] = [
     "id": "26",
     "tipoVeda": "Permanente",
     "pesqueria": "Mantarraya japonesa",
-    "nombreCientifico": "Mobula japanica",
+    "nombreCientifico": "Mobula mobular",
     "region": "Nacional",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -556,7 +556,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518748&fecha=06/04/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518302&fecha=06/04/2018",
     "fechaPublicacion": "06/04/18",
     "nombreAcuerdo": "ACUERDO por el que se establece veda permanente para todas las especies de pepino de mar",
     "status": "Activa"
@@ -574,7 +574,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518748&fecha=06/04/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518302&fecha=06/04/2018",
     "fechaPublicacion": "06/04/18",
     "nombreAcuerdo": "ACUERDO por el que se establece veda permanente para todas las especies de pepino de mar",
     "status": "Activa"
@@ -592,7 +592,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518748&fecha=06/04/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518302&fecha=06/04/2018",
     "fechaPublicacion": "06/04/18",
     "nombreAcuerdo": "ACUERDO por el que se establece veda permanente para todas las especies de pepino de mar",
     "status": "Activa"
@@ -610,7 +610,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518748&fecha=06/04/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5518302&fecha=06/04/2018",
     "fechaPublicacion": "06/04/18",
     "nombreAcuerdo": "ACUERDO por el que se establece veda permanente para todas las especies de pepino de mar",
     "status": "Activa"
@@ -619,7 +619,7 @@ export const vedasData: VedaData[] = [
     "id": "33",
     "tipoVeda": "Permanente",
     "pesqueria": "Marlín negro",
-    "nombreCientifico": "Makaira indica",
+    "nombreCientifico": "Istiompax indica",
     "region": "Zonas A y B (0-50 millas/comercial)",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -628,7 +628,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -646,7 +646,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -655,7 +655,7 @@ export const vedasData: VedaData[] = [
     "id": "35",
     "tipoVeda": "Permanente",
     "pesqueria": "Marlín rayado",
-    "nombreCientifico": "Tetrapturus audax",
+    "nombreCientifico": "Kajikia audax",
     "region": "Zonas A y B (0-50 millas/comercial)",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -664,7 +664,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -673,7 +673,7 @@ export const vedasData: VedaData[] = [
     "id": "36",
     "tipoVeda": "Permanente",
     "pesqueria": "Marlín blanco",
-    "nombreCientifico": "Tetrapturus albidus",
+    "nombreCientifico": "Kajikia albida",
     "region": "Zonas A y B (0-50 millas/comercial)",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -682,7 +682,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -700,7 +700,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -718,7 +718,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -727,7 +727,7 @@ export const vedasData: VedaData[] = [
     "id": "39",
     "tipoVeda": "Permanente",
     "pesqueria": "Pez espada",
-    "nombreCientifico": "Xiphia gladius",
+    "nombreCientifico": "Xiphias gladius",
     "region": "Zonas A y B (0-50 millas/comercial)",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -736,7 +736,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -808,7 +808,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -826,7 +826,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -844,7 +844,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -862,7 +862,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -880,7 +880,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -889,7 +889,7 @@ export const vedasData: VedaData[] = [
     "id": "48",
     "tipoVeda": "Permanente",
     "pesqueria": "Tortuga prieta",
-    "nombreCientifico": "Chelonia agassizi",
+    "nombreCientifico": "Chelonia agassizii",
     "region": "Nacional",
     "zona": "Nacional",
     "fechaInicio1": "01-01",
@@ -898,7 +898,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -916,7 +916,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -925,7 +925,7 @@ export const vedasData: VedaData[] = [
     "id": "50",
     "tipoVeda": "Permanente",
     "pesqueria": "Tortuga crusilla",
-    "nombreCientifico": "Staurotypus salvini",
+    "nombreCientifico": "Staurotypus salvinii",
     "region": "Tabasco, Chiapas, Oaxaca (Aguas interiores)",
     "zona": "Aguas continentales",
     "fechaInicio1": "01-01",
@@ -934,7 +934,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -952,7 +952,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -961,7 +961,7 @@ export const vedasData: VedaData[] = [
     "id": "52",
     "tipoVeda": "Permanente",
     "pesqueria": "Tortuga jicotea",
-    "nombreCientifico": "Pseudemys scripta ornata",
+    "nombreCientifico": "Trachemys ornata",
     "region": "Múltiples estados (Aguas interiores)",
     "zona": "Aguas continentales",
     "fechaInicio1": "01-01",
@@ -970,7 +970,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -979,7 +979,7 @@ export const vedasData: VedaData[] = [
     "id": "53",
     "tipoVeda": "Permanente",
     "pesqueria": "Tortuga blanca dulce",
-    "nombreCientifico": "Triony ater",
+    "nombreCientifico": "Apalone atra",
     "region": "Coahuila (Aguas interiores)",
     "zona": "Aguas continentales",
     "fechaInicio1": "01-01",
@@ -988,7 +988,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -997,7 +997,7 @@ export const vedasData: VedaData[] = [
     "id": "54",
     "tipoVeda": "Permanente",
     "pesqueria": "Tortuga aplanada",
-    "nombreCientifico": "Dermatemys maewi",
+    "nombreCientifico": "Dermatemys mawii",
     "region": "Múltiples estados sur (Aguas interiores)",
     "zona": "Aguas continentales",
     "fechaInicio1": "01-01",
@@ -1006,7 +1006,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -1024,7 +1024,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -1042,7 +1042,7 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/94",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda",
     "status": "Activa"
@@ -1061,9 +1061,9 @@ export const vedasData: VedaData[] = [
     "fechaTermino2": "",
     "fechaInicio3": "",
     "fechaTermino3": "",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348479&fecha=13/06/2014",
-    "fechaPublicacion": "13/06/2014",
-    "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para jaiba",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5623156&fecha=07/07/2021",
+    "fechaPublicacion": "07/07/2021",
+    "nombreAcuerdo": "ACUERDO por el que se modifica la veda de abulón establecida en el Aviso publicado el 16 de marzo de 1994",
     "status": "Inactiva"
   },
   {
@@ -1124,7 +1124,7 @@ export const vedasData: VedaData[] = [
     "id": "61",
     "tipoVeda": "Temporal Fija",
     "pesqueria": "Almeja catarina",
-    "nombreCientifico": "Argopecten circularis",
+    "nombreCientifico": "Argopecten ventricosus",
     "region": "BC y BCS (Litoral)",
     "zona": "Océano Pacífico",
     "fechaInicio1": "12-15",
@@ -1134,7 +1134,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1152,7 +1152,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5616476&fecha=16/04/2021",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5616101&fecha=16/04/2021",
     "fechaPublicacion": "16/04/2021",
     "nombreAcuerdo": "ACUERDO por el que se modifica el diverso por el que se establece veda temporal para la almeja chocolata"
   },
@@ -1170,7 +1170,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5616476&fecha=16/04/2021",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5616102&fecha=16/04/2021",
     "fechaPublicacion": "16/04/2021",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para la almeja generosa"
   },
@@ -1188,7 +1188,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5651985&fecha=18/05/2022",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5652483&fecha=18/05/2022",
     "fechaPublicacion": "18/05/2022",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para las especies de atún"
   },
@@ -1206,7 +1206,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5651985&fecha=18/05/2022",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5652483&fecha=18/05/2022",
     "fechaPublicacion": "18/05/2022",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para las especies de atún"
   },
@@ -1224,7 +1224,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5651985&fecha=18/05/2022",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5652483&fecha=18/05/2022",
     "fechaPublicacion": "18/05/2022",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para las especies de atún"
   },
@@ -1242,7 +1242,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5651985&fecha=18/05/2022",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5652483&fecha=18/05/2022",
     "fechaPublicacion": "18/05/2022",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para las especies de atún"
   },
@@ -1250,7 +1250,7 @@ export const vedasData: VedaData[] = [
     "id": "69",
     "tipoVeda": "Temporal Fija",
     "pesqueria": "Bagre",
-    "nombreCientifico": "Ictalurus dugessi",
+    "nombreCientifico": "Ictalurus dugesii",
     "region": "Lago Chapala, Jalisco y Michoacán",
     "zona": "Aguas continentales",
     "fechaInicio1": "05-01",
@@ -1260,7 +1260,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1278,7 +1278,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1296,7 +1296,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1314,7 +1314,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1332,7 +1332,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5524050&fecha=22/05/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5523532&fecha=22/05/2018",
     "fechaPublicacion": "22/05/2018",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para callo de hacha"
   },
@@ -1350,7 +1350,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5524050&fecha=22/05/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5523532&fecha=22/05/2018",
     "fechaPublicacion": "22/05/2018",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para callo de hacha"
   },
@@ -1368,7 +1368,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5524050&fecha=22/05/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5523532&fecha=22/05/2018",
     "fechaPublicacion": "22/05/2018",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para callo de hacha"
   },
@@ -1386,7 +1386,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5524050&fecha=22/05/2018",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5523532&fecha=22/05/2018",
     "fechaPublicacion": "22/05/2018",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para callo de hacha"
   },
@@ -1404,7 +1404,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5611659&fecha=10/02/2021",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5611232&fecha=10/02/2021",
     "fechaPublicacion": "10/02/2021",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para callo de hacha"
   },
@@ -1422,7 +1422,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5611659&fecha=10/02/2021",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5611232&fecha=10/02/2021",
     "fechaPublicacion": "10/02/2021",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para callo de hacha"
   },
@@ -1440,7 +1440,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1458,7 +1458,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5491054&fecha=19/07/2017",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5490791&fecha=19/07/2017",
     "fechaPublicacion": "19/07/2017",
     "nombreAcuerdo": "ACUERDO por el que se modifica la veda para el caracol rosa"
   },
@@ -1476,7 +1476,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5020837&fecha=06/05/2008",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5036994&fecha=06/05/2008",
     "fechaPublicacion": "06/05/2008",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para especies de caracol"
   },
@@ -1494,7 +1494,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5446078&fecha=04/08/2016",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5446780&fecha=04/08/2016",
     "fechaPublicacion": "04/08/2016",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para el cangrejo azul"
   },
@@ -1512,7 +1512,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1530,7 +1530,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096659&fecha=25/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090294&fecha=25/08/2005",
     "fechaPublicacion": "25/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para la curvina golfina"
   },
@@ -1548,7 +1548,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1566,7 +1566,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348479&fecha=13/06/2014",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348653&fecha=13/06/2014",
     "fechaPublicacion": "13/06/2014",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para jaiba"
   },
@@ -1584,7 +1584,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348479&fecha=13/06/2014",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348653&fecha=13/06/2014",
     "fechaPublicacion": "13/06/2014",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para jaiba"
   },
@@ -1602,7 +1602,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348479&fecha=13/06/2014",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5348653&fecha=13/06/2014",
     "fechaPublicacion": "13/06/2014",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para jaiba"
   },
@@ -1620,7 +1620,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096857&fecha=31/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090779&fecha=31/08/2005",
     "fechaPublicacion": "31/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para langosta"
   },
@@ -1638,7 +1638,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096857&fecha=31/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090779&fecha=31/08/2005",
     "fechaPublicacion": "31/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para langosta"
   },
@@ -1656,7 +1656,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096857&fecha=31/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090779&fecha=31/08/2005",
     "fechaPublicacion": "31/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para langosta"
   },
@@ -1674,7 +1674,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5703179&fecha=26/09/2023",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5702894&fecha=26/09/2023",
     "fechaPublicacion": "26/09/2023",
     "nombreAcuerdo": "ACUERDO por el que se modifica la veda de langosta en la zona II"
   },
@@ -1692,7 +1692,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5703179&fecha=26/09/2023",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5702894&fecha=26/09/2023",
     "fechaPublicacion": "26/09/2023",
     "nombreAcuerdo": "ACUERDO por el que se modifica la veda de langosta en la zona II"
   },
@@ -1710,7 +1710,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5703179&fecha=26/09/2023",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5702894&fecha=26/09/2023",
     "fechaPublicacion": "26/09/2023",
     "nombreAcuerdo": "ACUERDO por el que se modifica la veda de langosta en la zona II"
   },
@@ -1728,7 +1728,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5718993&fecha=15/05/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5726800&fecha=15/05/2024",
     "fechaPublicacion": "15/05/2024",
     "nombreAcuerdo": "ACUERDO por el que se establece la veda de langosta en la zona III"
   },
@@ -1746,7 +1746,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5718993&fecha=15/05/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5726800&fecha=15/05/2024",
     "fechaPublicacion": "15/05/2024",
     "nombreAcuerdo": "ACUERDO por el que se establece la veda de langosta en la zona III"
   },
@@ -1764,7 +1764,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5718993&fecha=15/05/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5726800&fecha=15/05/2024",
     "fechaPublicacion": "15/05/2024",
     "nombreAcuerdo": "ACUERDO por el que se establece la veda de langosta en la zona III"
   },
@@ -1782,7 +1782,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096857&fecha=31/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090779&fecha=31/08/2005",
     "fechaPublicacion": "31/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para langosta"
   },
@@ -1800,7 +1800,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096857&fecha=31/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090779&fecha=31/08/2005",
     "fechaPublicacion": "31/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para langosta"
   },
@@ -1818,7 +1818,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5096857&fecha=31/08/2005",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=2090779&fecha=31/08/2005",
     "fechaPublicacion": "31/08/2005",
     "nombreAcuerdo": "ACUERDO por el que se establece veda temporal para langosta"
   },
@@ -1836,7 +1836,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1854,7 +1854,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1872,7 +1872,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1890,7 +1890,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1908,7 +1908,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5135886&fecha=31/03/2010",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5137177&fecha=31/03/2010",
     "fechaPublicacion": "31/03/2010",
     "nombreAcuerdo": "ACUERDO por el que se establece veda para especies de aguas continentales"
   },
@@ -1926,7 +1926,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1944,7 +1944,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4868359&fecha=16/03/1994",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=4678590&fecha=16/03/1994",
     "fechaPublicacion": "16/03/1994",
     "nombreAcuerdo": "AVISO por el que se da a conocer el establecimiento de épocas y zonas de veda"
   },
@@ -1962,7 +1962,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5411228&fecha=16/10/2015",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5411876&fecha=16/10/2015",
     "fechaPublicacion": "16/10/2015",
     "nombreAcuerdo": "ACUERDO por el que se modifica la veda para lisa y liseta"
   },
@@ -1980,7 +1980,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "02-01",
     "fechaTermino3": "02-28",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5411228&fecha=16/10/2015",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5411876&fecha=16/10/2015",
     "fechaPublicacion": "16/10/2015",
     "nombreAcuerdo": "ACUERDO por el que se modifica la veda para lisa y liseta"
   },
@@ -2168,7 +2168,7 @@ export const vedasData: VedaData[] = [
     "id": "120",
     "tipoVeda": "Temporal Fija",
     "pesqueria": "Ostión de roca",
-    "nombreCientifico": "Crassostrea iridescens",
+    "nombreCientifico": "Striostrea prismatica",
     "region": "Sinaloa-Chiapas",
     "zona": "Océano Pacífico",
     "fechaInicio1": "06-01",
@@ -2492,7 +2492,7 @@ export const vedasData: VedaData[] = [
     "id": "138",
     "tipoVeda": "Temporal Fija",
     "pesqueria": "Tilapia",
-    "nombreCientifico": "Tilapia rendalli",
+    "nombreCientifico": "Coptodon rendalli",
     "region": "Presa El Infiernillo, Michoacán-Guerrero",
     "zona": "Aguas continentales",
     "fechaInicio1": "05-01",
@@ -2610,7 +2610,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5715468&fecha=14/03/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5720212&fecha=14/03/2024",
     "fechaPublicacion": "14/03/24",
     "nombreAcuerdo": "ACUERDO por el que se establece el inicio de la veda temporal para camarón del Pacífico"
   },
@@ -2628,7 +2628,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5718075&fecha=30/04/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5725054&fecha=30/04/2024",
     "fechaPublicacion": "30/04/24",
     "nombreAcuerdo": "ACUERDO por el que se establece la veda temporal para camarón del Golfo de México y Mar Caribe"
   },
@@ -2646,7 +2646,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Inactiva",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5718075&fecha=30/04/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5725054&fecha=30/04/2024",
     "fechaPublicacion": "30/04/24",
     "nombreAcuerdo": "ACUERDO por el que se establece la veda temporal para camarón del Golfo de México y Mar Caribe"
   },
@@ -2664,7 +2664,7 @@ export const vedasData: VedaData[] = [
     "fechaInicio3": "",
     "fechaTermino3": "",
     "status": "Activa",
-    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5718075&fecha=30/04/2024",
+    "enlaceDOF": "https://dof.gob.mx/nota_detalle.php?codigo=5725054&fecha=30/04/2024",
     "fechaPublicacion": "30/04/24",
     "nombreAcuerdo": "ACUERDO por el que se establece la veda temporal para camarón del Golfo de México y Mar Caribe"
   }

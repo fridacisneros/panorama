@@ -42,6 +42,7 @@ import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { EspecieImagen } from "@/components/especie-imagen"
+import { CientificoFicha } from "@/components/cientifico-ficha"
 import { RegulacionVinculada, ResumenRegulacion } from "@/components/ficha-vinculos"
 import { Sustentabilidad } from "@/components/ficha-sustentabilidad"
 import { useIdioma } from "@/components/idioma-provider"
@@ -249,7 +250,7 @@ export function FichaDetalle({ especie }: { especie: Especie }) {
         <div className="flex-1 min-w-0">
           <h2 className="text-2xl font-bold text-gray-900 leading-tight">{especie.nombre}</h2>
           {especie.nombreCientifico && (
-            <p className="text-base text-gray-500 italic">{especie.nombreCientifico}</p>
+            <p className="text-base text-gray-500"><CientificoFicha texto={especie.nombreCientifico} /></p>
           )}
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
             <span className="flex items-center gap-1">
@@ -371,7 +372,7 @@ function Generalidades({ ficha }: { ficha: Ficha }) {
           <CardContent className="space-y-3">
             {g.descripcion.map((p, i) => (
               <p key={i} className="text-sm text-gray-700 leading-relaxed">
-                {p}
+                <CientificoFicha texto={p} />
               </p>
             ))}
           </CardContent>
@@ -392,7 +393,7 @@ function Generalidades({ ficha }: { ficha: Ficha }) {
                     <Ship className="h-3.5 w-3.5" /> {t.embarcaciones}
                   </p>
                 )}
-                <p className="text-gray-700 leading-relaxed text-sm">{g.embarcaciones}</p>
+                <p className="text-gray-700 leading-relaxed text-sm"><CientificoFicha texto={g.embarcaciones} /></p>
               </div>
             )}
             {g.artesPesca && (
@@ -400,7 +401,7 @@ function Generalidades({ ficha }: { ficha: Ficha }) {
                 <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">
                   <Anchor className="h-3.5 w-3.5" /> {t.artes}
                 </p>
-                <p className="text-gray-700 leading-relaxed text-sm">{g.artesPesca}</p>
+                <p className="text-gray-700 leading-relaxed text-sm"><CientificoFicha texto={g.artesPesca} /></p>
               </div>
             )}
           </CardContent>
@@ -418,7 +419,7 @@ function Generalidades({ ficha }: { ficha: Ficha }) {
                 {g.especiesObjetivo.map((e, i) => (
                   <div key={i} className="p-3 bg-teal-50 rounded-lg border border-teal-200">
                     <h5 className="font-medium text-teal-800">{e.nombre}</h5>
-                    <p className="text-sm text-teal-700 italic">{e.cientifico}</p>
+                    <p className="text-sm text-teal-700"><CientificoFicha texto={e.cientifico} /></p>
                   </div>
                 ))}
               </CardContent>
@@ -433,7 +434,7 @@ function Generalidades({ ficha }: { ficha: Ficha }) {
                 {g.especiesAsociadas.map((e, i) => (
                   <div key={i} className="p-2.5 bg-blue-50 rounded-lg border border-blue-200">
                     <h5 className="font-medium text-blue-800 text-sm">{e.nombre}</h5>
-                    <p className="text-xs text-blue-700 italic">{e.cientifico}</p>
+                    <p className="text-xs text-blue-700"><CientificoFicha texto={e.cientifico} /></p>
                   </div>
                 ))}
               </CardContent>
@@ -503,7 +504,7 @@ function GraficaEstados({ grafica }: { grafica: GraficaCapturaEstados }) {
   return (
     <Card className="border-teal-200">
       <CardHeader className="pb-3">
-        <CardTitle className="text-teal-700 text-base">{grafica.titulo}</CardTitle>
+        <CardTitle className="text-teal-700 text-base"><CientificoFicha texto={grafica.titulo} /></CardTitle>
       </CardHeader>
       <CardContent>
         <div className="h-72">
@@ -562,7 +563,7 @@ function GraficaEstados({ grafica }: { grafica: GraficaCapturaEstados }) {
             </LineChart>
           </ResponsiveContainer>
         </div>
-        {grafica.nota && <p className="mt-3 text-xs leading-relaxed text-gray-500">{grafica.nota}</p>}
+        {grafica.nota && <p className="mt-3 text-xs leading-relaxed text-gray-500"><CientificoFicha texto={grafica.nota} /></p>}
       </CardContent>
     </Card>
   )
@@ -580,7 +581,7 @@ function FrecuenciaTallasCard({ grafica }: { grafica: GraficaFrecuenciaTallas })
   return (
     <Card className="border-teal-200">
       <CardHeader className="pb-3">
-        <CardTitle className="text-teal-700 text-base">{grafica.titulo}</CardTitle>
+        <CardTitle className="text-teal-700 text-base"><CientificoFicha texto={grafica.titulo} /></CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -632,7 +633,7 @@ function FrecuenciaTallasCard({ grafica }: { grafica: GraficaFrecuenciaTallas })
         </div>
         <p className="mt-4 text-xs leading-relaxed text-gray-500">
           {t.notaTallas(unidad)}
-          {grafica.nota ? ` ${grafica.nota}` : ""}
+          {grafica.nota ? <> <CientificoFicha texto={grafica.nota} /></> : null}
         </p>
       </CardContent>
     </Card>
@@ -651,7 +652,7 @@ function ParticipacionCard({
   return (
     <Card className="border-teal-200">
       <CardHeader className="pb-3">
-        <CardTitle className="text-teal-700 text-base">{titulo}</CardTitle>
+        <CardTitle className="text-teal-700 text-base"><CientificoFicha texto={titulo} /></CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         {estados.map((item) => (
@@ -663,7 +664,7 @@ function ParticipacionCard({
             <Progress value={item.porcentaje} className="h-2.5" />
           </div>
         ))}
-        {nota && <p className="pt-1 text-xs leading-relaxed text-gray-500">{nota}</p>}
+        {nota && <p className="pt-1 text-xs leading-relaxed text-gray-500"><CientificoFicha texto={nota} /></p>}
       </CardContent>
     </Card>
   )
@@ -700,7 +701,7 @@ function ParticipacionApiladaCard({ grafica }: { grafica: GraficaParticipacionAp
   return (
     <Card className="border-teal-200">
       <CardHeader className="pb-3">
-        <CardTitle className="text-teal-700 text-base">{grafica.titulo}</CardTitle>
+        <CardTitle className="text-teal-700 text-base"><CientificoFicha texto={grafica.titulo} /></CardTitle>
       </CardHeader>
       <CardContent>
         <div className="h-48">
@@ -777,7 +778,7 @@ function ParticipacionApiladaCard({ grafica }: { grafica: GraficaParticipacionAp
             </BarChart>
           </ResponsiveContainer>
         </div>
-        {grafica.nota && <p className="pt-1 text-xs leading-relaxed text-gray-500">{grafica.nota}</p>}
+        {grafica.nota && <p className="pt-1 text-xs leading-relaxed text-gray-500"><CientificoFicha texto={grafica.nota} /></p>}
       </CardContent>
     </Card>
   )
@@ -818,7 +819,7 @@ function Indicadores({ ficha }: { ficha: Ficha }) {
           {ind.datosDestacados.map((dato, i) => (
             <div key={i} className="flex gap-3 rounded-lg border border-teal-200 bg-teal-50/60 p-4">
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
-              <p className="text-sm leading-relaxed text-gray-700">{dato}</p>
+              <p className="text-sm leading-relaxed text-gray-700"><CientificoFicha texto={dato} /></p>
             </div>
           ))}
         </div>
@@ -898,7 +899,7 @@ function Ambiente({ ficha }: { ficha: Ficha }) {
           <CardContent className="space-y-3">
             {ficha.ambiente.map((p, i) => (
               <p key={i} className="text-sm text-gray-700 leading-relaxed">
-                {p}
+                <CientificoFicha texto={p} />
               </p>
             ))}
           </CardContent>
@@ -1002,7 +1003,7 @@ function Normatividad({ ficha }: { ficha: Ficha }) {
                             <p className="mb-1 text-xs font-bold uppercase tracking-wide text-gray-500">
                               {t.disposicion}
                             </p>
-                            <p className="leading-relaxed text-gray-700">{row.disposicion}</p>
+                            <p className="leading-relaxed text-gray-700"><CientificoFicha texto={row.disposicion} /></p>
                           </div>
                         )}
                         {row.sustento && (
@@ -1010,7 +1011,7 @@ function Normatividad({ ficha }: { ficha: Ficha }) {
                             <p className="mb-1 text-xs font-bold uppercase tracking-wide text-gray-500">
                               {t.sustento}
                             </p>
-                            <p className="leading-relaxed text-gray-700">{row.sustento}</p>
+                            <p className="leading-relaxed text-gray-700"><CientificoFicha texto={row.sustento} /></p>
                           </div>
                         )}
                       </div>
@@ -1031,11 +1032,11 @@ function Normatividad({ ficha }: { ficha: Ficha }) {
 function FiguraCNPBloque({ figura }: { figura: FiguraCNP }) {
   return (
     <div>
-      <h3 className="text-base font-bold text-teal-800 border-b border-teal-200 pb-1.5 mb-2">{figura.titulo}</h3>
+      <h3 className="text-base font-bold text-teal-800 border-b border-teal-200 pb-1.5 mb-2"><CientificoFicha texto={figura.titulo} /></h3>
       <div className="rounded-lg border border-gray-200 bg-white p-2">
         <img src={figura.src} alt={figura.alt} className="mx-auto h-auto w-full max-w-lg" loading="lazy" />
       </div>
-      {figura.nota && <p className="mt-2 text-xs leading-relaxed text-gray-500">{figura.nota}</p>}
+      {figura.nota && <p className="mt-2 text-xs leading-relaxed text-gray-500"><CientificoFicha texto={figura.nota} /></p>}
     </div>
   )
 }
@@ -1066,7 +1067,7 @@ function StatusSeccion({ ficha }: { ficha: Ficha }) {
                 </div>
                 <div>
                   <h4 className="font-bold mb-0.5">{etiquetaEstatus(idioma, c.categoria)}</h4>
-                  <p className="text-sm font-medium text-gray-700">{c.especie}</p>
+                  <p className="text-sm font-medium text-gray-700"><CientificoFicha texto={c.especie} /></p>
                   <p className="text-xs text-gray-600">{c.zona}</p>
                 </div>
               </div>
@@ -1080,7 +1081,7 @@ function StatusSeccion({ ficha }: { ficha: Ficha }) {
           <div>
             <h3 className="text-base font-bold text-teal-800 border-b border-teal-200 pb-1.5 mb-2">{t.estrategia}</h3>
             <div className="bg-green-50 rounded-lg p-3 border border-green-200">
-              <p className="text-sm text-gray-800">{s.estrategia}</p>
+              <p className="text-sm text-gray-800"><CientificoFicha texto={s.estrategia} /></p>
             </div>
           </div>
         )}
@@ -1093,7 +1094,7 @@ function StatusSeccion({ ficha }: { ficha: Ficha }) {
                 {s.tacticas.map((t, i) => (
                   <li key={i} className="flex items-start text-sm text-gray-800">
                     <span className="text-blue-600 mr-2">•</span>
-                    <span>{t}</span>
+                    <span><CientificoFicha texto={t} /></span>
                   </li>
                 ))}
               </ul>
@@ -1132,7 +1133,7 @@ function StatusSeccion({ ficha }: { ficha: Ficha }) {
                 </tbody>
               </table>
             </div>
-            {s.rmsNota && <p className="mt-2 text-xs leading-relaxed text-gray-500">{s.rmsNota}</p>}
+            {s.rmsNota && <p className="mt-2 text-xs leading-relaxed text-gray-500"><CientificoFicha texto={s.rmsNota} /></p>}
           </div>
         )}
       </CardContent>
@@ -1160,9 +1161,9 @@ function Recomendaciones({ ficha }: { ficha: Ficha }) {
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <p className="font-medium leading-snug text-gray-800">{row.recomendacion}</p>
+                  <p className="font-medium leading-snug text-gray-800"><CientificoFicha texto={row.recomendacion} /></p>
                   {conAvance && (
-                    <p className="text-sm leading-relaxed text-gray-600">{row.avance}</p>
+                    <p className="text-sm leading-relaxed text-gray-600"><CientificoFicha texto={row.avance} /></p>
                   )}
                 </div>
               </li>

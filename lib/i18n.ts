@@ -135,6 +135,7 @@ export const etiquetaAval = traductor({
 export const CATEGORIAS_EN: Record<string, { short: string; full: string }> = {
   leyes: { short: "Laws", full: "Laws and regulations" },
   noms: { short: "NOM", full: "Official Mexican Standards (NOM)" },
+  avisos: { short: "Notice", full: "Authorization notices" },
   planes: { short: "Plan", full: "Fishery management plans" },
   zrp: { short: "ZRP", full: "Fishery refuge zones (ZRP)" },
   cnp: { short: "CNP", full: "National Fisheries Chart (CNP)" },

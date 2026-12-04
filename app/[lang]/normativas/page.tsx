@@ -20,7 +20,7 @@ import { documentoEnIdioma, textosBusquedaDocumento } from "@/lib/normativas-dat
 const TEXTOS = {
   es: {
     titulo: "Biblioteca Normativa",
-    subtitulo: "Accede a leyes, reglamentos, normas oficiales y documentos técnicos",
+    subtitulo: "Leyes, NOM, avisos, planes de manejo, zonas de refugio, Carta Nacional Pesquera y vedas",
     buscar: "Buscar documentos, leyes, normas...",
     categoria: "Categoría",
     todas: "Todas las categorías",
@@ -32,7 +32,7 @@ const TEXTOS = {
   },
   en: {
     titulo: "Regulations Library",
-    subtitulo: "Access laws, regulations, official standards and technical documents",
+    subtitulo: "Laws, NOMs, notices, management plans, refuge zones, National Fisheries Chart and closures",
     buscar: "Search documents, laws, standards...",
     categoria: "Category",
     todas: "All categories",

@@ -19,7 +19,7 @@ const ficha: TraduccionEspecie = {
         { nombre: "Mangrove mussel" },
         { nombre: "Mediterranean mussel" },
         { nombre: "Blue mussel" },
-        { nombre: "Mussel (Mytilus strigata)" },
+        { nombre: "Mussel (Mytella strigata)" },
       ],
       especiesAsociadas: [{ nombre: "Gooseneck barnacle" }],
     },

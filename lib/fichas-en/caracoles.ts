@@ -8,7 +8,7 @@ const ficha: TraduccionEspecie = {
   ficha: {
     generalidades: {
       descripcion: [
-        "Off the coast of Campeche, the most abundant commercially important conch species are the black or tomburro conch (Turbinella angulata) and the lightning whelk or lix (Sinistrofulgur perversum), which make up 87%; the rest are the milk conch (Macrostrombus costatus), the horse conch or chacpel (Triplofusus gigantea) and occasionally the tulip snail (Fasciolaria tulipa). The horse conch has the highest commercial value, but also the smallest share of the catch in recent years, only 2.5% of the total commercial catch.",
+        "Off the coast of Campeche, the most abundant commercially important conch species are the black or tomburro conch (Turbinella angulata) and the lightning whelk or lix (Sinistrofulgur perversum), which make up 87%; the rest are the milk conch (Macrostrombus costatus), the horse conch or chacpel (Triplofusus giganteus) and occasionally the tulip snail (Fasciolaria tulipa). The horse conch has the highest commercial value, but also the smallest share of the catch in recent years, only 2.5% of the total commercial catch.",
       ],
       embarcaciones:
         "The fishing unit for conch in Campeche is a small boat 5 to 8 meters long with a 60 to 115 HP outboard engine and a maximum storage capacity of 0.5 tonnes. Boats are crewed by four to seven fishers with scuba gear, and collection is by hand. In Campeche the fishery is carried out by five fishing communities, with landings concentrated in Isla Aguada, Champotón, Seybaplaya, the port of Campeche and Isla Arena.",

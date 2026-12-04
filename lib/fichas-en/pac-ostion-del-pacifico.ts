@@ -9,7 +9,7 @@ const ficha: TraduccionEspecie = {
   ficha: {
     generalidades: {
       descripcion: [
-        "The rock oyster (Crassostrea iridescens) has a heavy, thick, scaly shell, dark brown to reddish outside, with a bright metallic mother-of-pearl interior; it is oval and elongated lengthwise. The Cortez oyster (Crassostrea corteziensis) has a shell of variable shape, elongated-oval and taller than it is long.",
+        "The rock oyster (Striostrea prismatica) has a heavy, thick, scaly shell, dark brown to reddish outside, with a bright metallic mother-of-pearl interior; it is oval and elongated lengthwise. The Cortez oyster (Crassostrea corteziensis) has a shell of variable shape, elongated-oval and taller than it is long.",
         "Oysters live both at sea and in coastal areas, on rocks exposed to waves in the intertidal zone, and in estuaries, river mouths or coastal lagoons. They are a commercially important resource regionally and nationally, both in fisheries and aquaculture, because of demand for human consumption, their high nutritional value and their status as a premium product. The fishery varies in production, fishing effort and specialization, as well as in the physiographic and climatic factors of each region.",
       ],
       embarcaciones:
@@ -58,7 +58,7 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "6. Closed season",
-        disposicion: "Cortez oyster (Crassostrea corteziensis): from July 15 to November 15 in the Gulf of California and the Pacific Ocean, except in waters south of Teacapán, Sinaloa (Teacapán-Agua Brava lagoon ecosystem), where it runs from July 15 to February 15 of the following year. Rock oyster (Crassostrea iridescens): from June 1 to August 31 from Sinaloa to Chiapas, with specific periods and areas in Guerrero (Pie de la Cuesta to Playa Revolcadero, Acapulco Bay and Puerto Marqués).",
+        disposicion: "Cortez oyster (Crassostrea corteziensis): from July 15 to November 15 in the Gulf of California and the Pacific Ocean, except in waters south of Teacapán, Sinaloa (Teacapán-Agua Brava lagoon ecosystem), where it runs from July 15 to February 15 of the following year. Rock oyster (Striostrea prismatica): from June 1 to August 31 from Sinaloa to Chiapas, with specific periods and areas in Guerrero (Pie de la Cuesta to Playa Revolcadero, Acapulco Bay and Puerto Marqués).",
         sustento: "Agreements amending the notice of 16/03/1994 on closed seasons and areas: Cortez oyster (DOF: 29/11/2013) and rock oyster (DOF: 29/09/2015).",
       },
       { instrumento: "7. Quota" },

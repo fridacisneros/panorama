@@ -6,6 +6,7 @@ import { ArrowRight, CalendarClock, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { fechaDesdeISO, finPeriodoActual, proximoInicio, vedasData, type VedaData } from "@/lib/vedas-data"
 import { useIdioma } from "@/components/idioma-provider"
+import { CientificoVeda } from "@/components/texto-cientifico"
 import { MESES, unirLista, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 
@@ -32,7 +33,7 @@ const TEXTOS = {
     hasta: (f: string) => `En veda hasta el ${f}`,
     manana: (f: string) => `Inicia mañana (${f})`,
     enDias: (n: number, f: string) => `Inicia en ${n} días (${f})`,
-    especies: "especies",
+    vedas: "vedas",
     restantes: "más en el",
     calendario: "calendario de vedas",
     titulo: "En veda hoy",
@@ -48,7 +49,7 @@ const TEXTOS = {
     hasta: (f: string) => `Closed until ${f}`,
     manana: (f: string) => `Starts tomorrow (${f})`,
     enDias: (n: number, f: string) => `Starts in ${n} days (${f})`,
-    especies: "species",
+    vedas: "closures",
     restantes: "more in the",
     calendario: "closure calendar",
     titulo: "Closed today",
@@ -96,9 +97,10 @@ function TarjetaVeda({ vedas, texto, tono }: Grupo & { tono: "activa" | "proxima
     >
       <span className="truncate font-semibold text-gray-900 group-hover:text-teal-700">{unirLista(idioma, pesquerias)}</span>
       <span className="truncate text-xs text-gray-500">{etiquetaRegionVeda(idioma, vedas[0].region)}</span>
-      {especies.length > 1 && (
+      {/* Se dice cuántas vedas junta la tarjeta: el aviso de "N más" cuenta vedas, no tarjetas. */}
+      {vedas.length > 1 && (
         <span className="mt-1 line-clamp-2 text-xs text-gray-600" title={especies.join(", ")}>
-          {especies.length} {TEXTOS[idioma].especies}: <span className="italic">{especies.join(", ")}</span>
+          {vedas.length} {TEXTOS[idioma].vedas}: <CientificoVeda texto={especies.join(", ")} />
         </span>
       )}
       <span

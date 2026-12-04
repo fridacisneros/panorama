@@ -87,7 +87,7 @@ Keep `loading.tsx` files out of routes that can `notFound()`: a `loading.tsx` ab
 
 ### Components
 
-`components/ui/` is generated shadcn/ui (see `components.json`) — treat as vendored primitives. App-specific components live directly under `components/`: `navbar`, `footer`, `page-header`, `filter-bar`, `especie-imagen` (photo from `public/images/especies/{id}.jpg` with icon fallback), `buscador-inicio`, `vedas-hoy`, `especies-carrusel`, `especies-explorador`, `ficha-detalle`, `vedas-filters`, `vedas-timeline`, `vedas-list`, `idioma-provider`, `selector-idioma`, `selector-tema`, `aviso-idioma`, `pantalla-carga`, `formulario-contacto`.
+`components/ui/` is generated shadcn/ui (see `components.json`) — treat as vendored primitives. App-specific components live directly under `components/`: `navbar`, `footer`, `page-header`, `filter-bar`, `especie-imagen` (photo from `public/images/especies/{id}.jpg` with icon fallback), `buscador-inicio`, `vedas-hoy`, `especies-carrusel`, `especies-explorador`, `ficha-detalle`, `vedas-filters`, `vedas-timeline`, `vedas-list`, `idioma-provider`, `selector-idioma`, `selector-tema`, `aviso-idioma`, `pantalla-carga`, `formulario-contacto`, `texto-cientifico` and `cientifico-ficha` (render scientific names in italics inside any text; the detector in `lib/cientificos.ts` only recognizes genera and epithets that appear in the data's scientific-name fields, and the fichas detector lives in `lib/cientificos-fichas.ts` so vedas pages don't load ficha data).
 
 ### Leftovers from the old Postgres version
 

@@ -14,6 +14,7 @@ import { CATEGORY_META } from "@/lib/normativas-data"
 import { isVedaActive, type VedaData } from "@/lib/vedas-data"
 import { vinculosDe, type PlanVinculado } from "@/lib/vinculos-data"
 import { useIdioma } from "@/components/idioma-provider"
+import { CientificoFicha } from "@/components/cientifico-ficha"
 import { fechaDiaMes, type Idioma } from "@/lib/i18n"
 import { etiquetaPesqueria, etiquetaRegionVeda } from "@/lib/vedas-data.en"
 import { documentoEnIdioma } from "@/lib/normativas-data.en"
@@ -222,11 +223,11 @@ function EnlacesDocumentos({ docs }: { docs: PlanVinculado[] }) {
             rel="noopener noreferrer"
             className="inline-flex items-start gap-1.5 text-sm font-medium text-teal-700 hover:underline"
           >
-            <span>{documentoEnIdioma(idioma, d).title}</span>
+            <span><CientificoFicha texto={documentoEnIdioma(idioma, d).title} /></span>
             <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
-          {d.alcanceLocal && <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{notaVinculo(idioma, d.alcanceLocal)}</p>}
-          {d.nota && <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{notaVinculo(idioma, d.nota)}</p>}
+          {d.alcanceLocal && <p className="mt-0.5 text-sm leading-relaxed text-gray-600"><CientificoFicha texto={notaVinculo(idioma, d.alcanceLocal)} /></p>}
+          {d.nota && <p className="mt-0.5 text-xs leading-relaxed text-gray-500"><CientificoFicha texto={notaVinculo(idioma, d.nota)} /></p>}
         </li>
       ))}
     </ul>
@@ -308,7 +309,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
               </Link>
             </>
           ) : vedaCNP ? (
-            <p className="text-sm leading-relaxed text-gray-700">{vedaCNP}</p>
+            <p className="text-sm leading-relaxed text-gray-700"><CientificoFicha texto={vedaCNP} /></p>
           ) : (
             <SinDato>{t.sinVeda}</SinDato>
           )}
@@ -318,7 +319,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
           {v.noms.length > 0 ? (
             <EnlacesDocumentos docs={v.noms} />
           ) : nomCNP ? (
-            <p className="text-sm leading-relaxed text-gray-700">{nomCNP}</p>
+            <p className="text-sm leading-relaxed text-gray-700"><CientificoFicha texto={nomCNP} /></p>
           ) : (
             <SinDato>{t.sinNom}</SinDato>
           )}
@@ -335,7 +336,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
               )}
             </>
           ) : planCNP ? (
-            <p className="text-sm leading-relaxed text-gray-700">{planCNP}</p>
+            <p className="text-sm leading-relaxed text-gray-700"><CientificoFicha texto={planCNP} /></p>
           ) : (
             <SinDato>{t.sinPlan}</SinDato>
           )}
@@ -343,7 +344,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
 
         <Bloque icono={Ruler} titulo={t.talla}>
           {talla ? (
-            <p className="text-sm leading-relaxed text-gray-700">{talla}</p>
+            <p className="text-sm leading-relaxed text-gray-700"><CientificoFicha texto={talla} /></p>
           ) : (
             <SinDato>{t.sinTalla}</SinDato>
           )}

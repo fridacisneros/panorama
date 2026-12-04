@@ -5,7 +5,7 @@ export interface DocumentItem {
   id: string
   title: string
   type: string
-  category: "leyes" | "noms" | "planes" | "zrp" | "cnp"
+  category: "leyes" | "noms" | "avisos" | "planes" | "zrp" | "cnp"
   description: string
   date: string
   tags: string[]
@@ -585,7 +585,7 @@ export const documents: DocumentItem[] = [
     id: "57",
     title: "Aviso Autorización Pesca Camarón Siete Barbas",
     type: "PDF",
-    category: "noms",
+    category: "avisos",
     description: "Aviso de autorización para la pesca comercial de camarón siete barbas en aguas marinas costeras de Campeche y Tabasco",
     date: "1997-11-14",
     tags: ["Aviso", "Camarón Siete Barbas", "Campeche", "Tabasco", "Pesca Comercial"],
@@ -595,17 +595,18 @@ export const documents: DocumentItem[] = [
     id: "58",
     title: "Aviso Autorización de Charangas",
     type: "PDF",
-    category: "noms",
+    category: "avisos",
     description: "Aviso de autorización para utilizar charangas como equipos de pesca para camarón en sistemas lagunarios estuarinos de Tamaulipas y norte de Veracruz",
     date: "1997-11-21",
     tags: ["Aviso", "Charangas", "Equipos de Pesca", "Tamaulipas", "Veracruz"],
-    url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/2CAVISOAUTSURIPERAYMADGALENA_I.pdf"
+    // CONAPESCA no publica este aviso en su carpeta de normas: se enlaza la nota del DOF.
+    url: "https://dof.gob.mx/nota_detalle.php?codigo=4901449&fecha=21/11/1997"
   },
   {
     id: "59",
     title: "Aviso Autorización Redes Magdalena I y Suripera",
     type: "PDF",
-    category: "noms",
+    category: "avisos",
     description: "Aviso de autorización para utilizar redes Magdalena I y Suripera para captura de camarón en Sistema Lagunar Bahía Magdalena-Almejas, BCS",
     date: "2001-09-07",
     tags: ["Aviso", "Redes", "Magdalena I", "Suripera", "Bahía Magdalena", "Baja California Sur"],
@@ -615,7 +616,7 @@ export const documents: DocumentItem[] = [
     id: "60",
     title: "Aviso Embarcaciones Menores en Sinaloa",
     type: "PDF",
-    category: "noms",
+    category: "avisos",
     description: "Aviso de autorización para operación de embarcaciones menores con redes de arrastre para camarón en aguas marinas costeras de Sinaloa",
     date: "2002-09-20",
     tags: ["Aviso", "Embarcaciones Menores", "Redes de Arrastre", "Sinaloa", "Camarón"],
@@ -1182,6 +1183,15 @@ export const CATEGORY_META: Record<
     rail: "bg-green-500",
     badge: "bg-green-50 text-green-700 border-green-200",
     dot: "bg-green-500",
+  },
+  // Avisos de autorización de artes y equipos de pesca: se publican al amparo de una
+  // NOM (p. ej. la NOM-002 de camarón), pero no son normas.
+  avisos: {
+    short: "Aviso",
+    full: "Avisos de autorización",
+    rail: "bg-sky-500",
+    badge: "bg-sky-50 text-sky-700 border-sky-200",
+    dot: "bg-sky-500",
   },
   planes: {
     short: "Plan",

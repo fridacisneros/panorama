@@ -43,7 +43,7 @@ import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { EspecieImagen } from "@/components/especie-imagen"
 import { CientificoFicha } from "@/components/cientifico-ficha"
-import { RegulacionVinculada, ResumenRegulacion } from "@/components/ficha-vinculos"
+import { RegulacionVinculada, ResumenRegulacion, irARegulacion } from "@/components/ficha-vinculos"
 import { Sustentabilidad } from "@/components/ficha-sustentabilidad"
 import { useIdioma } from "@/components/idioma-provider"
 import { etiquetaEstatus, etiquetaRegion, type Idioma } from "@/lib/i18n"
@@ -277,7 +277,15 @@ export function FichaDetalle({ especie }: { especie: Especie }) {
             })}
           </div>
           {ficha && disponibles.some((s) => s.id === "normatividad") && (
-            <ResumenRegulacion especie={especie} onVerDetalle={() => setActiva("normatividad")} />
+            <ResumenRegulacion
+              especie={especie}
+              onVerDetalle={(ancla) => {
+                setActiva("normatividad")
+                // El clic es un evento discreto: React ya pintó la pestaña al
+                // ejecutarse el temporizador.
+                setTimeout(() => irARegulacion(ancla), 0)
+              }}
+            />
           )}
         </div>
       </div>

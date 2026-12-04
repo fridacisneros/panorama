@@ -30,8 +30,10 @@ const TEXTOS = {
     planLocal: "Plan de manejo local",
     plan: "Plan de manejo",
     talla: "Talla mínima",
-    verRegulacionAria: "Ver la regulación de esta pesquería",
     verRegulacion: "Ver regulación",
+    verVedas: (n: number) => (n > 1 ? `Ver las ${n} vedas en el calendario` : "Ver la veda en el calendario"),
+    verEnTarjeta: (que: string) => `${que}: ver en la regulación de esta pesquería`,
+    pestanaNueva: "abre en una pestaña nueva",
     planLocalCorto: "Plan local",
     titulo: "Regulación de esta pesquería",
     veda: "Veda",
@@ -58,8 +60,10 @@ const TEXTOS = {
     planLocal: "Local management plan",
     plan: "Management plan",
     talla: "Minimum size",
-    verRegulacionAria: "See this fishery's regulation",
     verRegulacion: "See regulation",
+    verVedas: (n: number) => (n > 1 ? `See the ${n} closures in the calendar` : "See the closure in the calendar"),
+    verEnTarjeta: (que: string) => `${que}: see in this fishery's regulation`,
+    pestanaNueva: "opens in a new tab",
     planLocalCorto: "Local plan",
     titulo: "Regulation of this fishery",
     veda: "Closure",
@@ -114,18 +118,34 @@ const periodos = (idioma: Idioma, veda: VedaData) =>
         .join(` ${TEXTOS[idioma].y} `)
 
 // ---------------------------------------------------------------------------
-// Resumen en el encabezado de la ficha: una pastilla por instrumento que lleva
-// a la pestaña de normatividad.
+// Resumen en el encabezado de la ficha: una pastilla por instrumento, y cada una
+// lleva a lo suyo. La veda abre el calendario con sus vedas (/vedas?ids=…); una
+// NOM, un plan o una ZRP únicos abren el documento oficial; si hay varios (o sólo
+// el texto de la CNP, sin documento), la pastilla lleva a su bloque en la tarjeta
+// "Regulación de esta pesquería" de la pestaña de normatividad.
 // ---------------------------------------------------------------------------
+
+// Anclas de los bloques de la tarjeta.
+export type AnclaRegulacion = "veda" | "nom" | "plan" | "talla" | "zrp"
+const idAncla = (ancla?: AnclaRegulacion) => (ancla ? `regulacion-${ancla}` : "regulacion")
+
+type Pastilla = {
+  clave: string
+  etiqueta: string
+  clase: string
+  descripcion: string
+  destino: { href: string; externo?: boolean } | { ancla: AnclaRegulacion }
+}
 
 export function ResumenRegulacion({
   especie,
   onVerDetalle,
 }: {
   especie: Especie
-  onVerDetalle: () => void
+  onVerDetalle: (ancla?: AnclaRegulacion) => void
 }) {
-  const t = TEXTOS[useIdioma().idioma]
+  const { idioma, ruta } = useIdioma()
+  const t = TEXTOS[idioma]
   const ficha = especie.ficha
   const [v] = useState(() => vinculosDe(especie.id))
   const activas = useVedasActivas(v.vedas)
@@ -135,46 +155,115 @@ export function ResumenRegulacion({
   const hayVeda = v.vedas.length > 0 || !!textoQueAplica(ficha, "6.")
   const enVeda = activas ? v.vedas.some((x) => activas.has(x.id)) : null
 
-  const pastillas: { etiqueta: string; clase: string }[] = []
-  if (v.vedas.length > 0 && enVeda !== null) {
+  // Un documento abre el oficial; varios llevan a su bloque, donde se listan todos.
+  const aDocumentos = (docs: PlanVinculado[], ancla: AnclaRegulacion, etiqueta: string): Pick<Pastilla, "descripcion" | "destino"> =>
+    docs.length === 1
+      ? {
+          descripcion: `${documentoEnIdioma(idioma, docs[0]).title} (${t.pestanaNueva})`,
+          destino: { href: docs[0].url, externo: true },
+        }
+      : { descripcion: t.verEnTarjeta(etiqueta), destino: { ancla } }
+
+  const pastillas: Pastilla[] = []
+  if (hayVeda) {
+    const etiqueta =
+      v.vedas.length > 0 && enVeda !== null ? (enVeda ? t.enVedaHoy : t.sinVedaHoy) : t.conVeda
+    const clase =
+      v.vedas.length > 0 && enVeda !== null
+        ? enVeda
+          ? "bg-red-50 text-red-700 border-red-200"
+          : "bg-green-50 text-green-700 border-green-200"
+        : CATEGORY_META.vedas.badge
     pastillas.push(
-      enVeda
-        ? { etiqueta: t.enVedaHoy, clase: "bg-red-50 text-red-700 border-red-200" }
-        : { etiqueta: t.sinVedaHoy, clase: "bg-green-50 text-green-700 border-green-200" },
+      v.vedas.length > 0
+        ? {
+            clave: "veda",
+            etiqueta,
+            clase,
+            descripcion: t.verVedas(v.vedas.length),
+            destino: { href: `${ruta("/vedas")}?ids=${v.vedas.map((x) => x.id).join(",")}` },
+          }
+        : { clave: "veda", etiqueta, clase, descripcion: t.verEnTarjeta(t.veda), destino: { ancla: "veda" } },
     )
-  } else if (hayVeda) {
-    pastillas.push({ etiqueta: t.conVeda, clase: CATEGORY_META.vedas.badge })
   }
-  if (v.noms.length) pastillas.push({ etiqueta: v.noms.length > 1 ? `${v.noms.length} NOM` : "NOM", clase: CATEGORY_META.noms.badge })
+  if (v.noms.length) {
+    const etiqueta = v.noms.length > 1 ? `${v.noms.length} NOM` : "NOM"
+    pastillas.push({ clave: "nom", etiqueta, clase: CATEGORY_META.noms.badge, ...aDocumentos(v.noms, "nom", t.nom) })
+  }
   if (v.planes.length) {
     // Si todos los planes son locales, la pastilla lo dice: la CNP no registra plan
     // para la pesquería completa.
-    const soloLocales = v.planes.every((p) => p.alcanceLocal)
-    pastillas.push({ etiqueta: soloLocales ? t.planLocal : t.plan, clase: CATEGORY_META.planes.badge })
+    const etiqueta = v.planes.every((p) => p.alcanceLocal) ? t.planLocal : t.plan
+    pastillas.push({ clave: "plan", etiqueta, clase: CATEGORY_META.planes.badge, ...aDocumentos(v.planes, "plan", t.planManejo) })
   }
-  if (talla) pastillas.push({ etiqueta: t.talla, clase: "bg-sky-50 text-sky-700 border-sky-200" })
-  if (v.zrp.length) pastillas.push({ etiqueta: v.zrp.length > 1 ? `${v.zrp.length} ZRP` : "ZRP", clase: CATEGORY_META.zrp.badge })
+  if (talla) {
+    pastillas.push({
+      clave: "talla",
+      etiqueta: t.talla,
+      clase: "bg-sky-50 text-sky-700 border-sky-200",
+      descripcion: t.verEnTarjeta(t.talla),
+      destino: { ancla: "talla" },
+    })
+  }
+  if (v.zrp.length) {
+    const etiqueta = v.zrp.length > 1 ? `${v.zrp.length} ZRP` : "ZRP"
+    pastillas.push({ clave: "zrp", etiqueta, clase: CATEGORY_META.zrp.badge, ...aDocumentos(v.zrp, "zrp", t.zrp) })
+  }
 
   if (!pastillas.length) return null
 
+  // Enlaces a la tarjeta: sin JavaScript el ancla basta (se ven todas las secciones);
+  // con él, se abre la pestaña de normatividad sin dejar el # en la dirección.
+  const irA = (ancla?: AnclaRegulacion) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    onVerDetalle(ancla)
+  }
+
+  const clasePastilla =
+    "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium transition hover:brightness-95 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+
   return (
-    <button
-      type="button"
-      onClick={onVerDetalle}
-      className="group mt-2 flex flex-wrap items-center gap-1.5 text-left"
-      aria-label={t.verRegulacionAria}
-    >
-      {pastillas.map((p) => (
-        <span key={p.etiqueta} className={cn("rounded-full border px-2 py-0.5 text-xs font-medium", p.clase)}>
-          {p.etiqueta}
-        </span>
-      ))}
-      <span className="flex items-center text-xs font-medium text-teal-700 group-hover:underline">
+    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      {pastillas.map((p) => {
+        const clase = cn(clasePastilla, p.clase)
+        if ("ancla" in p.destino) {
+          const ancla = p.destino.ancla
+          return (
+            <a key={p.clave} href={`#${idAncla(ancla)}`} onClick={irA(ancla)} className={clase} title={p.descripcion} aria-label={`${p.etiqueta}. ${p.descripcion}`}>
+              {p.etiqueta}
+            </a>
+          )
+        }
+        return p.destino.externo ? (
+          <a key={p.clave} href={p.destino.href} target="_blank" rel="noopener noreferrer" className={clase} title={p.descripcion} aria-label={`${p.etiqueta}. ${p.descripcion}`}>
+            {p.etiqueta}
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        ) : (
+          <Link key={p.clave} href={p.destino.href} className={clase} title={p.descripcion} aria-label={`${p.etiqueta}. ${p.descripcion}`}>
+            {p.etiqueta}
+          </Link>
+        )
+      })}
+      <a
+        href={`#${idAncla()}`}
+        onClick={irA()}
+        className="flex items-center rounded text-xs font-medium text-teal-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+      >
         {t.verRegulacion}
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-      </span>
-    </button>
+      </a>
+    </div>
   )
+}
+
+// Lleva a la tarjeta de regulación (o a uno de sus bloques) una vez visible la
+// pestaña de normatividad, y le pasa el foco para lectores de pantalla y teclado.
+export function irARegulacion(ancla?: AnclaRegulacion) {
+  const destino = document.getElementById(idAncla(ancla))
+  if (!destino) return
+  destino.scrollIntoView({ behavior: "smooth", block: "start" })
+  destino.focus({ preventScroll: true })
 }
 
 // ---------------------------------------------------------------------------
@@ -184,14 +273,16 @@ export function ResumenRegulacion({
 function Bloque({
   icono: Icono,
   titulo,
+  ancla,
   children,
 }: {
   icono: typeof FileText
   titulo: string
+  ancla: AnclaRegulacion
   children: React.ReactNode
 }) {
   return (
-    <div className="flex gap-3 py-3.5 first:pt-0 last:pb-0">
+    <div id={idAncla(ancla)} tabIndex={-1} className="flex gap-3 py-3.5 first:pt-0 last:pb-0 focus:outline-none">
       <Icono className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">{titulo}</p>
@@ -253,12 +344,12 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
   const busqueda = pesquerias.length === 1 ? pesquerias[0] : primeras.size === 1 ? [...primeras][0] : ""
 
   return (
-    <Card className="border-teal-200">
+    <Card id={idAncla()} tabIndex={-1} className="border-teal-200 focus:outline-none">
       <CardHeader className="pb-3">
         <CardTitle className="text-base text-teal-700">{t.titulo}</CardTitle>
       </CardHeader>
       <CardContent className="divide-y divide-gray-100">
-        <Bloque icono={CalendarDays} titulo={t.veda}>
+        <Bloque icono={CalendarDays} titulo={t.veda} ancla="veda">
           {v.vedas.length > 0 ? (
             <>
               <ul className="space-y-2">
@@ -315,7 +406,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
           )}
         </Bloque>
 
-        <Bloque icono={FileText} titulo={t.nom}>
+        <Bloque icono={FileText} titulo={t.nom} ancla="nom">
           {v.noms.length > 0 ? (
             <EnlacesDocumentos docs={v.noms} />
           ) : nomCNP ? (
@@ -325,7 +416,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
           )}
         </Bloque>
 
-        <Bloque icono={BookOpen} titulo={t.planManejo}>
+        <Bloque icono={BookOpen} titulo={t.planManejo} ancla="plan">
           {v.planes.length > 0 ? (
             <>
               <EnlacesDocumentos docs={v.planes} />
@@ -342,7 +433,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
           )}
         </Bloque>
 
-        <Bloque icono={Ruler} titulo={t.talla}>
+        <Bloque icono={Ruler} titulo={t.talla} ancla="talla">
           {talla ? (
             <p className="text-sm leading-relaxed text-gray-700"><CientificoFicha texto={talla} /></p>
           ) : (
@@ -350,7 +441,7 @@ export function RegulacionVinculada({ especie }: { especie: Especie }) {
           )}
         </Bloque>
 
-        <Bloque icono={MapPinned} titulo={t.zrp}>
+        <Bloque icono={MapPinned} titulo={t.zrp} ancla="zrp">
           {v.zrp.length > 0 ? (
             <EnlacesDocumentos docs={v.zrp} />
           ) : (

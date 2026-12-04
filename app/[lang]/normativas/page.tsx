@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo, useEffect } from "react"
-import { Download, ExternalLink, FileText } from "lucide-react"
+import { ChevronDown, Download, ExternalLink, FileText } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -29,6 +29,20 @@ const TEXTOS = {
     sinDocumentos: "No se encontraron documentos",
     sinCoincidencias: (q: string) => `No hay documentos que coincidan con "${q}".`,
     sinCategoria: "No hay documentos disponibles en esta categoría.",
+    publicado: "Publicado en el DOF",
+    reformado: "Última reforma en el DOF",
+    queEs: "¿Qué es cada tipo de documento y qué fecha se muestra?",
+    tipos: {
+      leyes: "Las leyes las aprueba el Congreso y fijan las reglas generales; los reglamentos los emite el Ejecutivo y detallan cómo se aplican.",
+      noms: "Normas Oficiales Mexicanas: reglas técnicas obligatorias para una pesquería, un cuerpo de agua o un arte de pesca, como tallas mínimas, equipos permitidos o temporadas.",
+      avisos: "Autorizan usar un arte o equipo de pesca concreto en una zona determinada; se publican al amparo de una NOM.",
+      planes: "Orientan el manejo de una pesquería concreta: su situación, objetivos, indicadores y las acciones acordadas con el sector.",
+      zrp: "Áreas donde la pesca se prohíbe (refugio total) o se restringe para ciertas especies o artes (refugio parcial), de forma permanente o por un tiempo, para que las poblaciones se recuperen.",
+      cnp: "Publicación oficial con el estado de cada pesquería y las recomendaciones de manejo; las autoridades deben tomarla en cuenta al otorgar permisos.",
+      vedas: "Periodos y zonas en que se prohíbe capturar una especie, por ejemplo durante su reproducción.",
+    } satisfies Record<LibraryCategory, string>,
+    fecha:
+      "La fecha de cada documento es la de su publicación en el Diario Oficial de la Federación (DOF), salvo en las leyes y reglamentos que han sido reformados: ahí es la de su última reforma publicada en el DOF, porque el enlace lleva al texto vigente.",
   },
   en: {
     titulo: "Regulations Library",
@@ -41,6 +55,20 @@ const TEXTOS = {
     sinDocumentos: "No documents found",
     sinCoincidencias: (q: string) => `No documents match "${q}".`,
     sinCategoria: "No documents available in this category.",
+    publicado: "Published in the DOF",
+    reformado: "Last amended in the DOF",
+    queEs: "What is each type of document, and which date is shown?",
+    tipos: {
+      leyes: "Laws are passed by Congress and set the general rules; regulations are issued by the Executive and detail how laws are applied.",
+      noms: "Official Mexican Standards: mandatory technical rules for a fishery, a body of water or a type of fishing gear, such as minimum sizes, allowed gear or seasons.",
+      avisos: "Authorize the use of a specific fishing gear or equipment in a given area; they are issued under a NOM.",
+      planes: "Guide the management of a specific fishery: its status, goals, indicators and the actions agreed with the sector.",
+      zrp: "Areas where fishing is banned (full refuge) or restricted for certain species or gear (partial refuge), permanently or for a set time, so that populations can recover.",
+      cnp: "Official publication with the status of each fishery and management recommendations; authorities must take it into account when granting permits.",
+      vedas: "Periods and areas in which catching a species is banned, for example during its spawning season.",
+    } satisfies Record<LibraryCategory, string>,
+    fecha:
+      "Each document's date is when it was published in the Official Gazette of the Federation (DOF), except for laws and regulations that have been amended: there it is the date of their latest amendment published in the DOF, since the link leads to the text in force.",
   },
 } satisfies Record<Idioma, unknown>
 
@@ -168,10 +196,36 @@ export default function NormativasPage() {
           </Select>
         </FilterBar>
 
+        {/* Qué es cada tipo de documento y qué significa la fecha de las tarjetas */}
+        <details className="group mb-6 rounded-lg border border-teal-200 bg-white/90 text-sm">
+          <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-medium text-teal-800 hover:bg-teal-50/60 [&::-webkit-details-marker]:hidden">
+            <ChevronDown
+              className="h-4 w-4 shrink-0 -rotate-90 text-teal-600 transition-transform group-open:rotate-0"
+              aria-hidden="true"
+            />
+            {t.queEs}
+          </summary>
+          <div className="border-t border-teal-100 px-4 py-3">
+            <dl className="grid gap-x-6 gap-y-3 md:grid-cols-2">
+              {(Object.keys(CATEGORY_META) as LibraryCategory[]).map((cat) => (
+                <div key={cat}>
+                  <dt className="flex items-center gap-2 font-semibold text-gray-900">
+                    <span className={`h-2.5 w-2.5 rounded-full ${CATEGORY_META[cat].dot}`} aria-hidden="true" />
+                    {categoria(cat).full}
+                  </dt>
+                  <dd className="mt-0.5 text-gray-600">{t.tipos[cat]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 border-t border-teal-100 pt-3 text-gray-600">{t.fecha}</p>
+          </div>
+        </details>
+
         {showDocuments && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredDocuments.map((doc) => {
             const meta = CATEGORY_META[doc.category]
+            const texto = documentoEnIdioma(idioma, doc)
             return (
               <Card
                 key={doc.id}
@@ -183,13 +237,16 @@ export default function NormativasPage() {
                     {categoria(doc.category).short}
                   </Badge>
 
-                  <h3 className="flex-1 text-base font-semibold leading-snug text-gray-900">
-                    {documentoEnIdioma(idioma, doc).title}
-                  </h3>
+                  <div className="flex-1">
+                    <h3 className="text-base font-semibold leading-snug text-gray-900">{texto.title}</h3>
+                    {/* Qué regula el documento, en una línea */}
+                    <p className="mt-1.5 text-sm leading-snug text-gray-600">{texto.description}</p>
+                  </div>
 
-                  <div className="mt-auto flex items-center justify-between gap-3">
-                    <span className="text-sm text-gray-500 tabular-nums">
-                      {fechaISO(idioma, doc.date)}
+                  <div className="mt-auto flex items-end justify-between gap-3">
+                    <span className="flex flex-col text-sm leading-tight text-gray-500">
+                      <span className="text-xs">{doc.fechaReforma ? t.reformado : t.publicado}</span>
+                      <span className="tabular-nums">{fechaISO(idioma, doc.date)}</span>
                     </span>
                     {sePuedeDescargar(doc.url) ? (
                       <Button

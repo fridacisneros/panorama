@@ -6,8 +6,12 @@ export interface DocumentItem {
   title: string
   type: string
   category: "leyes" | "noms" | "avisos" | "planes" | "zrp" | "cnp"
-  description: string
+  description: string // Una línea: qué regula el documento
+  // Fecha de publicación en el DOF. En leyes y reglamentos reformados
+  // (fechaReforma) es la de su última reforma publicada en el DOF, porque el
+  // enlace lleva al texto vigente que publica la Cámara de Diputados.
   date: string
+  fechaReforma?: boolean
   tags: string[]
   url: string
 }
@@ -22,8 +26,9 @@ export const documents: DocumentItem[] = [
     title: "Ley General del Equilibrio Ecológico y la Protección al Ambiente (LGEEPA)",
     type: "PDF",
     category: "leyes",
-    description: "Marco jurídico que establece las bases para la preservación y restauración del equilibrio ecológico, así como la protección al ambiente",
-    date: "2022-04-28",
+    description: "Protección del ambiente, áreas naturales protegidas e impacto ambiental",
+    date: "2026-01-19",
+    fechaReforma: true,
     tags: ["Ley", "Equilibrio Ecológico", "Protección Ambiental", "LGEEPA"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEEPA.pdf"
   },
@@ -32,8 +37,9 @@ export const documents: DocumentItem[] = [
     title: "Ley General de Pesca y Acuacultura Sustentables (LGPAS)",
     type: "PDF",
     category: "leyes",
-    description: "Marco jurídico general que regula la actividad pesquera y acuícola en México",
-    date: "2022-12-07",
+    description: "La pesca y la acuacultura en México: permisos, concesiones, vedas, inspección y sanciones",
+    date: "2024-04-01",
+    fechaReforma: true,
 
     tags: ["Ley", "Pesca", "Acuacultura", "Sustentabilidad", "LGPAS"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPAS.pdf"
@@ -43,8 +49,9 @@ export const documents: DocumentItem[] = [
     title: "Ley General de Vida Silvestre (LGVS)",
     type: "PDF",
     category: "leyes",
-    description: "Regulación para la conservación y aprovechamiento sustentable de la vida silvestre y su hábitat",
-    date: "2021-05-20",
+    description: "Conservación y aprovechamiento de la vida silvestre, incluidas las especies en riesgo",
+    date: "2025-07-16",
+    fechaReforma: true,
     tags: ["Ley", "Vida Silvestre", "Conservación", "LGVS"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGVS.pdf"
   },
@@ -53,8 +60,9 @@ export const documents: DocumentItem[] = [
     title: "Ley General de Bienes Nacionales",
     type: "PDF",
     category: "leyes",
-    description: "Marco jurídico que regula la administración y disposición de los bienes del dominio público y privado de la nación",
-    date: "2025-07-16",
+    description: "Los bienes de la nación, como las playas y la zona federal marítimo terrestre",
+    date: "2025-11-14",
+    fechaReforma: true,
     tags: ["Ley", "Bienes Nacionales", "Dominio Público"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGBN.pdf"
   },
@@ -63,7 +71,7 @@ export const documents: DocumentItem[] = [
     title: "Ley Federal del Mar",
     type: "PDF",
     category: "leyes",
-    description: "Regulación del aprovechamiento de los recursos marinos y la delimitación de zonas marinas mexicanas",
+    description: "Las zonas marinas de México (mar territorial, zona económica exclusiva) y sus recursos",
     date: "1986-01-08",
     tags: ["Ley", "Mar", "Recursos Marinos", "Zonas Marinas"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/124.pdf"
@@ -73,8 +81,9 @@ export const documents: DocumentItem[] = [
     title: "Ley de Aguas Nacionales",
     type: "PDF",
     category: "leyes",
-    description: "Marco jurídico que regula la explotación, uso o aprovechamiento de las aguas nacionales",
-    date: "2023-05-08",
+    description: "El uso de ríos, lagos y demás aguas nacionales",
+    date: "2025-12-11",
+    fechaReforma: true,
     tags: ["Ley", "Aguas Nacionales", "Recursos Hídricos"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAN.pdf"
   },
@@ -83,8 +92,9 @@ export const documents: DocumentItem[] = [
     title: "Reglamento de la Ley de Pesca",
     type: "PDF",
     category: "leyes",
-    description: "Reglamento que establece las disposiciones para la aplicación de la Ley de Pesca",
+    description: "Cómo se aplica la Ley de Pesca: permisos, artes de pesca y vigilancia",
     date: "2004-01-28",
+    fechaReforma: true,
     tags: ["Reglamento", "Pesca", "Aplicación"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LPesca.pdf"
   },
@@ -93,8 +103,9 @@ export const documents: DocumentItem[] = [
     title: "Reglamento de la Ley General de Vida Silvestre",
     type: "PDF",
     category: "leyes",
-    description: "Reglamento que establece las disposiciones para la aplicación de la LGVS",
+    description: "Cómo se aplica la Ley General de Vida Silvestre: autorizaciones, UMA y especies en riesgo",
     date: "2014-05-09",
+    fechaReforma: true,
     tags: ["Reglamento", "Vida Silvestre", "LGVS"],
     url: "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGVS.pdf"
   },
@@ -104,7 +115,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Tiburones y Rayas del Golfo de México y Mar Caribe",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero para la conservación y aprovechamiento sustentable de tiburones y rayas",
+    description: "Pesquería de tiburones y rayas en el Golfo de México y Mar Caribe",
     date: "2022-06-09",
     tags: ["Plan de Manejo", "Tiburones", "Rayas", "Golfo de México", "Mar Caribe"],
     url: "https://www.gob.mx/imipas/documentos/pmp-para-tiburones-y-rayas-del-golfo-de-mexico"
@@ -114,7 +125,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Pulpo en la Costa Oriental de Baja California",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero para el pulpo en la costa oriental de Baja California",
+    description: "Pesquería de pulpo en la costa oriental de Baja California",
     date: "2022-02-15",
     tags: ["Plan de Manejo", "Pulpo", "Baja California", "Costa Oriental"],
     url: "https://www.gob.mx/imipas/documentos/97664"
@@ -124,8 +135,8 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Almeja Chocolata en Loreto, BCS",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de almeja chocolata en el municipio de Loreto, Baja California Sur",
-    date: "2022-01-26",
+    description: "Pesquería de almeja chocolata en Loreto, Baja California Sur",
+    date: "2022-01-25",
     tags: ["Plan de Manejo", "Almeja Chocolata", "Loreto", "Baja California Sur"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-almeja-chocolata-en-el-municipio-de-loreto-baja-california-sur"
   },
@@ -134,7 +145,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Robalo Garabato, Pargo Colorado y Curvinas",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero en marismas nacionales, Nayarit y Sinaloa",
+    description: "Pesquería de robalo garabato, pargo colorado y curvinas en Marismas Nacionales, Nayarit y Sinaloa",
     date: "2021-04-12",
     tags: ["Plan de Manejo", "Robalo Garabato", "Pargo Colorado", "Curvinas", "Nayarit", "Sinaloa"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-robalo-garabato-pargo-colorado-y-curvinas"
@@ -144,7 +155,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Atún Aleta Azul en el Pacífico Oriental",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero para atún aleta azul en el Pacífico Oriental",
+    description: "Pesquería de atún aleta azul en el Pacífico Oriental",
     date: "2021-04-07",
     tags: ["Plan de Manejo", "Atún", "Aleta Azul", "Pacífico Oriental"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-para-atun-aleta-azul"
@@ -154,7 +165,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Presa Ignacio Allende, San Miguel de Allende",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de la Presa Ignacio Allende, municipio de San Miguel de Allende, Guanajuato",
+    description: "Pesca en la presa Ignacio Allende, San Miguel de Allende, Guanajuato",
     date: "2021-03-05",
     tags: ["Plan de Manejo", "Presa Ignacio Allende", "San Miguel de Allende", "Guanajuato"],
     url: "https://www.gob.mx/imipas/documentos/pmp-presa-ignacio-allende"
@@ -164,7 +175,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Presa Cebolletas",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de la Presa Cebolletas",
+    description: "Pesca en la presa Cebolletas",
     date: "2021-03-04",
     tags: ["Plan de Manejo", "Presa Cebolletas"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-la-presa-cebolletas"
@@ -174,7 +185,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Verdillo en la Península de Baja California",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero para verdillo (Paralabrax nebulifer) en la Península de Baja California",
+    description: "Pesquería de verdillo en la península de Baja California",
     date: "2021-03-01",
     tags: ["Plan de Manejo", "Verdillo", "Paralabrax nebulifer", "Península de Baja California"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-para-verdillo-en-la-peninsula-de-baja-california"
@@ -184,7 +195,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Sistema Lagunar Altata-Ensenada del Pabellón",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero ecosistémico del Sistema Lagunar Altata-Ensenada del Pabellón, Sinaloa",
+    description: "Pesquerías del sistema lagunar Altata-Ensenada del Pabellón, Sinaloa, con enfoque ecosistémico",
     date: "2019-09-25",
     tags: ["Plan de Manejo", "Sistema Lagunar", "Altata", "Ensenada del Pabellón", "Sinaloa", "Ecosistémico"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-ecosistemico-del-sistema-lagunar-altata-ensenada-del-pabellon-sinaloa"
@@ -194,7 +205,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Atún Aleta Amarilla en el Golfo de México",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de atún aleta amarilla en el Golfo de México",
+    description: "Pesquería de atún aleta amarilla en el Golfo de México",
     date: "2015-05-11",
     tags: ["Plan de Manejo", "Atún", "Aleta Amarilla", "Golfo de México"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-atun-aleta-amarilla-en-el-golfo-de-mexico"
@@ -204,7 +215,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Atún Aleta Amarilla del Océano Pacífico",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de atún aleta amarilla del Océano Pacífico Mexicano",
+    description: "Pesquería de atún aleta amarilla en el Pacífico mexicano",
     date: "2014-07-16",
     tags: ["Plan de Manejo", "Atún", "Aleta Amarilla", "Océano Pacífico"],
     url: "https://www.gob.mx/imipas/documentos/atun-aleta-amarilla-del-oceano-pacifico"
@@ -214,7 +225,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Calamar Gigante",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de calamar gigante",
+    description: "Pesquería de calamar gigante",
     date: "2014-07-14",
     tags: ["Plan de Manejo", "Calamar Gigante"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-calamar-gigante"
@@ -224,7 +235,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Camarón Siete Barbas",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de camarón siete barbas en Campeche y Tabasco",
+    description: "Pesquería de camarón siete barbas en Campeche y Tabasco",
     date: "2014-03-31",
     tags: ["Plan de Manejo", "Camarón", "Siete Barbas", "Campeche", "Tabasco"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-camaron-siete-barbas"
@@ -234,7 +245,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Camarón Café y Blanco",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de camarón café y camarón blanco de Tamaulipas y Veracruz",
+    description: "Pesquería de camarón café y blanco en Tamaulipas y Veracruz",
     date: "2014-03-12",
     tags: ["Plan de Manejo", "Camarón", "Café", "Blanco", "Tamaulipas", "Veracruz"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-camaron-cafe-y-blanco"
@@ -244,7 +255,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Camarón Rojo y de Roca",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de camarón rojo y camarón de roca de los Caladeros de Contoy, Quintana Roo",
+    description: "Pesquería de camarón rojo y de roca en los caladeros de Contoy, Quintana Roo",
     date: "2014-03-25",
     tags: ["Plan de Manejo", "Camarón", "Rojo", "Roca", "Contoy", "Quintana Roo"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-camaron-rojo-y-camaron-de-roca"
@@ -254,7 +265,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Camarón Rosado",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de camarón rosado en la Sonda de Campeche",
+    description: "Pesquería de camarón rosado en la Sonda de Campeche",
     date: "2014-03-28",
     tags: ["Plan de Manejo", "Camarón", "Rosado", "Sonda de Campeche"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-camaron-rosado"
@@ -264,7 +275,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Caracol del Litoral de Campeche",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de caracol del litoral del Estado de Campeche",
+    description: "Pesquería de caracol en el litoral de Campeche",
     date: "2014-03-25",
     tags: ["Plan de Manejo", "Caracol", "Litoral", "Campeche"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-caracol-del-litoral-del-estado-de-campeche"
@@ -274,8 +285,8 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Curvina Golfina",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de curvina golfina del Golfo de California",
-    date: "2012-12-06",
+    description: "Pesquería de curvina golfina en el Golfo de California",
+    date: "2012-11-06",
     tags: ["Plan de Manejo", "Curvina Golfina", "Golfo de California"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-curvina-golfina"
   },
@@ -284,7 +295,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Erizo de Mar",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de erizo rojo y morado",
+    description: "Pesquería de erizo rojo y erizo morado",
     date: "2012-12-20",
     tags: ["Plan de Manejo", "Erizo", "Rojo", "Morado"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-erizo-rojo-y-morado"
@@ -294,7 +305,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Jaiba de Sinaloa y Sonora",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de jaiba de Sinaloa y Sonora",
+    description: "Pesquería de jaiba en Sinaloa y Sonora",
     date: "2014-07-15",
     tags: ["Plan de Manejo", "Jaiba", "Sinaloa", "Sonora"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-jaiba-de-sinaloa-y-sonora"
@@ -304,7 +315,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Langosta Espinosa de Yucatán",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de langosta espinosa de Yucatán",
+    description: "Pesquería de langosta espinosa en Yucatán",
     date: "2014-03-13",
     tags: ["Plan de Manejo", "Langosta Espinosa", "Yucatán"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-langosta-espinosa-de-yucatan"
@@ -314,7 +325,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Lisa y Lebrancha",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de lisa y lebrancha en Tamaulipas y Veracruz",
+    description: "Pesquería de lisa y lebrancha en Tamaulipas y Veracruz",
     date: "2014-03-31",
     tags: ["Plan de Manejo", "Lisa", "Lebrancha", "Tamaulipas", "Veracruz"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-lisa-y-lebrancha"
@@ -324,7 +335,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Mero y Especies Asociadas",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de mero y especies asociadas en la Península de Yucatán",
+    description: "Pesquería de mero y especies asociadas en la península de Yucatán",
     date: "2014-11-25",
     tags: ["Plan de Manejo", "Mero", "Especies Asociadas", "Península de Yucatán"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-mero-en-yucatan"
@@ -334,7 +345,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Pelágicos Menores del Noroeste (2023)",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de pelágicos menores del Noroeste de México (actualización 2023)",
+    description: "Pesquería de sardinas, anchoveta y otros pelágicos menores del noroeste (actualización 2023)",
     date: "2023-08-03",
     tags: ["Plan de Manejo", "Pelágicos Menores", "Noroeste", "México", "2023"],
     url: "https://www.gob.mx/cms/uploads/attachment/file/848506/DOF_-_Diario_Oficial_de_la_Federaci_n.pdf"
@@ -344,7 +355,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Pelágicos Menores del Noroeste (2012)",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de pelágicos menores del Noroeste de México (versión 2012)",
+    description: "Pesquería de sardinas, anchoveta y otros pelágicos menores del noroeste (versión 2012)",
     date: "2012-11-08",
     tags: ["Plan de Manejo", "Pelágicos Menores", "Noroeste", "México", "2012"],
     url: "https://www.gob.mx/cms/uploads/attachment/file/481997/PMP_Pelagicos_menores_NO_mexico.pdf"
@@ -354,7 +365,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Pepino de Mar en Yucatán",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de pepino de mar en la Península de Yucatán",
+    description: "Pesquería de pepino de mar en la península de Yucatán",
     date: "2015-05-12",
     tags: ["Plan de Manejo", "Pepino de Mar", "Península de Yucatán"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-pepino-de-mar-en-la-peninsula-de-yucatan"
@@ -364,7 +375,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Pulpo del Golfo de México y Mar Caribe",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de pulpo en el Golfo de México y Mar Caribe",
+    description: "Pesquería de pulpo en el Golfo de México y Mar Caribe",
     date: "2014-03-28",
     tags: ["Plan de Manejo", "Pulpo", "Golfo de México", "Mar Caribe"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-pulpo-en-el-golfo-de-mexico-y-mar-caribe"
@@ -374,7 +385,7 @@ export const documents: DocumentItem[] = [
     title: "Plan de Manejo Pesquero - Robalo del Golfo de México y Mar Caribe",
     type: "PDF",
     category: "planes",
-    description: "Plan de manejo pesquero de robalo del Golfo de México y Mar Caribe",
+    description: "Pesquería de robalo en el Golfo de México y Mar Caribe",
     date: "2014-03-25",
     tags: ["Plan de Manejo", "Robalo", "Golfo de México", "Mar Caribe"],
     url: "https://www.gob.mx/imipas/documentos/plan-de-manejo-pesquero-de-robalo-del-golfo-de-mexico-y-mar-caribe"
@@ -385,7 +396,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Red de Zonas San Cosme a Punta Coyote, BCS",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que modifica y amplía por segunda ocasión la vigencia de la red de zonas de refugio en aguas marinas frente a la costa oriental de Baja California Sur",
+    description: "Amplía la vigencia de la red de refugios entre San Cosme y Punta Coyote, BCS",
     date: "2022-11-10",
     tags: ["ZRP", "Zona de Refugio", "San Cosme", "Punta Coyote", "Baja California Sur"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5670969&fecha=10/11/2022#gsc.tab=0"
@@ -395,7 +406,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Costa Occidental de Baja California Sur",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero y nuevas medidas para reducir la interacción de la pesca con tortugas marinas",
+    description: "Refugio en la costa occidental de BCS y medidas para reducir la captura de tortugas marinas",
     date: "2023-06-23",
     tags: ["ZRP", "Zona de Refugio", "Tortugas Marinas", "Costa Occidental", "Baja California Sur"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5693203&fecha=23/06/2023#gsc.tab=0"
@@ -405,7 +416,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Laguna de Términos, Campeche",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio parcial permanente en aguas marinas de la Laguna de Términos, Campeche",
+    description: "Refugio parcial permanente en la Laguna de Términos, Campeche",
     date: "2023-11-23",
     tags: ["ZRP", "Zona de Refugio", "Laguna de Términos", "Campeche", "Permanente"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5709274&fecha=23/11/2023#gsc.tab=0"
@@ -415,7 +426,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Sian Ka'an, Quintana Roo",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que amplía por segunda ocasión la red de zonas de refugio pesquero en el área de Sian Ka'an, Bahía Espíritu Santo",
+    description: "Amplía la red de refugios de Sian Ka'an (Bahía Espíritu Santo), Quintana Roo",
     date: "2022-11-30",
     tags: ["ZRP", "Zona de Refugio", "Sian Ka'an", "Bahía Espíritu Santo", "Quintana Roo"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5672860&fecha=30/11/2022#gsc.tab=0"
@@ -425,7 +436,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Bahía de la Ascensión, Quintana Roo",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece red de dos zonas de refugio pesquero parciales permanentes en la Bahía de la Ascensión",
+    description: "Dos refugios parciales permanentes en la Bahía de la Ascensión, Quintana Roo",
     date: "2022-12-12",
     tags: ["ZRP", "Zona de Refugio", "Bahía de la Ascensión", "Quintana Roo", "Permanente"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5673896&fecha=12/12/2022#gsc.tab=0"
@@ -435,7 +446,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - San Felipe y Dzilam de Bravo, Yucatán",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio parcial temporal frente a los municipios de San Felipe y Dzilam de Bravo",
+    description: "Refugio parcial temporal frente a San Felipe y Dzilam de Bravo, Yucatán",
     date: "2024-12-19",
     tags: ["ZRP", "Zona de Refugio", "San Felipe", "Dzilam de Bravo", "Yucatán", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5745672&fecha=19/12/2024#gsc.tab=0"
@@ -445,7 +456,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - El Cuyo, Tizimín, Yucatán",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio parcial temporal en el área paralela al poblado de El Cuyo, Municipio de Tizimín",
+    description: "Refugio parcial temporal frente a El Cuyo, Tizimín, Yucatán",
     date: "2025-02-18",
     tags: ["ZRP", "Zona de Refugio", "El Cuyo", "Tizimín", "Yucatán", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5749411&fecha=18/02/2025#gsc.tab=0"
@@ -455,7 +466,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Chabihau, Yobaín, Yucatán",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio parcial temporal frente al poblado de Chabihau, Municipio de Yobaín",
+    description: "Refugio parcial temporal frente a Chabihau, Yobaín, Yucatán",
     date: "2025-02-26",
     tags: ["ZRP", "Zona de Refugio", "Chabihau", "Yobaín", "Yucatán", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5750315&fecha=26/02/2025#gsc.tab=0"
@@ -465,7 +476,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Celestún, Yucatán",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero parcial temporal frente al Municipio de Celestún",
+    description: "Refugio parcial temporal frente a Celestún, Yucatán",
     date: "2025-05-09",
     tags: ["ZRP", "Zona de Refugio", "Celestún", "Yucatán", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5756895&fecha=09/05/2025#gsc.tab=0"
@@ -475,7 +486,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Isla Natividad, Mulegé, BCS",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece red de dos zonas de refugio pesquero parciales permanentes adyacentes a Isla Natividad",
+    description: "Dos refugios parciales permanentes junto a Isla Natividad, Mulegé, BCS",
     date: "2018-06-07",
     tags: ["ZRP", "Zona de Refugio", "Isla Natividad", "Mulegé", "Baja California Sur", "Permanente"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5525396&fecha=07/06/2018#gsc.tab=0"
@@ -485,7 +496,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Punta Herrero, Quintana Roo",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero total temporal en aguas de Punta Herrero, adyacentes a Felipe Carrillo Puerto y Tulum",
+    description: "Refugio total temporal en Punta Herrero, Quintana Roo",
     date: "2019-08-27",
     tags: ["ZRP", "Zona de Refugio", "Punta Herrero", "Felipe Carrillo Puerto", "Tulum", "Quintana Roo", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5570414&fecha=27/08/2019#gsc.tab=0"
@@ -495,7 +506,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Akumal, Quintana Roo",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero en aguas marinas ubicadas en la zona de Akumal",
+    description: "Refugio pesquero en Akumal, Quintana Roo",
     date: "2021-10-05",
     tags: ["ZRP", "Zona de Refugio", "Akumal", "Quintana Roo"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5631634&fecha=05/10/2021"
@@ -505,7 +516,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Canal Nizuc, Benito Juárez, Quintana Roo",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero total permanente en aguas del Canal Nizuc, adyacentes al Municipio de Benito Juárez",
+    description: "Refugio total permanente en el Canal Nizuc, Benito Juárez, Quintana Roo",
     date: "2018-04-24",
     tags: ["ZRP", "Zona de Refugio", "Canal Nizuc", "Benito Juárez", "Quintana Roo", "Permanente"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5520485&fecha=24/04/2018#gsc.tab=0"
@@ -515,7 +526,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Banco Chinchorro, Othón P. Blanco, Quintana Roo",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero total temporal en el área de Banco Chinchorro, adyacentes al Municipio de Othón P. Blanco",
+    description: "Refugio total temporal en Banco Chinchorro, Quintana Roo",
     date: "2019-05-31",
     tags: ["ZRP", "Zona de Refugio", "Banco Chinchorro", "Othón P. Blanco", "Quintana Roo", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5561621&fecha=31/05/2019#gsc.tab=0"
@@ -525,7 +536,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Sistema Lagunar Bahía de Altata-Ensenada del Pabellón, Sinaloa",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero total permanente en el Sistema Lagunar Bahía de Altata-Ensenada del Pabellón",
+    description: "Refugio total permanente en el sistema lagunar Altata-Ensenada del Pabellón, Sinaloa",
     date: "2018-04-24",
     tags: ["ZRP", "Zona de Refugio", "Sistema Lagunar", "Bahía de Altata", "Ensenada del Pabellón", "Navolato", "Sinaloa", "Permanente"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5520486&fecha=24/04/2018#gsc.tab=0"
@@ -535,7 +546,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Sistema Lagunar Bahía Jitzamuri-Agiabampo, Sinaloa",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero total permanente en el Sistema Lagunar Bahía Jitzamuri-Agiabampo",
+    description: "Refugio total permanente en el sistema lagunar Jitzamuri-Agiabampo, Sinaloa",
     date: "2018-04-24",
     tags: ["ZRP", "Zona de Refugio", "Sistema Lagunar", "Bahía Jitzamuri", "Agiabampo", "Ahome", "Sinaloa", "Permanente"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5520487&fecha=24/04/2018#gsc.tab=0"
@@ -545,7 +556,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Puerto Libertad, Pitiquito, Sonora",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece zona de refugio pesquero total temporal en aguas marinas de Puerto Libertad, Municipio de Pitiquito",
+    description: "Refugio total temporal en Puerto Libertad, Pitiquito, Sonora",
     date: "2017-07-12",
     tags: ["ZRP", "Zona de Refugio", "Puerto Libertad", "Pitiquito", "Sonora", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5489928&fecha=12/07/2017#gsc.tab=0"
@@ -555,7 +566,7 @@ export const documents: DocumentItem[] = [
     title: "Zona de Refugio Pesquero - Isla San Pedro Nolasco, Guaymas, Sonora",
     type: "PDF",
     category: "zrp",
-    description: "Acuerdo que establece red de tres zonas de refugio pesquero totales temporales en la Isla San Pedro Nolasco, frente a Guaymas",
+    description: "Tres refugios totales temporales en la Isla San Pedro Nolasco, Guaymas, Sonora",
     date: "2017-07-12",
     tags: ["ZRP", "Zona de Refugio", "Isla San Pedro Nolasco", "Guaymas", "Sonora", "Temporal"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5489927&fecha=12/07/2017#gsc.tab=0"
@@ -566,7 +577,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-001-SAG/PESC-2013 - Pesca Responsable de Túnidos con Red de Cerco",
     type: "PDF",
     category: "noms",
-    description: "Norma que establece especificaciones para las operaciones de pesca responsable de túnidos con red de cerco",
+    description: "Pesca de atún con red de cerco y la protección de delfines durante la faena",
     date: "2014-01-16",
     tags: ["NOM", "Túnidos", "Red de Cerco", "Pesca Responsable"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/1_NOM_001_SAG_PESC_2013.pdf"
@@ -576,7 +587,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-002-SAG/PESC-2013 - Aprovechamiento de Especies de Camarón",
     type: "PDF",
     category: "noms",
-    description: "Norma para ordenar el aprovechamiento de las especies de camarón en aguas de jurisdicción federal",
+    description: "Pesca de camarón en aguas federales: artes, embarcaciones y zonas",
     date: "2013-07-11",
     tags: ["NOM", "Camarón", "Aprovechamiento", "Aguas Federales"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/2_NOM_002_SAG_PESC_2013.pdf"
@@ -586,7 +597,7 @@ export const documents: DocumentItem[] = [
     title: "Aviso Autorización Pesca Camarón Siete Barbas",
     type: "PDF",
     category: "avisos",
-    description: "Aviso de autorización para la pesca comercial de camarón siete barbas en aguas marinas costeras de Campeche y Tabasco",
+    description: "Permite la pesca comercial de camarón siete barbas en la costa de Campeche y Tabasco",
     date: "1997-11-14",
     tags: ["Aviso", "Camarón Siete Barbas", "Campeche", "Tabasco", "Pesca Comercial"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/2A_AVISO_PESCA_CAMARON_7_BARBAS.pdf"
@@ -596,7 +607,7 @@ export const documents: DocumentItem[] = [
     title: "Aviso Autorización de Charangas",
     type: "PDF",
     category: "avisos",
-    description: "Aviso de autorización para utilizar charangas como equipos de pesca para camarón en sistemas lagunarios estuarinos de Tamaulipas y norte de Veracruz",
+    description: "Permite pescar camarón con charangas en lagunas de Tamaulipas y el norte de Veracruz",
     date: "1997-11-21",
     tags: ["Aviso", "Charangas", "Equipos de Pesca", "Tamaulipas", "Veracruz"],
     // CONAPESCA no publica este aviso en su carpeta de normas: se enlaza la nota del DOF.
@@ -607,7 +618,7 @@ export const documents: DocumentItem[] = [
     title: "Aviso Autorización Redes Magdalena I y Suripera",
     type: "PDF",
     category: "avisos",
-    description: "Aviso de autorización para utilizar redes Magdalena I y Suripera para captura de camarón en Sistema Lagunar Bahía Magdalena-Almejas, BCS",
+    description: "Permite pescar camarón con redes Magdalena I y suripera en Bahía Magdalena-Almejas, BCS",
     date: "2001-09-07",
     tags: ["Aviso", "Redes", "Magdalena I", "Suripera", "Bahía Magdalena", "Baja California Sur"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/2CAVISOAUTSURIPERAYMADGALENA_I.pdf"
@@ -617,7 +628,7 @@ export const documents: DocumentItem[] = [
     title: "Aviso Embarcaciones Menores en Sinaloa",
     type: "PDF",
     category: "avisos",
-    description: "Aviso de autorización para operación de embarcaciones menores con redes de arrastre para camarón en aguas marinas costeras de Sinaloa",
+    description: "Permite a embarcaciones menores pescar camarón con red de arrastre en la costa de Sinaloa",
     date: "2002-09-20",
     tags: ["Aviso", "Embarcaciones Menores", "Redes de Arrastre", "Sinaloa", "Camarón"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/2D_AVISO_EMB_MENORES_SINALOA.pdf"
@@ -627,7 +638,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-003-SAG/PESC-2018 - Peces Pelágicos Menores con Embarcaciones de Cerco",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de peces pelágicos menores con embarcaciones de cerco en aguas del Océano Pacífico y Golfo de California",
+    description: "Pesca de sardinas y anchovetas con barcos de cerco en el Pacífico y Golfo de California",
     date: "2019-03-12",
     tags: ["NOM", "Pelágicos Menores", "Embarcaciones de Cerco", "Océano Pacífico", "Golfo de California"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2019/normas/NOM_003_SAG_PESC_2018.pdf"
@@ -637,7 +648,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-004-SAG/PESC-2015 - Almeja Catarina",
     type: "PDF",
     category: "noms",
-    description: "Especificaciones para el aprovechamiento de la almeja catarina (Argopecten circularis) en aguas de jurisdicción federal",
+    description: "Pesca de almeja catarina",
     date: "2015-10-06",
     tags: ["NOM", "Almeja Catarina", "Argopecten circularis", "Aprovechamiento"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/4_NOM_004_SAG_PESC_2015.pdf"
@@ -647,7 +658,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-005-PESC-1993 - Abulón en Península de Baja California",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de las poblaciones de distintas especies de abulón en aguas de la península de Baja California",
+    description: "Pesca de abulón en la península de Baja California",
     date: "1993-12-21",
     tags: ["NOM", "Abulón", "Península de Baja California", "Aprovechamiento"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/5_NOM_005_PESC_1993.pdf"
@@ -657,7 +668,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-006-SAG/PESC-2016 - Todas las Especies de Langosta",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de todas las especies de langosta en aguas del Golfo de México, Mar Caribe y Océano Pacífico",
+    description: "Pesca de langosta en el Golfo de México, Mar Caribe y Pacífico",
     date: "2016-09-07",
     tags: ["NOM", "Langosta", "Golfo de México", "Mar Caribe", "Océano Pacífico"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/6_NOM_006_SAG_PESC_2016.pdf"
@@ -667,7 +678,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-007-SAG/PESC-2015 - Erizo Rojo y Morado",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de las poblaciones de erizo rojo y morado en aguas del Océano Pacífico de la costa oeste de Baja California",
+    description: "Pesca de erizo rojo y morado en la costa occidental de Baja California",
     date: "2015-06-24",
     tags: ["NOM", "Erizo Rojo", "Erizo Morado", "Océano Pacífico", "Baja California"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/7_NOM_007_SAG_PESC_2015.pdf"
@@ -677,7 +688,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-008-SAG/PESC-2015 - Especies de Pulpo",
     type: "PDF",
     category: "noms",
-    description: "Norma para ordenar el aprovechamiento de las especies de pulpo en aguas del Golfo de México y Mar Caribe",
+    description: "Pesca de pulpo en el Golfo de México y Mar Caribe",
     date: "2016-04-13",
     tags: ["NOM", "Pulpo", "Golfo de México", "Mar Caribe", "Aprovechamiento"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/8_NOM_008_SAG_PESC_2015.pdf"
@@ -687,7 +698,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-009-SAG/PESC-2015 - Procedimiento para Épocas y Zonas de Veda",
     type: "PDF",
     category: "noms",
-    description: "Norma que establece el procedimiento para determinar las épocas y zonas de veda para la captura de flora y fauna acuáticas",
+    description: "Cómo se fijan las épocas y zonas de veda de especies acuáticas",
     date: "2016-02-12",
     tags: ["NOM", "Épocas de Veda", "Zonas de Veda", "Flora Acuática", "Fauna Acuática"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/9_NOM_009_SAG_PESC_2016.pdf"
@@ -697,7 +708,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-012-SAG/PESC-2014 - Presa El Cuchillo-Solidaridad, Nuevo León",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de recursos pesqueros en el embalse de la presa El Cuchillo-Solidaridad, Municipio de China, N.L.",
+    description: "Pesca en la presa El Cuchillo-Solidaridad, Nuevo León",
     date: "2014-12-26",
     tags: ["NOM", "Presa El Cuchillo", "Solidaridad", "China", "Nuevo León"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/10_NOM_012_SAG_PESC_2014.pdf"
@@ -707,7 +718,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-013-SAG/PESC-2016 - Especies de Caracol",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de las especies de caracol en aguas del Golfo de México y Mar Caribe",
+    description: "Pesca de caracol en el Golfo de México y Mar Caribe",
     date: "2016-08-19",
     tags: ["NOM", "Caracol", "Golfo de México", "Mar Caribe", "Aprovechamiento"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/11_NOM_013_SAG_PESC_2016.pdf"
@@ -717,7 +728,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-014-SAG/PESC-2015 - Almeja Generosa",
     type: "PDF",
     category: "noms",
-    description: "Especificaciones para regular el aprovechamiento de almeja generosa (Panopea generosa y Panopea globosa) en aguas del Océano Pacífico y Golfo de California",
+    description: "Pesca de almeja generosa en el Pacífico y Golfo de California",
     date: "2015-06-25",
     tags: ["NOM", "Almeja Generosa", "Panopea generosa", "Panopea globosa", "Océano Pacífico"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/12_NOM_014_SAG_PESC_2015.pdf"
@@ -727,7 +738,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-015-SAG/PESC-2016 - Ostión en Tabasco",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de ostión (Crassostrea virginica) en los sistemas lagunarios estuarinos del Estado de Tabasco",
+    description: "Pesca de ostión en las lagunas costeras de Tabasco",
     date: "2016-08-17",
     tags: ["NOM", "Ostión", "Crassostrea virginica", "Tabasco", "Sistemas Lagunarios"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/13_NOM_015_SAG_PESC_2016.pdf"
@@ -737,7 +748,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-016-SAG/PESC-2014 - Lisa y Liseta o Lebrancha",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular la pesca de lisa y liseta o lebrancha en aguas del Golfo de México, Mar Caribe y Océano Pacífico",
+    description: "Pesca de lisa y lebrancha en el Golfo de México, Mar Caribe y Pacífico",
     date: "2015-07-29",
     tags: ["NOM", "Lisa", "Liseta", "Lebrancha", "Golfo de México", "Océano Pacífico"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/14_NOM_016_SAG_PESC_2014.pdf"
@@ -747,8 +758,8 @@ export const documents: DocumentItem[] = [
     title: "Modificación NOM-017-PESC-1994 - Pesca Deportivo-Recreativa",
     type: "PDF",
     category: "noms",
-    description: "Modificación a la norma para regular las actividades de pesca deportivo-recreativa en aguas de jurisdicción federal",
-    date: "1995-05-09",
+    description: "Modifica la norma de pesca deportivo-recreativa en aguas federales",
+    date: "2013-11-25",
     tags: ["NOM", "Modificación", "Pesca Deportiva", "Pesca Recreativa", "Aguas Federales"],
     url: "https://dof.gob.mx/nota_detalle_popup.php?codigo=5323155"
   },
@@ -757,7 +768,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-022-SAG/PESC-2015 - Túnidos con Embarcaciones Vareras",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de especies de túnidos con embarcaciones vareras en aguas de jurisdicción federal",
+    description: "Pesca de atún con caña desde barcos vareros",
     date: "2015-06-12",
     tags: ["NOM", "Túnidos", "Embarcaciones Vareras", "Aprovechamiento"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/16_NOM_022_SAG_PESC_2015.pdf"
@@ -767,7 +778,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-023-SAG/PESC-2014 - Túnidos con Embarcaciones Palangreras",
     type: "PDF",
     category: "noms",
-    description: "Norma que regula el aprovechamiento de túnidos con embarcaciones palangreras en aguas del Golfo de México y Mar Caribe",
+    description: "Pesca de atún con palangre en el Golfo de México y Mar Caribe",
     date: "2014-04-16",
     tags: ["NOM", "Túnidos", "Embarcaciones Palangreras", "Golfo de México", "Mar Caribe"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/17_NOM_023_SAG_PESC_2014.pdf"
@@ -777,7 +788,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-026-SAG/PESC-2016 - Presa Aguamilpa, Nayarit",
     type: "PDF",
     category: "noms",
-    description: "Norma que establece regulaciones para el aprovechamiento de recursos pesqueros en el embalse de la presa Aguamilpa, Nayarit",
+    description: "Pesca en la presa Aguamilpa, Nayarit",
     date: "2016-09-06",
     tags: ["NOM", "Presa Aguamilpa", "Nayarit", "Embalse", "Recursos Pesqueros"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/18_NOM_026_SAG_PESC_2016.pdf"
@@ -787,7 +798,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-028-SAG/PESC-2016 - Presa Fernando Hiriart Balderrama (Zimapán)",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en la presa Ing. Fernando Hiriart Balderrama (Zimapán) en Hidalgo y Querétaro, especificaciones para aprovechamiento",
+    description: "Pesca en la presa Zimapán, Hidalgo y Querétaro",
     date: "2016-09-23",
     tags: ["NOM", "Presa Zimapán", "Fernando Hiriart", "Hidalgo", "Querétaro"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/19_NOM_028_SAG_PESC_2016.pdf"
@@ -797,7 +808,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-029-PESC-2006 - Pesca Responsable de Tiburones y Rayas",
     type: "PDF",
     category: "noms",
-    description: "Norma de pesca responsable de tiburones y rayas, especificaciones para su aprovechamiento",
+    description: "Pesca de tiburones y rayas: artes, embarcaciones y medidas de manejo",
     date: "2007-02-14",
     tags: ["NOM", "Tiburones", "Rayas", "Pesca Responsable", "Aprovechamiento"],
     url: "https://www.gob.mx/cms/uploads/attachment/file/135366/49.-_NORMA_OFICIAL_MEXICANA_NOM-029-PESC-2006.pdf"
@@ -807,7 +818,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-032-SAG/PESC-2015 - Lago de Chapala, Jalisco y Michoacán",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el Lago de Chapala ubicado en Jalisco y Michoacán, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en el Lago de Chapala, Jalisco y Michoacán",
     date: "2015-06-19",
     tags: ["NOM", "Lago de Chapala", "Jalisco", "Michoacán", "Pesca Responsable"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/21_NOM_032_SAG_PESC_2015.pdf"
@@ -817,7 +828,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-033-SAG/PESC-2014 - Sistema Lagunar Champayán y Río Tamesí, Tamaulipas",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el Sistema Lagunar Champayán y Río Tamesí, incluyendo lagunas Chairel y La Escondida, Tamaulipas",
+    description: "Pesca en el sistema lagunar Champayán y río Tamesí, Tamaulipas",
     date: "2014-12-23",
     tags: ["NOM", "Sistema Lagunar", "Champayán", "Río Tamesí", "Tamaulipas"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/22_NOM_033_SAG_PESC_2014.pdf"
@@ -827,7 +838,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-034-SAG/PESC-2014 - Presa Emilio Portes Gil (San Lorenzo), Tamaulipas",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa Emilio Portes Gil (San Lorenzo) ubicada en Tamaulipas",
+    description: "Pesca en la presa Emilio Portes Gil (San Lorenzo), Tamaulipas",
     date: "2014-12-10",
     tags: ["NOM", "Presa Emilio Portes Gil", "San Lorenzo", "Tamaulipas", "Embalse"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/23_NOM_034_SAG_PESC_2014.pdf"
@@ -837,7 +848,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-035-SAG/PESC-2014 - Presa José S. Noriega (Vaquerías), Nuevo León",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa José S. Noriega (Vaquerías o Mimbres) ubicada en Nuevo León",
+    description: "Pesca en la presa José S. Noriega (Vaquerías), Nuevo León",
     date: "2014-12-26",
     tags: ["NOM", "Presa José S. Noriega", "Vaquerías", "Mimbres", "Nuevo León"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/24_NOM_035_SAG_PESC_2014.pdf"
@@ -847,7 +858,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-036-SAG/PESC-2015 - Lago de Pátzcuaro, Michoacán",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el Lago de Pátzcuaro ubicado en Michoacán, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en el Lago de Pátzcuaro, Michoacán",
     date: "2015-06-11",
     tags: ["NOM", "Lago de Pátzcuaro", "Michoacán", "Pesca Responsable"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/25_NOM_036_SAG_PESC_2015.pdf"
@@ -857,7 +868,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-037-PESC-2004 - Sistema Lagunar Humedales del Usumacinta",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el Sistema Lagunar de humedales del Usumacinta en Chiapas, Tabasco y Campeche",
+    description: "Pesca en los humedales del Usumacinta (Chiapas, Tabasco y Campeche)",
     date: "2007-03-21",
     tags: ["NOM", "Humedales", "Usumacinta", "Chiapas", "Tabasco", "Campeche"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/26_NOM_037_PESC_2004.pdf"
@@ -867,7 +878,7 @@ export const documents: DocumentItem[] = [
     title: "Modificación NOM-037-PESC-2004 - Pesca Deportivo Recreativa",
     type: "PDF",
     category: "noms",
-    description: "Modificación a la NOM-037-PESC-2004 para precisar que las actividades de pesca deportivo recreativa podrán efectuarse todos los días",
+    description: "Permite la pesca deportivo-recreativa todos los días en los humedales del Usumacinta",
     date: "2007-05-29",
     tags: ["NOM", "Modificación", "Pesca Deportiva", "Pesca Recreativa"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/26A_MOD_NOM_037_PESC_2004.pdf"
@@ -877,7 +888,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-039-PESC-2003 - Pesca Responsable de Jaiba en Océano Pacífico",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable de jaiba en aguas de jurisdicción federal del litoral del Océano Pacífico, especificaciones para su aprovechamiento",
+    description: "Pesca de jaiba en el litoral del Pacífico",
     date: "2006-07-26",
     tags: ["NOM", "Jaiba", "Océano Pacífico", "Pesca Responsable"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/27_NOM_039_PESC_2003.pdf"
@@ -887,7 +898,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-041-PESC-2004 - Lago de Catemaco, Veracruz",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el lago de Catemaco ubicado en Veracruz, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en el Lago de Catemaco, Veracruz",
     date: "2007-03-15",
     tags: ["NOM", "Lago de Catemaco", "Veracruz", "Pesca Responsable"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/28_NOM_041_PESC_2004.pdf"
@@ -897,7 +908,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-042-PESC-2003 - Presa Falcón, Tamaulipas",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa Falcón en Tamaulipas, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en la presa Falcón, Tamaulipas",
     date: "2006-07-19",
     tags: ["NOM", "Presa Falcón", "Tamaulipas", "Embalse"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/29_NOM_042_PESC_2003.pdf"
@@ -907,17 +918,17 @@ export const documents: DocumentItem[] = [
     title: "NOM-043-PESC-2003 - Presa Marte R. Gómez, Tamaulipas",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa Marte R. Gómez en Tamaulipas, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en la presa Marte R. Gómez, Tamaulipas",
     date: "2006-07-20",
     tags: ["NOM", "Presa Marte R. Gómez", "Tamaulipas", "Embalse"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/30_NOM_043_PESC_2003.pdf"
   },
   {
     id: "90",
-    title: "NOM-044-PESC-2004 - Presa La Boquilla, Chihuahua",
+    title: "NOM-044-SAG/PESC-2017 - Presa La Boquilla, Chihuahua",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa La Boquilla en Chihuahua, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en la presa La Boquilla, Chihuahua",
     date: "2017-08-23",
     tags: ["NOM", "Presa La Boquilla", "Chihuahua", "Embalse"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5494807&fecha=23/08/2017"
@@ -927,17 +938,17 @@ export const documents: DocumentItem[] = [
     title: "NOM-045-SAG/PESC-2015 - Cangrejo Moro en Campeche",
     type: "PDF",
     category: "noms",
-    description: "Especificaciones para regular el aprovechamiento de cangrejo moro (Menippe mercenaria) en aguas de jurisdicción federal de Campeche",
+    description: "Pesca de cangrejo moro en Campeche",
     date: "2016-02-15",
     tags: ["NOM", "Cangrejo Moro", "Menippe mercenaria", "Campeche"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/32_NOM_045_SAG_PESC_2015.pdf"
   },
   {
     id: "92",
-    title: "NOM-046-PESC-2005 - Presa La Amistad, Coahuila",
+    title: "NOM-046-SAG/PESC-2017 - Presa La Amistad, Coahuila",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa La Amistad en Coahuila, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en la presa La Amistad, Coahuila",
     date: "2017-07-27",
     tags: ["NOM", "Presa La Amistad", "Coahuila", "Embalse"],
     url: "https://dof.gob.mx/nota_detalle.php?codigo=5492067&fecha=27/07/2017"
@@ -947,7 +958,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-047-SAG/PESC-2014 - Identificación del Origen de Camarones",
     type: "PDF",
     category: "noms",
-    description: "Norma para la identificación del origen de camarones cultivados, de aguas marinas y de esteros, marismas y bahías",
+    description: "Cómo se indica si el camarón es de cultivo, de mar o de esteros y bahías",
     date: "2014-04-15",
     tags: ["NOM", "Identificación", "Camarones Cultivados", "Aguas Marinas", "Esteros"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/34_NOM_047_SAG_PESC_2014.pdf"
@@ -957,7 +968,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-049-SAG/PESC-2014 - Procedimiento para Zonas de Refugio",
     type: "PDF",
     category: "noms",
-    description: "Norma que determina el procedimiento para establecer zonas de refugio para recursos pesqueros en aguas de jurisdicción federal",
+    description: "Cómo se establecen las zonas de refugio pesquero",
     date: "2014-04-14",
     tags: ["NOM", "Zonas de Refugio", "Recursos Pesqueros", "Procedimiento"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/35_NOM_049_SAG_PESC_2014.pdf"
@@ -967,7 +978,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-050-PESC-2004 - Lago Tecocomulco, Hidalgo",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse del lago Tecocomulco en Hidalgo, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en el lago de Tecocomulco, Hidalgo",
     date: "2006-08-14",
     tags: ["NOM", "Lago Tecocomulco", "Hidalgo", "Embalse"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/36_NOM_050_PESC_2004.pdf"
@@ -977,7 +988,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-058-SAG/PESC/SEMARNAT-2013 - Cultivo de Ostras Perleras",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el cultivo de ostras perleras: madreperla, concha nacar, madreperla del Atlántico y ostra perlera alada del Atlántico",
+    description: "Cultivo de ostras perleras",
     date: "2013-12-23",
     tags: ["NOM", "Ostras Perleras", "Madreperla", "Concha Nacar", "Cultivo"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/37_NOM_058_SAG_SEMARNAT.pdf"
@@ -987,17 +998,17 @@ export const documents: DocumentItem[] = [
     title: "NOM-060-SAG/PESC-2016 - Pesca Responsable en Aguas Continentales Dulceacuícolas",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en cuerpos de aguas continentales dulceacuícolas de jurisdicción federal, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en ríos, lagos y presas de agua dulce de jurisdicción federal",
     date: "2016-09-19",
     tags: ["NOM", "Aguas Continentales", "Dulceacuícolas", "Pesca Responsable"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/38_NOM_060_SAG_PESC_2016.pdf"
   },
   {
     id: "98",
-    title: "NOM-061-PESC-2006 - Excluidores de Tortugas Marinas",
+    title: "NOM-061-SAG-PESC/SEMARNAT-2016 - Excluidores de Tortugas Marinas",
     type: "PDF",
     category: "noms",
-    description: "Especificaciones técnicas de los excluidores de tortugas marinas utilizados por la flota de arrastre camaronera en aguas de jurisdicción federal",
+    description: "Excluidores de tortugas en las redes de arrastre de los barcos camaroneros",
     date: "2016-12-13",
     tags: ["NOM", "Excluidores", "Tortugas Marinas", "Flota de Arrastre", "Camaronera"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/39_NOM_061_PESC_2016_161213.pdf"
@@ -1007,7 +1018,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-062-SAG/PESC-2014 - Sistema de Localización y Monitoreo Satelital",
     type: "PDF",
     category: "noms",
-    description: "Norma para la utilización del Sistema de Localización y Monitoreo Satelital de Embarcaciones Pesqueras",
+    description: "Localización y monitoreo satelital de embarcaciones pesqueras",
     date: "2015-07-03",
     tags: ["NOM", "Localización", "Monitoreo Satelital", "Embarcaciones Pesqueras"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/40_NOM_062_SAG_PESC_2014.pdf"
@@ -1017,7 +1028,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-063-PESC-2005 - Curvina Golfina en Alto Golfo de California",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable de curvina golfina (Cynoscion othonopterus) en aguas del Alto Golfo de California y Delta del Río Colorado",
+    description: "Pesca de curvina golfina en el Alto Golfo de California y delta del río Colorado",
     date: "2007-08-16",
     tags: ["NOM", "Curvina Golfina", "Cynoscion othonopterus", "Alto Golfo de California", "Delta del Río Colorado"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/41_NOM_063_PESC_2005.pdf"
@@ -1027,7 +1038,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-064-SAG/PESC/SEMARNAT-2013 - Sistemas, Métodos y Técnicas de Captura Prohibidos",
     type: "PDF",
     category: "noms",
-    description: "Norma sobre sistemas, métodos y técnicas de captura prohibidos en la pesca en aguas de jurisdicción federal",
+    description: "Artes, métodos y técnicas de pesca prohibidos en aguas federales",
     date: "2015-01-21",
     tags: ["NOM", "Sistemas Prohibidos", "Métodos de Captura", "Técnicas Prohibidas"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/42_NOM_064_SAG_PESC_SEMARNAT_2013.pdf"
@@ -1037,7 +1048,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-065-SAG/PESC-2014 - Mero y Especies Asociadas",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el aprovechamiento de especies de mero y especies asociadas en aguas del litoral del Golfo de México y Mar Caribe",
+    description: "Pesca de mero y especies asociadas en el Golfo de México y Mar Caribe",
     date: "2015-07-03",
     tags: ["NOM", "Mero", "Especies Asociadas", "Golfo de México", "Mar Caribe"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/43_NOM_065_SAG_PESC_2014.pdf"
@@ -1047,7 +1058,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-070-SAG/PESC-2014 - Presa La Muñeca, San Luis Potosí",
     type: "PDF",
     category: "noms",
-    description: "Pesca responsable en el embalse de la presa La Muñeca ubicada en San Luis Potosí, especificaciones para aprovechamiento de recursos pesqueros",
+    description: "Pesca en la presa La Muñeca, San Luis Potosí",
     date: "2014-12-09",
     tags: ["NOM", "Presa La Muñeca", "San Luis Potosí", "Embalse"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/44_NOM_070_SAG_PESC_2014.pdf"
@@ -1057,7 +1068,7 @@ export const documents: DocumentItem[] = [
     title: "NOM-074-SAG/PESC-2014 - Sistemas de Exclusión de Fauna Acuática (SEFA)",
     type: "PDF",
     category: "noms",
-    description: "Norma para regular el uso de sistemas de exclusión de fauna acuática (SEFA) en unidades de producción acuícola para cultivo de camarón en Sinaloa",
+    description: "Sistemas que impiden la entrada de fauna silvestre a las granjas de camarón de Sinaloa",
     date: "2014-04-28",
     tags: ["NOM", "SEFA", "Sistemas de Exclusión", "Fauna Acuática", "Cultivo de Camarón", "Sinaloa"],
     url: "https://www.conapesca.gob.mx/work/sites/cona/dgop/2018/normas/45_NOM_074_SAG_PESC_2014.pdf"
@@ -1068,7 +1079,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2025",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2025",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2025",
       date: "2025-03-10",
       tags: ["CNP", "Carta Nacional Pesquera", "2025", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/982574/CNP_2025.pdf"
@@ -1078,7 +1089,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2023",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2023",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2023",
       date: "2023-07-21",
       tags: ["CNP", "Carta Nacional Pesquera", "2023", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892410/CNP_2023.pdf"
@@ -1088,7 +1099,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2022",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2022",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2022",
       date: "2022-07-26",
       tags: ["CNP", "Carta Nacional Pesquera", "2022", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892409/CNP_2022.pdf"
@@ -1098,7 +1109,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2018",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2018",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2018",
       date: "2018-06-11",
       tags: ["CNP", "Carta Nacional Pesquera", "2018", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892407/CNP_2017.pdf"
@@ -1108,7 +1119,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2012 - Actualización",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, actualización de la versión 2012",
+      description: "Estado de cada pesquería y recomendaciones de manejo, actualización de la edición 2012",
       date: "2012-08-24",
       tags: ["CNP", "Carta Nacional Pesquera", "2012", "Actualización", "Política Pesquera"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892415/CNP_2012_Actualizaci_n.pdf"
@@ -1118,7 +1129,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2012",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2012",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2012",
       date: "2012-08-24",
       tags: ["CNP", "Carta Nacional Pesquera", "2012", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892408/CNP_2012.pdf"
@@ -1128,7 +1139,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2010",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2010",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2010",
       date: "2010-12-02",
       tags: ["CNP", "Carta Nacional Pesquera", "2010", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892412/CNP_2010.pdf"
@@ -1138,7 +1149,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2006",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2006",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2006",
       date: "2006-08-25",
       tags: ["CNP", "Carta Nacional Pesquera", "2006", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892413/CNP_2006.pdf"
@@ -1148,8 +1159,8 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2004",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2004",
-      date: "2003-12-19",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2004",
+      date: "2004-03-15",
       tags: ["CNP", "Carta Nacional Pesquera", "2004", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892414/CNP_2004.pdf"
     },
@@ -1158,7 +1169,7 @@ export const documents: DocumentItem[] = [
       title: "Carta Nacional Pesquera Versión 2000",
       type: "PDF",
       category: "cnp",
-      description: "Instrumento de política pesquera que contiene el diagnóstico de la actividad pesquera y acuícola nacional, versión 2000",
+      description: "Estado de cada pesquería y recomendaciones de manejo, edición 2000",
       date: "2000-08-17",
       tags: ["CNP", "Carta Nacional Pesquera", "2000", "Política Pesquera", "Diagnóstico"],
       url: "https://www.gob.mx/cms/uploads/attachment/file/892411/CNP_2000.pdf"

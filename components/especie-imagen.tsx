@@ -6,16 +6,16 @@ import { cn } from "@/lib/utils"
 
 // Imagen de la pesquería con respaldo. Se intentan varias extensiones en orden
 // (public/images/especies/{id}.{ext}); si ninguna existe, se muestra el ícono.
+// Es decorativa (alt vacío): siempre va junto al nombre de la pesquería, y un alt
+// con el nombre hacía que los lectores de pantalla lo leyeran dos veces.
 const EXTENSIONES = ["jpg", "png", "webp"] as const
 
 export function EspecieImagen({
   id,
-  nombre,
   className,
   iconClassName = "w-1/3 h-1/3",
 }: {
   id: string
-  nombre: string
   className?: string
   iconClassName?: string
 }) {
@@ -32,7 +32,7 @@ export function EspecieImagen({
   return (
     <img
       src={`/images/especies/${id}.${EXTENSIONES[intento]}`}
-      alt={nombre}
+      alt=""
       className={className}
       onError={() => setIntento((i) => i + 1)}
     />

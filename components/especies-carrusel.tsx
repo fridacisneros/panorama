@@ -97,7 +97,6 @@ export function EspeciesCarrusel() {
                 <div className="aspect-square w-full overflow-hidden bg-white">
                   <EspecieImagen
                     id={especie.id}
-                    nombre={especieEnIdioma(idioma, especie).nombre}
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

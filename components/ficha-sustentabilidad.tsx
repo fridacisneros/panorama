@@ -175,34 +175,6 @@ function Bloque({
   )
 }
 
-// Barra apilada con cuántas evaluaciones caen en cada color.
-function DistribucionSFW({ conteo, total }: { conteo: Record<Recomendacion, number>; total: number }) {
-  const { idioma } = useIdioma()
-  return (
-    <div>
-      <div className="flex h-2 overflow-hidden rounded-full bg-gray-100" aria-hidden="true">
-        {ORDEN_SFW.map((r) =>
-          conteo[r] ? (
-            <div key={r} className={barraSFW[r]} style={{ width: `${(conteo[r] / total) * 100}%` }} />
-          ) : null,
-        )}
-      </div>
-      <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-600">
-        {ORDEN_SFW.map((r) =>
-          conteo[r] ? (
-            <li key={r} className="flex items-center gap-1.5">
-              <span className={cn("h-2 w-2 rounded-full", barraSFW[r])} aria-hidden="true" />
-              <span>
-                <strong className="font-semibold text-gray-800">{conteo[r]}</strong> {etiquetaAval(idioma, r).toLowerCase()}
-              </span>
-            </li>
-          ) : null,
-        )}
-      </ul>
-    </div>
-  )
-}
-
 const contar = (lista: RecomendacionSFW[]) =>
   Object.fromEntries(ORDEN_SFW.map((r) => [r, lista.filter((s) => s.recomendacion === r).length])) as Record<
     Recomendacion,
@@ -343,7 +315,6 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
           claseEstado={sfwMejor ? (sfwVarios ? TEAL : claseSFW[sfwMejor]) : SIN_DATO}
           vacio={!seafoodWatch.length}
         >
-          {seafoodWatch.length > 1 && <DistribucionSFW conteo={conteoSFW} total={seafoodWatch.length} />}
           <div className="space-y-2">
             {gruposSFW.map((filas) => {
               const { especie, cientifico } = filas[0]

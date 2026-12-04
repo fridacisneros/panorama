@@ -226,7 +226,7 @@ export function VedasHoy({ fecha }: { fecha: string }) {
         <div className="mt-8">
           <h3 className="mb-3 flex flex-wrap items-center gap-x-2 text-lg font-semibold text-gray-800">
             <CalendarClock className="h-5 w-5 text-amber-600" aria-hidden="true" />
-            {t.proximas}
+            {t.proximas}{" "}
             <span className="basis-full text-sm font-normal text-gray-500 sm:basis-auto">{t.siguientes(HORIZONTE_DIAS)}</span>
           </h3>
           <div className={fila}>

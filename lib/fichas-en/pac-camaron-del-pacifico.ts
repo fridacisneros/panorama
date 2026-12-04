@@ -9,7 +9,7 @@ const ficha: TraduccionEspecie = {
     generalidades: {
       descripcion: [
         "The fishery operates with small boats in: a) inland waters, including the lagoon-estuarine systems of the Pacific Ocean; b) coastal marine waters of central-northern Sinaloa and of Sonora; and c) marine waters of the Upper Gulf of California.",
-        "Large vessels operate in marine waters under federal jurisdiction, from the Gulf of California to the Gulf of Tehuantepec, including the west coast of the Baja California peninsula.",
+        "Large vessels operate in marine waters under federal jurisdiction, from the Gulf of California to the Gulf of Tehuantepec, including the west coast of the Baja California Peninsula.",
       ],
       embarcaciones:
         "Small boat: less than 10.5 meters long, with or without an outboard engine, with or without ice to preserve the catch and a maximum range of 3 days; at most 3 fishers on board. Large vessel: more than 10.5 meters long, with an inboard engine, flush deck, rigging (mast, main boom, outriggers, davit), fishing deck and wheelhouse with navigation, communication, echo-sounding and satellite tracking equipment, and a minimum range of 20 days; 6 to 8 fishers on board.",
@@ -78,10 +78,21 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "10. Fishing area",
-        disposicion: "Small boats in: a) inland waters, including the lagoon-estuarine systems of the Pacific Ocean; b) coastal marine waters of central-northern Sinaloa and of Sonora; and c) marine waters of the Upper Gulf of California. Large vessels in marine waters under federal jurisdiction, from the Gulf of California to the Gulf of Tehuantepec, including the west coast of the Baja California peninsula. In all cases, the rules set in the management programs of the Pacific Islands of the Baja California Peninsula and El Vizcaíno Biosphere Reserves, the Upper Gulf of California and Colorado River Delta Biosphere Reserve, and the Agreement establishing the refuge area for the protection of the vaquita (Phocoena sinus) must be observed.",
+        disposicion: "Small boats in: a) inland waters, including the lagoon-estuarine systems of the Pacific Ocean; b) coastal marine waters of central-northern Sinaloa and of Sonora; and c) marine waters of the Upper Gulf of California. Large vessels in marine waters under federal jurisdiction, from the Gulf of California to the Gulf of Tehuantepec, including the west coast of the Baja California Peninsula. In all cases, the rules set in the management programs of the Pacific Islands of the Baja California Peninsula and El Vizcaíno Biosphere Reserves, the Upper Gulf of California and Colorado River Delta Biosphere Reserve, and the Agreement establishing the refuge area for the protection of the vaquita (Phocoena sinus) must be observed.",
         sustento: "NOM-002-SAG/PESC-2013. DOF: 07/12/2016, 01/09/2000, 25/09/2009 and 08/09/2005.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Shrimp (Litopenaeus spp, Farfantepenaeus spp)", zona: "Pacific coast" },
+      ],
+      estrategia: "Keep a minimum spawning biomass at the end of the fishing season.",
+      tacticas: [
+        "Fishing effort control",
+        "Variable area and seasonal spawning and growth closure",
+        "Regulation of fishing gear",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Prepare and publish the Fishery Management Plan to regulate the use of the resource.", avance: "No information" },
       { recomendacion: "Do not increase fishing effort.", avance: "No information" },

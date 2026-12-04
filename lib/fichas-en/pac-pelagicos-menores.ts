@@ -9,7 +9,7 @@ const ficha: TraduccionEspecie = {
     generalidades: {
       descripcion: [
         "The fishing grounds are in marine waters under federal jurisdiction in northwestern Mexico, including the Gulf of California and the west coast of the Baja California Peninsula. By region of operation and landing port, the fleets are those of Ensenada (Baja California); San Carlos and Adolfo López Mateos, in Bahía Magdalena (Baja California Sur); Guaymas and Yavaros (Sonora); and Mazatlán (Sinaloa-Nayarit).",
-        "The west coast of the Baja California peninsula forms fishing region A. The coasts of the Gulf of California, Sinaloa, Nayarit and Jalisco (up to the 20° N parallel) form fishing region B. The marine zone from the 20°00' North parallel to the border with Guatemala (from northern Jalisco to Chiapas) forms region C.",
+        "The west coast of the Baja California Peninsula forms fishing region A. The coasts of the Gulf of California, Sinaloa, Nayarit and Jalisco (up to the 20° N parallel) form fishing region B. The marine zone from the 20°00' North parallel to the border with Guatemala (from northern Jalisco to Chiapas) forms region C.",
       ],
       embarcaciones:
         "The commercial catch is made by large vessels (>50 tonnes) fitted with a purse seine with purse line, a skiff, and at most nine or ten crew. The most common vessels today are 25–28 meters long with 141–180 tonnes of hold capacity (37.9%), followed by those over 180 tonnes (33.6%) and, lastly, those 23–25 meters long with 101–140 tonnes of hold capacity (28.5%).",
@@ -96,6 +96,24 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-003-SAG/PESC-2018 (DOF: 12/03/2019) and several Protected Natural Area decrees.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Pacific sardine, thread herring, chub mackerel, Pacific anchoveta and northern anchovy",
+          zona: "Gulf of California (Sonora and Sinaloa)",
+        },
+        { especie: "Pacific sardine (Sardinops sagax)", zona: "Ensenada, Baja California" },
+        { especie: "Northern anchovy (Engraulis mordax)", zona: "Ensenada, Baja California" },
+        { especie: "Small pelagics", zona: "Bahía Magdalena, Baja California Sur" },
+      ],
+      estrategia: "For Pacific sardine, thread herring and chub mackerel, an Annual Allowable Catch is set that cannot exceed the acceptable biological catch, estimated with a maximum sustainable yield harvest control rule. For the other species, the Annual Allowable Catch equals the average catch of the last three years.",
+      tacticas: [
+        "Fishing effort control (number of commercial fishing vessels)",
+        "Minimum legal size, with a maximum percentage of bycatch below that size",
+        "Regulation of fishing gear and methods",
+        "Suspension of fishing by area and/or time",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Do not increase the number of fishing permits in areas where the stock is fished at Maximum Sustainable Yield.",

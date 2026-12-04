@@ -72,6 +72,22 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Pen shells (Pinna rugosa, Atrina spp)",
+          zona: "Baja California, Baja California Sur and Sonora",
+        },
+      ],
+      estrategia: "Catch quota and harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+        "Fishery refuge zones",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase fishing effort in Baja California, Baja California Sur and Sonora.",

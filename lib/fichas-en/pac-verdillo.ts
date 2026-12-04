@@ -5,12 +5,12 @@ const ficha: TraduccionEspecie = {
   nombre: "Barred sand bass",
   zona: "Pacific coast",
   captura: "4,180 tonnes",
-  descripcion: "Marine fish of the family Serranidae from reefs, kelp beds and sand banks of the west coast of the Baja California peninsula, caught mainly with traps",
+  descripcion: "Marine fish of the family Serranidae from reefs, kelp beds and sand banks of the west coast of the Baja California Peninsula, caught mainly with traps",
   ficha: {
     generalidades: {
       descripcion: [
-        "The barred sand bass (Paralabrax nebulifer), also known as cabrilla verde, is a carnivorous marine fish of the family Serranidae. Its body has moderately dark spots and bars, and its third dorsal spine is longer than the second. It ranges from Santa Cruz, California, United States, to Acapulco, Guerrero, including the Baja California peninsula and the southern Gulf of California (San Evaristo, Baja California Sur). Outside the spawning season, adults and subadults live on reefs, kelp beds, sand banks or among rocks, 3 to 185 meters deep, though commonly around 30 meters. In the spawning season they move to shallow sandy bottoms about 1.5 meters deep.",
-        "Most individuals return to the same site each year to spawn, forming aggregations, and then go back to the area where they lived before the spawning migration. It is considered slow-growing with medium to high longevity (about 20 years). Barred sand bass is caught in marine waters under federal jurisdiction off the west coast of the Baja California peninsula, from Ensenada, Baja California, to Bahía Magdalena, Baja California Sur.",
+        "The barred sand bass (Paralabrax nebulifer), also known as cabrilla verde, is a carnivorous marine fish of the family Serranidae. Its body has moderately dark spots and bars, and its third dorsal spine is longer than the second. It ranges from Santa Cruz, California, United States, to Acapulco, Guerrero, including the Baja California Peninsula and the southern Gulf of California (San Evaristo, Baja California Sur). Outside the spawning season, adults and subadults live on reefs, kelp beds, sand banks or among rocks, 3 to 185 meters deep, though commonly around 30 meters. In the spawning season they move to shallow sandy bottoms about 1.5 meters deep.",
+        "Most individuals return to the same site each year to spawn, forming aggregations, and then go back to the area where they lived before the spawning migration. It is considered slow-growing with medium to high longevity (about 20 years). Barred sand bass is caught in marine waters under federal jurisdiction off the west coast of the Baja California Peninsula, from Ensenada, Baja California, to Bahía Magdalena, Baja California Sur.",
       ],
       embarcaciones:
         "It is caught from a small fiberglass boat 6.5 to 9 meters long, with an outboard engine and a crew of 2 to 3 fishers. 95% of the catch is taken with traps; the other 5% with handlines.",
@@ -40,7 +40,7 @@ const ficha: TraduccionEspecie = {
       { instrumento: "1. Official Mexican Standard (NOM)" },
       {
         instrumento: "2. Fishery Management Plan",
-        disposicion: "Agreement publishing the Fishery Management Plan for barred sand bass (Paralabrax nebulifer Girard 1854) on the Baja California peninsula.",
+        disposicion: "Agreement publishing the Fishery Management Plan for barred sand bass (Paralabrax nebulifer Girard 1854) on the Baja California Peninsula.",
         sustento: "DOF: 01/03/2021.",
       },
       { instrumento: "3. Type of access", disposicion: "Commercial fishing permit for marine finfish.", sustento: SUSTENTO.opinion2023 },
@@ -67,13 +67,28 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits. Protected Natural Area declaration decrees, Management Programs and Fishery Refuge Zones.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Barred sand bass (Paralabrax nebulifer)",
+          zona: "West coast of the Baja California Peninsula",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Seasonal closure",
+        "Regulation of fishing gear and methods",
+        "Fishery refuge zones",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase current fishing effort.",
         avance: "No information",
       },
       {
-        recomendacion: "Implement zoning and management programs for barred sand bass (Paralabrax nebulifer) on the Baja California peninsula, as provided in the LGPAS.",
+        recomendacion: "Implement zoning and management programs for barred sand bass (Paralabrax nebulifer) on the Baja California Peninsula, as provided in the LGPAS.",
         avance: "No information",
       },
       { recomendacion: "Issue commercial fishing permits specific to barred sand bass (Paralabrax nebulifer).", avance: "No information" },

@@ -54,6 +54,25 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Thorny oyster (Spondylus crassisquama)",
+          zona: "Laguna Ojo de Liebre and the islands of Bahía de Loreto (Baja California Sur)",
+        },
+        {
+          especie: "Thorny oyster (Spondylus crassisquama)",
+          zona: "Rest of Baja California Sur and other states",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Any increase in the number of boats in the Laguna Ojo de Liebre and Bahía de Loreto island fishing areas, Baja California Sur, will depend on the availability of the resource in those areas, after an assessment and opinion by INAPESCA, considering the profitability and resource management criteria set by the fisheries authority.",

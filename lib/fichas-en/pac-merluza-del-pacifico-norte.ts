@@ -137,6 +137,18 @@ const ficha: TraduccionEspecie = {
         sustento: "Technical assessment of INAPESCA.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "North Pacific hake (Merluccius productus)", zona: "Gulf of California" },
+      ],
+      estrategia: "Harvest rate and catch quota.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Fishing area",
+        "Co-management through the Hake Fishery Management Advisory Committee (set up on 12/11/2015)",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Prepare the Official Mexican Standard to regulate the use of the resource.", avance: "No information" },
       { recomendacion: "Prepare the Fishery Management Plan.", avance: "No information" },

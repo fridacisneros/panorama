@@ -103,17 +103,31 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits for small boats in the marine finfish fishery.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Gafftopsail catfish (Bagre marinus)", zona: "Gulf of Mexico and Caribbean Sea" },
+        { especie: "Hardhead catfish (Ariopsis felis)", zona: "Gulf of Mexico and Caribbean Sea" },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Fishing area",
+        "Fishery refuge zones",
+      ],
+      rmsNota: "Maximum sustainable yield (MSY) of gafftopsail catfish (Bagre marinus) estimated for each Gulf of Mexico and Caribbean Sea state, with its confidence intervals (table I, National Fisheries Chart 2025).",
+    },
     recomendaciones: [
       {
         recomendacion: "Draw up a Fishery Management Plan for the resource and the group of species associated with the fishery.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
       {
         recomendacion: "Implement regulatory measures to protect the spawning period (June to August every year) and parental care.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
-      { recomendacion: "Ban the use of gillnets in spawning seasons and areas.", avance: "No information on progress." },
-      { recomendacion: "Do not increase fishing effort.", avance: "No information on progress." },
+      { recomendacion: "Ban the use of gillnets in spawning seasons and areas.", avance: "No information" },
+      { recomendacion: "Do not increase fishing effort.", avance: "No information" },
     ],
   },
 }

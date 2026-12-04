@@ -58,6 +58,17 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Cannonball jellyfish (Stomolophus sp)", zona: "Gulf of California" },
+      ],
+      estrategia: "Harvest rate based on maximum sustainable yield.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Catch quotas by area",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not issue new fishing permits for the Guaymas-Las Guásimas area until INAPESCA assessments show that cannonball jellyfish biomass has recovered.",

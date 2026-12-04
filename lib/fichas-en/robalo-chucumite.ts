@@ -119,24 +119,38 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits for small boats in the marine finfish fishery. DOF: 13/04/2015.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Snook", zona: "Veracruz, Tabasco and Quintana Roo" },
+        { especie: "Snook", zona: "Tamaulipas, Campeche and Yucatán" },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Fishing area",
+        "Variable area and seasonal closure",
+      ],
+      rmsNota: "Table I of the National Fisheries Chart. Maximum sustainable yield (MSY) of snook estimated for each Gulf of Mexico and Caribbean Sea state, with its lower (CI -) and upper (CI +) confidence intervals.",
+    },
     recomendaciones: [
       {
         recomendacion: "Prepare and publish a specific Official Mexican Standard to regulate the use of snook in coastal and marine areas.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
-      { recomendacion: "Update NOM-060-SAG/PESC-2016 for inland water bodies.", avance: "No information on progress." },
+      { recomendacion: "Update NOM-060-SAG/PESC-2016 for inland water bodies.", avance: "No information" },
       {
         recomendacion: "Implement the management guidelines, strategies and actions set out in the snook Fishery Management Plan.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
-      { recomendacion: "Do not increase fishing effort.", avance: "No information on progress." },
+      { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       {
         recomendacion: "For common snook (C. undecimalis), catch should be made with gillnets of 6.0-inch mesh.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
       {
         recomendacion: "Set a spawning closure from July to August every year across the Gulf of Mexico and Caribbean Sea.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
     ],
   },

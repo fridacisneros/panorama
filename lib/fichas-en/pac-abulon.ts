@@ -8,8 +8,8 @@ const ficha: TraduccionEspecie = {
   ficha: {
     generalidades: {
       descripcion: [
-        "Abalones are gastropods of the family Haliotidae that live in rocky areas, mainly associated with kelp beds and seagrasses, as well as with sea urchin populations and other benthic organisms with which they share trophic relationships of protection and competition for substrate and food. They are nocturnal and avoid light, have separate sexes (dioecious) and external fertilization. Mexico's abalone species occur only on the west coast of the Baja California peninsula and are of great commercial importance.",
-        "The abalone fishery is one of the most important activities on the west coast of the Baja California peninsula, from the US border to Isla Margarita in Baja California Sur. Fisheries management is specific to fishing zones I, II, III and IV, established in NOM-005-PESC-1993.",
+        "Abalones are gastropods of the family Haliotidae that live in rocky areas, mainly associated with kelp beds and seagrasses, as well as with sea urchin populations and other benthic organisms with which they share trophic relationships of protection and competition for substrate and food. They are nocturnal and avoid light, have separate sexes (dioecious) and external fertilization. Mexico's abalone species occur only on the west coast of the Baja California Peninsula and are of great commercial importance.",
+        "The abalone fishery is one of the most important activities on the west coast of the Baja California Peninsula, from the US border to Isla Margarita in Baja California Sur. Fisheries management is specific to fishing zones I, II, III and IV, established in NOM-005-PESC-1993.",
       ],
       embarcaciones:
         "Fishing is done from a small boat with an outboard engine and «hookah» surface-supplied diving gear. Abalone is removed by hand with a graduated pry bar and collected in a catch bag («jaba»). Three fishers take part: diver, line tender and boat operator.",
@@ -62,7 +62,7 @@ const ficha: TraduccionEspecie = {
       },
     },
     ambiente: [
-      "Positive sea temperature anomalies associated with El Niño–Southern Oscillation have negative effects on abalone bank communities. Abalones are highly sensitive to temperature changes caused by climate events such as «El Niño», with negative effects on abalone larvae —which tolerate high temperatures poorly— and on giant kelp beds (Macrocystis pyrifera), with the resulting loss of food and lower recruitment success. The warm northern ocean events («The Blob»), which occurred for the first time from 2013 to 2015, hurt abalone populations on the Baja California peninsula by inhibiting nutrient transport and lowering primary production. During El Niño–Southern Oscillation periods, bad weather reduces effective fishing days from Alaska (United States) to Baja California Sur.",
+      "Positive sea temperature anomalies associated with El Niño–Southern Oscillation have negative effects on abalone bank communities. Abalones are highly sensitive to temperature changes caused by climate events such as «El Niño», with negative effects on abalone larvae —which tolerate high temperatures poorly— and on giant kelp beds (Macrocystis pyrifera), with the resulting loss of food and lower recruitment success. The warm northern ocean events («The Blob»), which occurred for the first time from 2013 to 2015, hurt abalone populations on the Baja California Peninsula by inhibiting nutrient transport and lowering primary production. During El Niño–Southern Oscillation periods, bad weather reduces effective fishing days from Alaska (United States) to Baja California Sur.",
     ],
     normatividad: [
       {
@@ -108,13 +108,27 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "10. Fishing area",
-        disposicion: "Marine waters under federal jurisdiction of the Pacific Ocean off the west coast of the Baja California peninsula: kelp forests, rocky reefs and the areas set out in fishing permits.",
+        disposicion: "Marine waters under federal jurisdiction of the Pacific Ocean off the west coast of the Baja California Peninsula: kelp forests, rocky reefs and the areas set out in fishing permits.",
         sustento: "Commercial fishing permits.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Green abalone (Haliotis fulgens)", zona: "Baja California Peninsula" },
+        { especie: "Pink abalone (Haliotis corrugata)", zona: "Baja California Peninsula" },
+      ],
+      estrategia: "Variable annual catch quota by species and fishing area, estimated from management goals based on limit and target reference points.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size by species and fishing area",
+        "Fixed seasonal spawning closure by area",
+        "Regulation of fishing gear and methods",
+        "Fishery refuge zones",
+      ],
+    },
     recomendaciones: [
       {
-        recomendacion: "Under the LGPAS and NOM-005-PESC-1993, do not increase fishing effort anywhere along the Pacific coast of the Baja California peninsula.",
+        recomendacion: "Under the LGPAS and NOM-005-PESC-1993, do not increase fishing effort anywhere along the Pacific coast of the Baja California Peninsula.",
         avance: "No information",
       },
       {

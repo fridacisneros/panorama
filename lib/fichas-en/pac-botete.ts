@@ -52,6 +52,25 @@ const ficha: TraduccionEspecie = {
         sustento: "Technical assessment of INAPESCA.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Bullseye puffer (Sphoeroides annulatus)", zona: "Pacific coast" },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Regulation of fishing gear and methods (NOM-064-SAG/PESC/SEMARNAT-2013)",
+        "Suspension of fishing by area and/or time (fishery refuge zones, fishing concession areas)",
+      ],
+      figuras: [
+        {
+          titulo: "Kobe plot",
+          alt: "Kobe phase plot of the bullseye puffer on the Pacific coast: yearly trajectory from 2000 to 2020 by B/BMSY and F/FMSY, with the four status quadrants and the 50%, 80% and 95% confidence regions around the last year. The series starts in 2000 in the green quadrant, at about 1.4 times the biomass at maximum sustainable yield and 0.25 times the reference fishing mortality, and stays in that quadrant until 2016 (about 1.45 and 0.62), with biomass ranging between 1.5 and 1.7 and fishing mortality below 0.7. Mortality then rises and 2020 falls in the orange quadrant, at about 1.2 times the reference biomass and 1.4 times the reference mortality. The probability of each quadrant is 65.4% orange, 18.5% red, 15.6% green and 0.5% yellow.",
+          nota: "Historical status of the bullseye puffer (Sphoeroides annulatus) on the Pacific coast, shown in a Kobe phase plot. Biomass stays above the level that produces maximum sustainable yield throughout the period, but in 2020 fishing mortality exceeds the reference level.",
+        },
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase current fishing effort.",

@@ -9,7 +9,7 @@ const ficha: TraduccionEspecie = {
     generalidades: {
       descripcion: [
         "The white or butter clam (Dosinia ponderosa) ranges from Laguna Ojo de Liebre, Baja California Sur, Mexico, to the coast of Peru. Its valves are flattened, compressed and round, white inside and out, with concentric bands of different shades. It is a facultative suspension feeder that prefers fine sand, sandy-silt and coarse silt bottoms. In the Mexican Pacific, shell lengths range from 1.8 to 13 centimeters. They are mainly gonochoric, and five stages of gonad development have been described: undifferentiated/resting, developing, mature, spawning and post-spawning. The spawning period varies by area, but continuous reproduction with spawning throughout the year has been reported, most intense from April to June and from September to November.",
-        "In Mexico, the fishing grounds include marine waters under federal jurisdiction and lagoon systems of the Gulf of California, including the west coast of the Baja California peninsula. It is harvested mainly off Baja California (south of San Felipe, Puertecitos and Bahía San Luis Gonzaga), Baja California Sur (Bahía de La Paz and Bahía Magdalena), Sonora (Puerto Peñasco, Desemboque de Caborca, Puerto Libertad, Guaymas, Ciudad Obregón, Yavaros, Huatabampo and Agiabampo) and Sinaloa (Bahía de Altata-Ensenada del Pabellón).",
+        "In Mexico, the fishing grounds include marine waters under federal jurisdiction and lagoon systems of the Gulf of California, including the west coast of the Baja California Peninsula. It is harvested mainly off Baja California (south of San Felipe, Puertecitos and Bahía San Luis Gonzaga), Baja California Sur (Bahía de La Paz and Bahía Magdalena), Sonora (Puerto Peñasco, Desemboque de Caborca, Puerto Libertad, Guaymas, Ciudad Obregón, Yavaros, Huatabampo and Agiabampo) and Sinaloa (Bahía de Altata-Ensenada del Pabellón).",
       ],
       embarcaciones:
         "The fishing unit for white clam consists of small fiberglass boats with outboard engines and «hookah» surface-supplied diving gear with a compressor. Each boat carries up to three fishers (diver, line tender and boat operator). Clams are harvested by hand, sometimes using a small hook to move the sand, and collected in a mesh bag called a «jaba».",
@@ -66,6 +66,21 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit. Protected Natural Area and Fishery Refuge Zone declaration decrees.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Ponderous dosinia (Dosinia ponderosa)", zona: "Sonora" },
+        { especie: "Ponderous dosinia (Dosinia ponderosa)", zona: "Baja California and Baja California Sur" },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase fishing effort in Sonora.",

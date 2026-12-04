@@ -26,7 +26,7 @@ const ficha: TraduccionEspecie = {
       ],
     },
     ambiente: [
-      "In winter most snails have been found to stay inactive and buried near rocky areas, and many return to the same site to breed each year, forming breeding aggregations that fishers call «bultos». At this time they mate by internal fertilization and the female lays her eggs in capsules on other snails' shells. Some of these aggregations occur at water temperatures of 22 to 31 °C, with a female-to-male ratio close to 1:1. Sea surface temperature and tidal exchange influence pink-mouthed and black murex populations: from May to August, sea surface temperature on the west coast of the Baja California peninsula rises from 16.2 to 21.6 °C, and in the Gulf of California from 24.0 to 29.8 °C, favoring maturation and spawning during the reproductive period in late spring and early summer.",
+      "In winter most snails have been found to stay inactive and buried near rocky areas, and many return to the same site to breed each year, forming breeding aggregations that fishers call «bultos». At this time they mate by internal fertilization and the female lays her eggs in capsules on other snails' shells. Some of these aggregations occur at water temperatures of 22 to 31 °C, with a female-to-male ratio close to 1:1. Sea surface temperature and tidal exchange influence pink-mouthed and black murex populations: from May to August, sea surface temperature on the west coast of the Baja California Peninsula rises from 16.2 to 21.6 °C, and in the Gulf of California from 24.0 to 29.8 °C, favoring maturation and spawning during the reproductive period in late spring and early summer.",
     ],
     normatividad: [
       { instrumento: "1. Official Mexican Standard (NOM)" },
@@ -64,6 +64,28 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        { especie: "Murex snails (caracol chino)", zona: "Sonora" },
+        {
+          especie: "Murex snails (caracol chino)",
+          zona: "Channels and estuaries of López Mateos (Baja California Sur)",
+        },
+        {
+          especie: "Murex snails (caracol chino)",
+          zona: "Baja California, rest of Baja California Sur and Sinaloa",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase the number of boats in lagoon systems and fishing areas that are Maximally Sustainably Fished in Sonora, and in the channels and estuaries of López Mateos, Baja California Sur.",

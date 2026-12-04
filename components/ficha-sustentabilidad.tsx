@@ -1,5 +1,5 @@
 // Pestaña "Sustentabilidad" de la ficha: certificación MSC, FIP y Seafood Watch,
-// Los datos vienen de lib/sustentabilidad-data.ts.
+// Los datos vienen de lib/sustentabilidad-data.ts (textos en inglés en lib/sustentabilidad-data.en.ts).
 //
 // Cada aval es un bloque propio: encabezado con su estado general y qué mide, y
 // debajo el desglose. Así el resumen y el detalle quedan juntos y no se pierden.
@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils"
 import {
   FECHA_CONSULTA,
   FUENTES_SUSTENTABILIDAD,
-  sustentabilidadDe,
   type AvalMSC,
   type FIP,
   type RecomendacionSFW,
 } from "@/lib/sustentabilidad-data"
+import { sustentabilidadEnIdioma } from "@/lib/sustentabilidad-data.en"
 import { useIdioma } from "@/components/idioma-provider"
 import { CientificoFicha } from "@/components/cientifico-ficha"
 import { etiquetaAval, fechaISO, type Idioma } from "@/lib/i18n"
@@ -185,7 +185,7 @@ export function Sustentabilidad({ especieId }: { especieId: string }) {
   const { idioma } = useIdioma()
   const t = TEXTOS[idioma]
   const et = (valor: string) => etiquetaAval(idioma, valor)
-  const { msc = [], fips = [], seafoodWatch = [], nota } = sustentabilidadDe(especieId)
+  const { msc = [], fips = [], seafoodWatch = [], nota } = sustentabilidadEnIdioma(idioma, especieId)
 
   // MSC: el mejor estado de todas las unidades registradas.
   const mscPrincipal = ORDEN_MSC.find((e) => msc.some((m) => m.estado === e))

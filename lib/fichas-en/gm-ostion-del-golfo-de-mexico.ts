@@ -66,6 +66,24 @@ const ficha: TraduccionEspecie = {
       },
       { instrumento: "10. Fishing area", disposicion: "Lagoon systems of the Gulf of Mexico.", sustento: "DOF: 17/08/2016" },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Barra San Vicente, Calabazas, Laguna Brasil and Estero del Tordo (Tamaulipas); Canal Chijol and Laguna La Mancha (Veracruz); Laguna Machona (Tabasco)",
+          zona: "Tamaulipas, Veracruz and Tabasco",
+        },
+        {
+          especie: "Laguna Madre, Río Soto La Marina and its adjacent lagoons, Laguna San Andrés (Tamaulipas); Laguna La Costa, Laguna Tamiahua, Estero Casitas, Laguna Grande-Chica, Laguna Sontecomapan, Laguna Pueblo Viejo, Laguna San Agustín and the Alvarado lagoon system (Veracruz); Del Carmen, Pajonal, Redonda-Cocal and Mecoacán lagoons (Tabasco); Laguna de Atasta (Campeche)",
+          zona: "Tamaulipas, Veracruz, Tabasco and Campeche",
+        },
+      ],
+      estrategia: "Measures such as area closures (spatial closures) and the return of 100% of the shells.",
+      tacticas: [
+        "No increase in fishing effort (if possible, reduce it or shift it to oyster farming)",
+        "Harvest sizes of 80 to 110 millimeters",
+        "Promote minimum harvest sizes for Veracruz, Tamaulipas and Campeche",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Design seasonal closures and reduce effort by limiting fishing days.", avance: "No information" },
       {

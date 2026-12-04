@@ -124,6 +124,22 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Mullets (Mugilidae)",
+          zona: "Baja California Sur, Sinaloa, Nayarit, Jalisco, Colima and Chiapas",
+        },
+        { especie: "Mullets (Mugilidae)", zona: "Baja California, Sonora, Guerrero and Oaxaca" },
+      ],
+      estrategia: "Harvest rate that keeps the populations maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Fixed seasonal spawning closure",
+        "Regulation of fishing gear and methods",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and NOM-016-SAG/PESC-2014, do not increase current fishing effort.",

@@ -95,6 +95,21 @@ const ficha: TraduccionEspecie = {
       { instrumento: "9. Current authorized effort", disposicion: "2,491 permits and 9,448 boats.", sustento: "CONAPESCA." },
       { instrumento: "10. Fishing area", disposicion: "Not applicable." },
     ],
+    status: {
+      cards: [
+        { especie: "Striped mullet (Mugil cephalus)", zona: "Tamaulipas" },
+        { especie: "Striped mullet (Mugil cephalus)", zona: "Veracruz" },
+        { especie: "White mullet (Mugil curema)", zona: "Veracruz" },
+        { especie: "White mullet (Mugil curema)", zona: "Tamaulipas" },
+      ],
+      estrategia: "In Laguna Madre, the striped mullet (M. cephalus) catch should be kept at around 3,000 tonnes, in line with the limit reference point. For both resources, keep the same management scheme based on closed seasons, mesh size and minimum catch size, and design recovery strategies through analyses and assessments in each annual fishing season, mainly for the state of Veracruz.",
+      tacticas: [
+        "Joint closure for both resources",
+        "Minimum mesh size by species",
+        "Minimum catch size",
+        "Research: carry out the biological and fisheries studies proposed in the action lines of the Fishery Management Plan for striped and white mullet in Tamaulipas and Veracruz, to help conserve and recover the populations of both resources",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       {

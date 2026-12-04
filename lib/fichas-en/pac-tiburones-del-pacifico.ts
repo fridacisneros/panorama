@@ -159,6 +159,21 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-029-PESC-2006 and several Protected Natural Area and Fishery Refuge Zone decrees (Pacific Islands of the Baja California Peninsula, Revillagigedo, Deep Mexican Pacific, San Pedro Nolasco, Puerto Libertad, San Cosme to Punta Coyote, Isla Natividad, among others).",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Shark complex", zona: "Mexican Pacific" },
+        { especie: "Blue shark (Prionace glauca)", zona: "North Pacific" },
+        { especie: "Shortfin mako (Isurus oxyrinchus)", zona: "Mexican Pacific" },
+        { especie: "Common thresher (Alopias vulpinus)", zona: "Mexican Pacific" },
+      ],
+      estrategia: "Keep spawning biomass above the biomass at maximum sustainable yield.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Seasonal closure",
+        "Fishing area",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and NOM-029-PESC-2006, do not increase fishing effort anywhere along the Pacific coast.",

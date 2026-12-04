@@ -47,6 +47,19 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit. Protected Natural Area declaration decrees and their management programs, and Fishery Refuge Zones.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "West Indian fuzzy chiton (Chiton articulatus)", zona: "Pacific coast" },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Seasonal closure",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "In all areas, fishing effort will be set according to the availability of the resource in each area, after an assessment and opinion by INAPESCA, considering the profitability and resource management criteria set by the fisheries authority.",

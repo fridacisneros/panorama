@@ -93,6 +93,26 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Blue and green spiny lobster (Panulirus inflatus, Panulirus gracilis)",
+          zona: "Sinaloa, Jalisco, Michoacán, Oaxaca and Guerrero",
+        },
+        {
+          especie: "Blue and green spiny lobster (Panulirus inflatus, Panulirus gracilis)",
+          zona: "Sonora, Nayarit and Colima",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Protection of egg-bearing females",
+        "Seasonal spawning closure by region",
+        "Regulation of fishing gear and methods",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and NOM-006-SAG/PESC-2016, do not increase current fishing effort in the states where the stock is maximally sustainably fished.",

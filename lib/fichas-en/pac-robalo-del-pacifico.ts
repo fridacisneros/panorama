@@ -121,6 +121,19 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Snook (Centropomus spp)", zona: "Mexican Pacific coast" },
+      ],
+      estrategia: "Harvest rate that keeps the populations maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Regulation of fishing gear",
+        "Seasonal spawning closure",
+        "Fishery refuge zones",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and NOM-060-SAG/PESC-2016, do not increase current fishing effort.",

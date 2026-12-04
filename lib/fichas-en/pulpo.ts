@@ -103,6 +103,27 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit and concessions. DOF: 02/10/2019.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Mexican four-eyed octopus (Octopus maya)", zona: "Yucatán Peninsula" },
+        { especie: "Common octopus (Octopus americanus)", zona: "Yucatán Peninsula" },
+      ],
+      estrategia: "Catch quota per fishing season.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Spawning and growth closure",
+        "Regulation of fishing gear",
+        "Fishery refuge zone",
+      ],
+      figuras: [
+        {
+          titulo: "Biomass dynamics and catch rates of Mexican four-eyed octopus and common octopus on the Yucatán Peninsula",
+          alt: "Two panels with the biomass at the start of the season, in thousands of tonnes, from 2000 to 2022. The top panel is the Mexican four-eyed octopus (Octopus maya) and the bottom one the common octopus (Octopus americanus). In each, the green dots are the biomass estimated with CatDyn —their size is proportional to the precision of the estimate—, the black line is the Pella-Tomlinson model biomass with its grey bands of 2, 4 and 6 standard deviations, the blue bars are the annual catch and the horizontal red line is the average total latent productivity, with its standard error band in red. A red arrow marks the year 2011 in both panels.",
+          nota: "Figure 4 of the National Fisheries Chart. Biomass dynamics (green dots and black lines), realized catch rates (blue bars) and sustainable catch rates (average total latent productivity) of the Mexican four-eyed octopus (Octopus maya) and the common octopus (Octopus americanus) on the Yucatán Peninsula. The red arrow marks the year in which the biomass dynamics parameters change: the symmetry of the production function (p) in O. maya and the carrying capacity of the environment (K) in O. americanus. CatDyn biomass is weighted by q (1/CV(Biomass)) /(1/min (CV (Biomass))), where q = 0.3 and 0.15 for O. maya and O. americanus, respectively, so the most precise estimates look larger. The areas around the red lines are standard error bands.",
+        },
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Implement the strategies and actions set out in the Fishery Management Plan.", avance: "No information" },
       { recomendacion: "Keep fishing effort at its current level and do not increase it.", avance: "No information" },

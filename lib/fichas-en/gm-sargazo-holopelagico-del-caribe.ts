@@ -45,7 +45,7 @@ const ficha: TraduccionEspecie = {
     },
     ambiente: [
       "The causes and origin of these influxes are multifaceted and complex. They include rising sea surface temperatures, nutrient inputs from multiple sources, the abnormal wind regimes of 2009 to 2010 in the east-central Atlantic, changes in upwelling patterns off northeast Africa and in the open ocean, changes in Saharan dust dispersal patterns, changes in the mixed layer linked to nutrient supply, or all of these together.",
-      "The Mexican Caribbean coast is particularly prone to holopelagic sargassum influxes because the Yucatán peninsula forms a frontal barrier to the westward transport driven by the Cayman Current and the winds.",
+      "The Mexican Caribbean coast is particularly prone to holopelagic sargassum influxes because the Yucatán Peninsula forms a frontal barrier to the westward transport driven by the Cayman Current and the winds.",
     ],
     normatividad: [
       { instrumento: "1. Official Mexican Standard (NOM)" },
@@ -71,6 +71,15 @@ const ficha: TraduccionEspecie = {
       { instrumento: "9. Authorized nominal effort" },
       { instrumento: "10. Fishing area" },
     ],
+    status: {
+      cards: [
+        { especie: "Holopelagic sargassum (Sargassum natans, S. fluitans)", zona: "Mexican Caribbean" },
+      ],
+      estrategia: "The estimated average annual volume of floating sargassum in the western Caribbean, based on high-resolution Landsat satellite images (30 × 30 kilometer pixels) from January 2016 to December 2020, is 29,835 km³/year, although it varies considerably between years and between months of the same year. The estimate assumes that floating sargassum is spread out and that its volume could shrink to a third when collected, equivalent to a collected wet volume of about 9,945 km³/year (9,945,000 tonnes); the collected wet sargassum is dried, which reduces it at a 10:1 ratio. Its status is therefore set, as a precaution, as underfished, and an annual harvest of 945 km³/year (945,000 tonnes) is proposed. The management strategy is a catch quota per fishing season.",
+      tacticas: [
+        "To be developed",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Research and technological innovation: carry out scientific research and technological innovation to develop fishing gear and methods that achieve good catches while minimizing bycatch, and to regulate gear and methods properly. Carry out studies to estimate the biomass of the resource and set the corresponding reference points; given how variable sargassum arrivals are, biomass estimates should include risk and uncertainty analysis to propose scenarios.",

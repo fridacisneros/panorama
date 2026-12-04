@@ -64,6 +64,19 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Longarm river prawn (Macrobrachium tenellum)", zona: "Nayarit" },
+        { especie: "Cauque river prawn (Macrobrachium americanum)", zona: "Sinaloa" },
+      ],
+      estrategia: "Harvest rate that keeps the populations maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Seasonal spawning closure",
+        "Fishing area",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase current fishing effort in lagoon systems and fishing areas that are Maximally Sustainably Fished in Nayarit.",

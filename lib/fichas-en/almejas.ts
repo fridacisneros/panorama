@@ -75,6 +75,22 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Northern Laguna Madre and La Pesca", zona: "Tamaulipas" },
+        { especie: "Laguna Madre", zona: "Tamaulipas" },
+        { especie: "Estero El Tordo and Laguna San Andrés", zona: "Tamaulipas" },
+        {
+          especie: "Laguna La Mancha, Laguna Mandinga, northern and southern Alvarado lagoon system and Laguna Mezcalapa",
+          zona: "Veracruz, Tabasco and Campeche",
+        },
+      ],
+      estrategia: "Variable seasonal harvest rate, based on historical catches and nominal effort.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Do not increase the number of commercial fishing permits.", avance: "No information" },
       {

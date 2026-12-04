@@ -129,6 +129,33 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-065-SAG/PESC-2014 (DOF: 03/07/2015). DOF: 30/11/2012, 13/04/2015, 23/09/2016, 31/05/2019, 02/10/2019.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Red grouper (Epinephelus morio)", zona: "Campeche Bank" },
+        { especie: "Black grouper (Mycteroperca bonaci)", zona: "Campeche Bank" },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Minimum catch size",
+        "Seasonal and area closure",
+        "Fishing area",
+        "Fishery refuge zones",
+      ],
+      figuras: [
+        {
+          titulo: "Kobe plot — red grouper (Epinephelus morio)",
+          alt: "Kobe phase plot of red grouper on the Campeche Bank: yearly trajectory from 1986 to 2020 by Bt/BMSY and F/FMSY, with the four status quadrants. The series starts in 1986 in the green quadrant (Bt/BMSY of 2.0 and F/FMSY of 0.6), crosses into the orange quadrant in 1988, enters the red one around 1992 and has stayed there since, with peak fishing mortality in 2012 (F/FMSY of 2.0) and 2020 at 1.1.",
+          nota: "Status of the red grouper (Epinephelus morio) stock on the Yucatán Peninsula Shelf or Campeche Bank (panel a of figure 3 of the National Fisheries Chart). Since the early 1990s the fishery has stayed in the red quadrant: biomass below the level that would produce maximum sustainable yield and fishing mortality above the reference level.",
+        },
+        {
+          titulo: "Kobe plot — black grouper (Mycteroperca bonaci)",
+          alt: "Kobe phase plot of black grouper on the Campeche Bank: yearly trajectory from 2000 to 2021 by Bt/BMSY and F/FMSY, with the four status quadrants and the 50%, 80% and 95% confidence intervals around the last year. The series stays in the green quadrant from 2000 to 2012 with F/FMSY below 1; from 2013 fishing mortality soars, placing 2021 at a Bt/BMSY of 0.9 and an F/FMSY of 2.0, with a 60.9% probability of being in the red quadrant and 39.1% in the orange one.",
+          nota: "Status of the black grouper (Mycteroperca bonaci) stock on the Yucatán Peninsula Shelf or Campeche Bank (panel b of figure 3 of the National Fisheries Chart). Unlike red grouper, black grouper stayed in the green quadrant until 2012 and its decline is recent: in 2021 the probability of being in the red quadrant (overfishing and biomass below MSY) is 60.9%, and 39.1% in the orange one; there is no probability of being in the green or yellow quadrants.",
+        },
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Promote fisheries zoning and planning in the State of Yucatán.", avance: "No information" },
       { recomendacion: "Promote the update of NOM-065-SAG/PESC-2014.", avance: "No information" },

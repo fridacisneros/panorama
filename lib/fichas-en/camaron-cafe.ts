@@ -107,10 +107,28 @@ const ficha: TraduccionEspecie = {
         sustento: "DOF: 11/07/2013",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Brown shrimp", zona: "Gulf of Mexico and Caribbean Sea" },
+      ],
+      estrategia: "Variable harvest rate that does not exceed maximum sustainable yield.",
+      tacticas: [
+        "Fishing effort control",
+        "Variable area and seasonal closure",
+        "Regulation of fishing gear and methods",
+      ],
+      figuras: [
+        {
+          titulo: "Kobe plot",
+          alt: "Kobe phase plot of brown shrimp in the Gulf of Mexico: yearly trajectory from 1956 to 2021 by B/BMSY and F/FMSY, with the four status quadrants, the confidence intervals and the probability of each quadrant.",
+          nota: "Historical status of brown shrimp (Penaeus aztecus) in the Gulf of Mexico, shown in a Kobe phase plot (figure 3 of the National Fisheries Chart).",
+        },
+      ],
+    },
     recomendaciones: [
-      { recomendacion: "Do not increase fishing effort.", avance: "No information on progress." },
-      { recomendacion: "Strengthen enforcement to effectively control the use of unauthorized fishing gear.", avance: "No information on progress." },
-      { recomendacion: "Follow the management guidelines set in this resource's Fishery Management Plan.", avance: "No information on progress." },
+      { recomendacion: "Do not increase fishing effort.", avance: "No information" },
+      { recomendacion: "Strengthen enforcement to effectively control the use of unauthorized fishing gear.", avance: "No information" },
+      { recomendacion: "Follow the management guidelines set in this resource's Fishery Management Plan.", avance: "No information" },
     ],
   },
 }

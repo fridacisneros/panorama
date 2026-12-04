@@ -109,6 +109,17 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Sierra mackerel (Scomberomorus spp)", zona: "Mexican Pacific coast" },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum legal size",
+        "Regulation of fishing gear and methods",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase the fishing effort already applied to the sierra population in the Mexican Pacific.",

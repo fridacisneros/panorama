@@ -85,6 +85,25 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-063-PESC-2005 (DOF: 25/09/2009).",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Gulf corvina (Cynoscion othonopterus)", zona: "Upper Gulf of California" },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Fishing effort control",
+        "Minimum catch size",
+        "Fixed seasonal closure",
+      ],
+      figuras: [
+        {
+          titulo: "Kobe plot",
+          alt: "Kobe phase plot of the Gulf corvina stock in the Upper Gulf of California: yearly trajectory from 1995 to 2020 by B/BMSY and F/FMSY, with the four status quadrants and the 50%, 80% and 95% confidence regions around the last year. The series starts in 1995 in the green quadrant, at about 1.4 times the biomass at maximum sustainable yield and 0.1 times the reference fishing mortality, and stays in that quadrant for the whole period, with biomass between 1.2 and 1.8 and fishing mortality between 0.3 and 0.9. The year 2008 sits at about 1.55 times the reference biomass and 0.62 times the reference mortality, and 2020 at about 1.2 and 0.8, still in the green quadrant but close to the mortality limit. The confidence region extends into the orange and red quadrants. The probability of each quadrant is 67.9% green, 12.2% orange, 11.7% red and 8.1% yellow.",
+          nota: "Population status of the Gulf corvina (Cynoscion othonopterus) stock in the Upper Gulf of California, shown in a Kobe phase plot (figure 2 of the National Fisheries Chart). Biomass stays above the level at maximum sustainable yield throughout the period and fishing mortality below the reference level, with a 67.9% probability of being in that condition.",
+        },
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and NOM-063-PESC-2005, do not increase fishing effort in San Felipe (Baja California), Golfo de Santa Clara and the Cucapá communities.",

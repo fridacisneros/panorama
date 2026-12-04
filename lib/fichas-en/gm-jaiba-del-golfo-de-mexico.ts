@@ -75,6 +75,18 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Swimming crabs (Callinectes spp)", zona: "Gulf of Mexico" },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Release of egg-bearing females",
+        "Fishery refuge zones",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       { recomendacion: "Regulate fishing gear (maximum number of crab rings or traps).", avance: "No information" },

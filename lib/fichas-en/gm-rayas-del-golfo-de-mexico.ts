@@ -91,6 +91,17 @@ const ficha: TraduccionEspecie = {
         sustento: "Section 4.3.4 of NOM-029-PESC-2006.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Southern stingray (Hypanus americanus)", zona: "Gulf of Mexico and Caribbean Sea" },
+      ],
+      estrategia: "Fishing effort control through commercial finfish permits, and regulation of fishing gear through NOM-029-PESC-2006.",
+      tacticas: [
+        "Fishing effort control through commercial finfish fishing permits",
+        "Regulation of fishing gear under NOM-029-PESC-2006",
+        "Areas closed to fishing: coral reefs, river and coastal lagoon mouths, and sea turtle nesting beaches",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Apply the relevant management measures in the National Action Plan for the Management and Conservation of Sharks, Rays and Related Species (PANMCTR) and in NOM-029-PESC-2006.",

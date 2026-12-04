@@ -12,7 +12,7 @@ const ficha: TraduccionEspecie = {
         "The Campeche Bank is one of the areas where red snapper is most abundant. The area with the highest catch per unit effort (CPUE) is the western part of the shelf, between 20°–24° N and 91°–93° W (Cayo Arenas, the Triángulos and Banco Nuevo), followed by the northwestern part, between 22°–24° N and 88°–91° W (Isla Pérez, Arrecife Alacranes and the Bajos del Norte). In Tabasco and Campeche part of the catch comes from that same area, but also from the coastal zone, six to 36 nautical miles offshore.",
       ],
       embarcaciones:
-        "Several fleets take part: on the Yucatán peninsula shelf the Mexican large fleet and the artisanal fleet operate; in Tamaulipas, Veracruz, Campeche, Tabasco and Quintana Roo, the artisanal fleet. The small-scale fleet uses fiberglass boats 7.6 to 8.8 meters long, with a capacity of 1.5 to 3 tonnes and outboard engines of 55 to 115 horsepower, most of them with fish-finding and GPS equipment. The Yucatán red snapper fleet carries three to four crew (skipper, engineer and cook) and trips last about 17 days.",
+        "Several fleets take part: on the Yucatán Peninsula shelf the Mexican large fleet and the artisanal fleet operate; in Tamaulipas, Veracruz, Campeche, Tabasco and Quintana Roo, the artisanal fleet. The small-scale fleet uses fiberglass boats 7.6 to 8.8 meters long, with a capacity of 1.5 to 3 tonnes and outboard engines of 55 to 115 horsepower, most of them with fish-finding and GPS equipment. The Yucatán red snapper fleet carries three to four crew (skipper, engineer and cook) and trips last about 17 days.",
       artesPesca:
         "Handlines and snapper longlines with 300 to 5,000 hooks are used: straight hooks sizes 5 to 8, Japanese type or eagle claw sizes 10 to 12. The bottom longline has a main line of nylon monofilament or polyethylene or polypropylene multifilament, 3.5 to 6 mm thick and 400 to 5,000 meters long, with hooks three meters apart, and drifts for about 12 hours. Bait includes sardine, blue runner, bonito, bigeye scad, mullet, armado, squid and octopus, among others. The handline (also called cordel, escandallo, cala or rosario) carries one to three hooks and is fished at varying depths.",
       especiesObjetivo: [{ nombre: "Northern red snapper" }, { nombre: "Silk snapper" }, { nombre: "Blackfin snapper" }],
@@ -109,6 +109,20 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit. DOF: 13/04/2015.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Red snapper and snappers (likely to become overfished in the future)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Commercial finfish fishing permits, with authorized fishing areas and gear",
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       {

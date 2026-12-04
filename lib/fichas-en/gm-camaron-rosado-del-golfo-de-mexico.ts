@@ -99,6 +99,18 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-002-SAG/PESC-2013 (DOF: 11/07/2013). Notice of indefinite closure in Laguna de Términos and its inlets (DOF: 04/11/1996). Closure agreement published every year in the DOF.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Pink shrimp (Farfantepenaeus duorarum)", zona: "Campeche Sound" },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Control of the fishing area",
+        "Regulation of fishing gear",
+        "Variable seasonal and area closure",
+        "Permanent area closure in the coastal strip (0 to 20 miles), from Isla Aguada to the border with Belize",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       { recomendacion: "Keep setting closed seasons and areas.", avance: "No information" },

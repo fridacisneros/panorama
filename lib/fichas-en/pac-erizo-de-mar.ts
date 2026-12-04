@@ -94,6 +94,22 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        { especie: "Red sea urchin (Strongylocentrotus franciscanus)", zona: "Baja California" },
+        { especie: "Purple sea urchin (Strongylocentrotus purpuratus)", zona: "Baja California" },
+        {
+          especie: "Red sea urchin (Strongylocentrotus franciscanus)",
+          zona: "Baja California Sur — no recent catch records; not enough information to determine its population status",
+        },
+      ],
+      estrategia: "Catch quota and harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Fixed seasonal spawning closure",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Under the LGPAS and NOM-007-SAG/PESC-2015, do not increase fishing effort in the four management zones, except in some fishing areas without permits in force and in the southern part of zone IV (from Punta San Carlos to the 28th parallel), after an assessment by INAPESCA.",

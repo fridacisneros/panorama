@@ -79,7 +79,7 @@ const ficha: TraduccionEspecie = {
       { instrumento: "9. Current authorized effort" },
       {
         instrumento: "10. Fishing area",
-        disposicion: "Marlin sport fishing is exclusive within a 50-nautical-mile strip along the coast set in NOM-017-PESC-1994. There are also two zones closed to commercial billfish fishing: off the Baja California peninsula (including the mouth of the Gulf of California) and off the Gulf of Tehuantepec. In the Pacific Islands of the Baja California Peninsula Biosphere Reserve there are specific rules for sport fishing in the marine buffer zone of the Cedros and San Benito islands.",
+        disposicion: "Marlin sport fishing is exclusive within a 50-nautical-mile strip along the coast set in NOM-017-PESC-1994. There are also two zones closed to commercial billfish fishing: off the Baja California Peninsula (including the mouth of the Gulf of California) and off the Gulf of Tehuantepec. In the Pacific Islands of the Baja California Peninsula Biosphere Reserve there are specific rules for sport fishing in the marine buffer zone of the Cedros and San Benito islands.",
         sustento: "NOM-017-PESC-1994 (DOF: 28/08/1987; DOF: 16/03/1994; DOF: 07/12/2016).",
       },
       {
@@ -88,6 +88,17 @@ const ficha: TraduccionEspecie = {
         sustento: "DOF: 12/09/2008.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Marlin (Kajikia audax, Makaira mazara, Istiompax indica)", zona: "Pacific coast" },
+      ],
+      estrategia: "Catch quota per fisher per day.",
+      tacticas: [
+        "Regulation of fishing gear and methods",
+        "Minimum catch size",
+        "Commercial fishing exclusion zone",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Assess the feasibility of setting a minimum catch size per species.", avance: "No information" },
       { recomendacion: "Prepare and implement the fishery management plan.", avance: "No information" },

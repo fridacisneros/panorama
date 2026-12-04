@@ -114,16 +114,36 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit. DOF: 19/07/2017. NOM-013-SAG/PESC-2016 (DOF: 19/08/2016).",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "West Indian chank (Turbinella angulata) and lightning whelk (Sinistrofulgur perversum)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+        {
+          especie: "Queen conch (Lobatus gigas), milk conch (Macrostrombus costatus) and Florida horse conch (Triplofusus giganteus)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+      ],
+      estrategia: "Annual catch quota for queen conch in Quintana Roo, and a variable harvest rate in the other Gulf of Mexico states.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Seasonal closures in Campeche and Quintana Roo and a permanent one in Yucatán",
+        "Minimum catch size",
+        "Fishery refuge zones",
+      ],
+    },
     recomendaciones: [
-      { recomendacion: "Do not increase fishing effort.", avance: "No information on progress." },
+      { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       {
         recomendacion: "Amend NOM-013-SAG/PESC-2016 to ban scuba and hookah diving for conch, specifying that hand collection may only be done by free diving.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
-      { recomendacion: "Establish the weight-length relationship for the different conch species.", avance: "No information on progress." },
+      { recomendacion: "Establish the weight-length relationship for the different conch species.", avance: "No information" },
       {
         recomendacion: "Ban fishing outside the authorized fishing areas, in accordance with NOM-013-SAG/PESC-2016.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
     ],
   },

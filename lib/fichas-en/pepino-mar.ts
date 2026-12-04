@@ -89,7 +89,7 @@ const ficha: TraduccionEspecie = {
       { instrumento: "1. Official Mexican Standard (NOM)" },
       {
         instrumento: "2. Fishery Management Plan",
-        disposicion: "Agreement publishing the Fishery Management Plan for three-rowed sea cucumber (Isostichopus badionotus) and Florida sea cucumber (Holothuria floridana) in the Yucatán peninsula.",
+        disposicion: "Agreement publishing the Fishery Management Plan for three-rowed sea cucumber (Isostichopus badionotus) and Florida sea cucumber (Holothuria floridana) in the Yucatán Peninsula.",
         sustento: "DOF: 12/05/2015",
       },
       {
@@ -133,27 +133,58 @@ const ficha: TraduccionEspecie = {
         sustento: "DOF: 06/04/2018. DOF: 02/10/2019.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Three-rowed sea cucumber (Isostichopus badionotus)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+        { especie: "Florida sea cucumber (Holothuria floridana)", zona: "Gulf of Mexico and Caribbean Sea" },
+        {
+          especie: "Three-rowed sea cucumber (Isostichopus badionotus)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+      ],
+      estrategia: "Catch quota based on the abundance and biomass set out in a technical assessment issued by IMIPAS.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Minimum catch size",
+        "Seasonal and area closure",
+        "Fishing area",
+        "Fishery refuge zones",
+        "Closure of areas with high recruitment or low densities",
+        "Bed rotation",
+      ],
+      figuras: [
+        {
+          titulo: "Kobe plot — three-rowed sea cucumber (Isostichopus badionotus)",
+          alt: "Kobe phase plot of the three-rowed sea cucumber on the Yucatán Peninsula: yearly trajectory from 2010 to 2019 by Bt/BMSY and Ft/FMSY, with the four status quadrants. The series runs through the green quadrant from 2010 to 2016, with biomass falling from 3.4 to 1.2 times the level at maximum sustainable yield and fishing mortality always below 0.5; from 2017 it moves into the left-hand yellow quadrant, with Bt/BMSY close to 0.5 and Ft/FMSY of 0.58 in 2017, 0.33 in 2018 and 0.13 in 2019.",
+          nota: "Status trend of the three-rowed sea cucumber (Isostichopus badionotus) stock on the Yucatán Peninsula, based on fishery-dependent data (figure 6 of the National Fisheries Chart). Since 2017 biomass has been below the level that would produce maximum sustainable yield, although fishing mortality stays below the reference level.",
+        },
+      ],
+    },
     recomendaciones: [
-      { recomendacion: "Promote fisheries zoning and planning in the Yucatán peninsula.", avance: "No information on progress." },
-      { recomendacion: "Update the Fishery Management Plan.", avance: "No information on progress." },
-      { recomendacion: "Prepare an Official Mexican Standard for the use of sea cucumber.", avance: "No information on progress." },
+      { recomendacion: "Promote fisheries zoning and planning in the Yucatán Peninsula.", avance: "No information" },
+      { recomendacion: "Update the Fishery Management Plan.", avance: "No information" },
+      { recomendacion: "Prepare an Official Mexican Standard for the use of sea cucumber.", avance: "No information" },
       {
         recomendacion: "Promote ending the practice of hookah diving with compressors and hoses for catching Florida sea cucumber (H. floridana).",
-        avance: "No information on progress.",
+        avance: "No information",
       },
       {
         recomendacion: "Set up translocation sites and fishery refuge zones to help sea cucumber populations recover.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
       {
         recomendacion: "Promote co-management through the Fishery Management Advisory Committee for sea cucumber.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
       {
         recomendacion: "Do not allow the catch of sea cucumber species other than I. badionotus anywhere in the Gulf of Mexico and Caribbean Sea.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
-      { recomendacion: "Strengthen inspection and enforcement to stamp out illegal fishing.", avance: "No information on progress." },
+      { recomendacion: "Strengthen inspection and enforcement to stamp out illegal fishing.", avance: "No information" },
     ],
   },
 }

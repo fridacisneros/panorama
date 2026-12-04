@@ -124,6 +124,20 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Red snapper and snappers (family Lutjanidae)", zona: "Mexican Pacific coast" },
+      ],
+      estrategia: "Harvest rate that keeps the populations maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Regulation of fishing gear and methods",
+        "Suspension of fishing by area and/or time",
+        "Fishery refuge zones",
+        "Fishing concessions",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase current fishing effort.",

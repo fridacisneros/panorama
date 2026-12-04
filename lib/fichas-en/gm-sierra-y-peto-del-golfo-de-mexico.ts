@@ -9,7 +9,7 @@ const ficha: TraduccionEspecie = {
     generalidades: {
       descripcion: [
         "The marine fish that matter most in coastal fishing are caught in the coastal zone. They can be pelagic (small tunas and mackerels), such as species of the family Scombridae —Atlantic Spanish mackerel (Scomberomorus maculatus) and king mackerel (Scomberomorus cavalla)—, or demersal, represented by the family Lutjanidae (red snapper, snappers, vermilion snapper).",
-        "They live in the western Atlantic Ocean; king mackerel ranges farther south in the Atlantic, while Spanish mackerel only reaches the Yucatán peninsula. Their migration follows two seasons: when northern waters cool they move south in autumn-winter and, conversely, when southern waters warm the migration reverses in spring-summer, when Spanish and king mackerel head north.",
+        "They live in the western Atlantic Ocean; king mackerel ranges farther south in the Atlantic, while Spanish mackerel only reaches the Yucatán Peninsula. Their migration follows two seasons: when northern waters cool they move south in autumn-winter and, conversely, when southern waters warm the migration reverses in spring-summer, when Spanish and king mackerel head north.",
       ],
       embarcaciones:
         "Coastal fiberglass boats up to 7.6 meters long are used, with two- or four-stroke outboard engines, mostly of 55 to 75 horsepower.",
@@ -104,6 +104,22 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits for marine finfish.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Atlantic Spanish mackerel (Scomberomorus maculatus)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+        { especie: "King mackerel (Scomberomorus cavalla)", zona: "Gulf of Mexico and Caribbean Sea" },
+      ],
+      estrategia: "Nationally, specific permits should be issued for these resources, since they can form an independent fishery with its own fishing gear, and fishing effort should be reduced as far as possible. Internationally, the International Commission for the Conservation of Atlantic Tunas (ICCAT) recommends managing these species at the regional and subregional level.",
+      tacticas: [
+        "Specific permits for Spanish mackerel and king mackerel",
+        "Reduction of fishing effort as far as possible",
+        "No use of beach seines",
+        "Carry out research for the biological and fisheries assessment of both resources in the Gulf of Mexico, to propose regulatory measures and set reference points",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Prepare a Fishery Management Plan for Spanish and king mackerel in the Gulf of Mexico and Caribbean Sea.",

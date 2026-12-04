@@ -78,6 +78,25 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit, Protected Natural Area and Fishery Refuge Zone Declaration Decrees.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Oysters (Crassostrea spp)", zona: "Nayarit, Michoacán and Guerrero" },
+        { especie: "Oysters (Crassostrea spp)", zona: "Isla Magdalena (Baja California Sur) and Jalisco" },
+        {
+          especie: "Oysters (Crassostrea spp)",
+          zona: "Baja California, rest of Baja California Sur, Sinaloa and Colima",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the populations maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Spawning closure",
+        "Fishery refuge zone",
+        "Catch quota",
+        "Bed rotation",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase the fishing effort already applied to oyster populations that are Maximally Sustainably Fished in Nayarit, Michoacán and Guerrero.",

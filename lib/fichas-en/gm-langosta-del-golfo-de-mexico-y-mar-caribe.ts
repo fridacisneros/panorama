@@ -8,7 +8,7 @@ const ficha: TraduccionEspecie = {
   ficha: {
     generalidades: {
       descripcion: [
-        "The Yucatán peninsula lobster fishery is one of the most important in the region. It takes place off Yucatán and Quintana Roo, and 99% of it is Caribbean spiny lobster (Panulirus argus). It began about 50 years ago and, although lobster production is lower than that of other species caught in the region (grouper, octopus, conch and sea cucumber), it matters because the species is in high demand internationally and has high commercial value. Lobster is mainly an export product, and in the domestic market it is sold in tourist areas; the fishery is a significant source of jobs, provides high economic returns and brings in foreign currency.",
+        "The Yucatán Peninsula lobster fishery is one of the most important in the region. It takes place off Yucatán and Quintana Roo, and 99% of it is Caribbean spiny lobster (Panulirus argus). It began about 50 years ago and, although lobster production is lower than that of other species caught in the region (grouper, octopus, conch and sea cucumber), it matters because the species is in high demand internationally and has high commercial value. Lobster is mainly an export product, and in the domestic market it is sold in tourist areas; the fishery is a significant source of jobs, provides high economic returns and brings in foreign currency.",
         "P. argus is fished over a large area of the Yucatán shelf and the Caribbean (Quintana Roo), which varies in the distribution of the resource and of fishing effort, catch methods, the organization of fishing communities, local and federal management policies, and demand in local, national and international markets.",
         "Fishing grounds are geographically delimited for use by different fishing communities. Based on their geomorphology and habitat availability, size, number and type of boats, catch techniques and the organization of communities, and to facilitate research, assess the resource and propose management measures, nine zones have been defined: West, Central, East, Alacranes and Deep zone on the Yucatán shelf, and North, Northeast, Central and South on the Quintana Roo coast.",
         "The West zone runs from Celestún to Telchac; the Central zone, from Chabihau to the Yalkubul lighthouse; the East zone, from the Yalkubul lighthouse to the Yucatán–Quintana Roo border; the Deep zone covers the central-western Yucatán shelf and the deep area around Arrecife Alacranes National Park (PNAA), and Alacranes refers to the islands and lagoons of the PNAA. In the Caribbean, the North zone includes Yalahau lagoon, Isla Holbox, Chiquilá and Cabo Catoche, within the Yum Balam Flora and Fauna Protection Area and the Whale Shark Biosphere Reserve; the Northeast zone comprises Isla Contoy (Isla Contoy National Park), Isla Mujeres, Cancún and Arrow Smith Bank (Isla Mujeres National Park) and Puerto Morelos (Puerto Morelos Reef National Park); the Central zone includes on the coast the Ascensión and Espíritu Santo bays and Tulum, within the Sian Ka'an Biosphere Reserve, plus Isla Cozumel (Cozumel Reefs National Park); and the South zone covers Banco Chinchorro —Banco Chinchorro Biosphere Reserve, itself part of the Mesoamerican Reef System— and Xcalak (Xcalak Reefs National Park).",
@@ -38,11 +38,11 @@ const ficha: TraduccionEspecie = {
       datosDestacados: [
         "About 1,500 fishers in cooperatives take part: an estimated 58% belong to Yucatán cooperatives and 42% to Quintana Roo cooperatives. In addition, about 4,452 aspiring fishers take part in the fishery.",
         "Yucatán has 511 small boats (launches) and 35 medium-range vessels registered.",
-        "Caribbean spiny lobster (Panulirus argus) makes up 99% of the Yucatán peninsula fishery.",
+        "Caribbean spiny lobster (Panulirus argus) makes up 99% of the Yucatán Peninsula fishery.",
       ],
       capturaPorEstado: [
         {
-          titulo: "Spiny lobster (Panulirus argus) production in the Yucatán peninsula, 1959–2019",
+          titulo: "Spiny lobster (Panulirus argus) production in the Yucatán Peninsula, 1959–2019",
           nota: "Series read from figure 1 of the National Fisheries Chart; annual values are approximate.",
           series: [{ estado: "Total" }, null, null],
         },
@@ -50,7 +50,7 @@ const ficha: TraduccionEspecie = {
     },
     ambiente: [
       "The distribution and dynamics of the lobster population depend on processes inherent to its life history, mediated by physical, chemical and biological factors, as well as on habitat availability. Both natural phenomena and environmental changes caused by human activity in the coastal zone affect lobster population dynamics, production and the development of the fishery in different ways.",
-      "The coasts of the Yucatán peninsula are affected by natural phenomena such as hurricanes, red tides, strong northers, El Niño–Southern Oscillation (ENSO) and, in recent years, unusual massive arrivals of sargassum on the Quintana Roo coast. All of these change the ecosystem, the habitat and the availability of the resource in fishing areas, often causing extraordinary swings in production.",
+      "The coasts of the Yucatán Peninsula are affected by natural phenomena such as hurricanes, red tides, strong northers, El Niño–Southern Oscillation (ENSO) and, in recent years, unusual massive arrivals of sargassum on the Quintana Roo coast. All of these change the ecosystem, the habitat and the availability of the resource in fishing areas, often causing extraordinary swings in production.",
       "What is known about ocean currents in the Greater Caribbean suggests a strong influence on the dispersal of P. argus larvae in the region, on recruitment and on habitat. Hurricanes, which move large water masses, play an important role; mesoscale eddies influenced by seasonal cycles create conditions for larval retention, fertilization and higher productivity in systems driven by the region's upwelling. All of these influence the restocking of fishing areas and affect the magnitude of recruitment.",
       "Hurricanes can also considerably alter the shape of coastal habitat. As they pass, they change sediment dynamics, reef biota, seagrasses and mangroves. They upset the balance of marine communities, which afterwards move toward new equilibria, sometimes under considerably different conditions.",
       "Coral reefs are among the lobster's preferred habitats, used for settlement, growth and reproduction. Coral bleaching means death and habitat loss for the lobster, and affects population dynamics throughout its range, including the Caribbean and the Yucatán shelf.",
@@ -96,6 +96,23 @@ const ficha: TraduccionEspecie = {
       { instrumento: "9. Current authorized effort" },
       { instrumento: "10. Fishing area" },
     ],
+    status: {
+      cards: [
+        { especie: "Caribbean spiny lobster (Panulirus argus)", zona: "Yucatán Peninsula" },
+        {
+          especie: "Caribbean spiny lobster (Panulirus argus)",
+          zona: "Western, Central Yucatán and Northern focal areas",
+        },
+      ],
+      estrategia: "Fishing seasons, control of catch composition, limited entry to the fishery and territorial use rights through 20-year fishing concessions and annual fishing permits, to prevent illegal fishing, keep economic efficiency, increase profitability, reduce overcapitalization, add value to the resource, widen the market and strengthen cooperation.",
+      tacticas: [
+        "Closure from March 1 to June 30, to protect spawning, allow the recruitment and growth of juveniles and limit the catch",
+        "Minimum size of 135 mm abdominal length, 74.6 mm carapace length and 223 mm total length, to achieve a higher yield per recruit, prevent growth overfishing and increase the catch in the medium term",
+        "Ban on catching egg-bearing females, to allow reproduction and the recruitment of new organisms into the population",
+        "Fishing concessions and permits granted to fishing cooperatives, which encourage co-management, a sense of ownership and compliance with regulations, and limit fishing effort",
+        "Limits on fishing areas and on the number of fishers, vessels and fishing equipment",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Strict compliance with the regulatory measures in force.", avance: "No information" },
       { recomendacion: "Do not increase effort in any fishing zone.", avance: "No information" },

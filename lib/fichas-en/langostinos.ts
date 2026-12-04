@@ -82,6 +82,20 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits for small boats in the river prawn fishery.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Cinnamon river prawn (Macrobrachium acanthurus)", zona: "Tabasco" },
+        { especie: "River prawns (Macrobrachium spp)", zona: "Gulf of Mexico" },
+      ],
+      estrategia: "Variable harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Minimum catch size by species",
+        "Fishing area",
+      ],
+      rmsNota: "Table 1 of the National Fisheries Chart: maximum sustainable yield (MSY) and its confidence intervals (CI) for the river prawn fishery (Macrobrachium spp), estimated for each Gulf of Mexico and Caribbean Sea state. The Gulf of Mexico MSY is estimated from the regional series as a whole, so it does not equal the sum of the states.",
+    },
     recomendaciones: [
       { recomendacion: "Draw up a Fishery Management Plan to promote the recovery of the resource.", avance: "No information" },
       {

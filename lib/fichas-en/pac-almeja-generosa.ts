@@ -32,7 +32,7 @@ const ficha: TraduccionEspecie = {
       ],
     },
     ambiente: [
-      "The environmental conditions of the geoduck (genus Panopea) life cycle show it adapts and reproduces between 22 and 26 °C; temperatures of 18 and 30 °C harm its growth and development, and at 14-16 °C embryonic development is shorter. On the northwest Pacific coast, Panopea generosa has been reported to reach sexual maturity in three years where food and temperature are optimal (12-14 °C). Salinities of 36 psu have also been reported to hinder its growth. Environmental reconstruction models for Panopea generosa on the Baja California peninsula indicate that variation in sea surface temperature is directly related to individual growth, reducing its biological attributes —size structure, ages and growth—, which may be evidence of environmental stress resulting from climate variability (Pacific Decadal Oscillation, El Niño–Southern Oscillation and Arctic Climate Regime Index) and from its geographic distribution.",
+      "The environmental conditions of the geoduck (genus Panopea) life cycle show it adapts and reproduces between 22 and 26 °C; temperatures of 18 and 30 °C harm its growth and development, and at 14-16 °C embryonic development is shorter. On the northwest Pacific coast, Panopea generosa has been reported to reach sexual maturity in three years where food and temperature are optimal (12-14 °C). Salinities of 36 psu have also been reported to hinder its growth. Environmental reconstruction models for Panopea generosa on the Baja California Peninsula indicate that variation in sea surface temperature is directly related to individual growth, reducing its biological attributes —size structure, ages and growth—, which may be evidence of environmental stress resulting from climate variability (Pacific Decadal Oscillation, El Niño–Southern Oscillation and Arctic Climate Regime Index) and from its geographic distribution.",
     ],
     normatividad: [
       {
@@ -82,6 +82,32 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Geoduck clam (Panopea spp)",
+          zona: "Pacific and Gulf of California coasts of Baja California",
+        },
+        { especie: "Geoduck clam (Panopea spp)", zona: "Bahía Magdalena (Baja California Sur)" },
+        {
+          especie: "Cortes geoduck (Panopea globosa)",
+          zona: "Bahía Lobos to El Colorado and Puerto Lobos to Bahía Adair (Sonora)",
+        },
+        {
+          especie: "Geoduck clam (Panopea spp)",
+          zona: "Sinaloa and the rest of Baja California Sur and Sonora",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Under the LGPAS and NOM-014-SAG/PESC-2015, do not increase fishing effort in lagoon systems and fishing areas that are Maximally Sustainably Fished.",

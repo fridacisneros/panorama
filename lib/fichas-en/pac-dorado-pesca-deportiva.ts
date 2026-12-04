@@ -87,6 +87,19 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-017-PESC-1994, Protected Natural Area and Fishery Refuge Zone Declaration Decrees.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Common dolphinfish (Coryphaena hippurus)", zona: "Mexican Pacific coast" },
+      ],
+      estrategia: "Since dolphinfish is reserved for sport fishing (Article 68, LGPAS), the goal for the use of the resource is to keep the population size as close as possible to the value of the parameter K.",
+      tacticas: [
+        "Catch and release",
+        "Catch quota per fisher per day, under NOM-017-PESC-1994",
+        "Minimum catch size",
+        "Bycatch volume",
+        "Area closure",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Take action to ensure compliance with Official Mexican Standard NOM-017-PESC-1994, which regulates sport and recreational fishing in waters under federal jurisdiction of Mexico (DOF: 25/11/2013).",

@@ -87,6 +87,18 @@ const ficha: TraduccionEspecie = {
         sustento: "DOF: 07/12/2016.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Yellowfin tuna (Thunnus albacares)", zona: "Eastern Pacific Ocean (IATTC, 2021)" },
+        { especie: "Pacific bluefin tuna (Thunnus orientalis)", zona: "Eastern Pacific" },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Seasonal closure",
+        "Catch quota",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Do not increase overall fishing effort. Do not authorize new vessels (not included in the Eastern Pacific Ocean purse-seine fleet register), except to replace vessels removed from the register, provided the capacity of the replacement vessel or vessels does not exceed that of those replaced.",

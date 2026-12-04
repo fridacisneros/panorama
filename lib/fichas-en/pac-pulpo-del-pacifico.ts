@@ -74,6 +74,25 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit, Protected Natural Area Declaration Decrees, Management Programs and Fishery Refuge Zones.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Octopus (Octopus spp)",
+          zona: "Gulf coast of Baja California and the Bahía Magdalena–Almejas lagoon complex, Baja California Sur",
+        },
+        {
+          especie: "Octopus (Octopus spp)",
+          zona: "Pacific coast of Baja California, rest of Baja California Sur and the other states",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the populations maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Seasonal closure",
+        "Minimum catch size",
+        "Regulation of fishing gear and methods",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase fishing effort in areas that are Maximally Sustainably Fished, in Baja California and Baja California Sur.",

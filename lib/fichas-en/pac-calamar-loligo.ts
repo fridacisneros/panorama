@@ -28,7 +28,7 @@ const ficha: TraduccionEspecie = {
       ],
     },
     ambiente: [
-      "Abundance rises in warm seasons (summer and autumn) in the southern part of the Baja California peninsula, and falls in El Niño years. Its presence in the fishery appears to be related to northeast Pacific climate indices. In 2015-2016 there were no significant catches because of a drop in abundance linked to environmental factors.",
+      "Abundance rises in warm seasons (summer and autumn) in the southern part of the Baja California Peninsula, and falls in El Niño years. Its presence in the fishery appears to be related to northeast Pacific climate indices. In 2015-2016 there were no significant catches because of a drop in abundance linked to environmental factors.",
     ],
     normatividad: [
       { instrumento: "1. Official Mexican Standard (NOM)", disposicion: "None." },
@@ -62,6 +62,15 @@ const ficha: TraduccionEspecie = {
         sustento: "DOF: 07/12/2016.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Market squid (Doryteuthis opalescens)", zona: "West coast of Baja California" },
+      ],
+      estrategia: "Harvest rate that protects the spawning stock.",
+      tacticas: [
+        "Fishing effort control through fishing permits",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Prepare and publish the Official Mexican Standard to regulate the fishery.", avance: "No information" },
       { recomendacion: "Prepare and publish the Fishery Management Plan to regulate the use of the resource.", avance: "No information" },

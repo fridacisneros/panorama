@@ -74,6 +74,33 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits. Protected Natural Area and Fishery Refuge Zone declaration decrees.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Pacific calico scallop (Argopecten ventricosus)",
+          zona: "Bahía Concepción, Laguna San Ignacio and Laguna Ojo de Liebre (Baja California Sur)",
+        },
+        {
+          especie: "Pacific calico scallop (Argopecten ventricosus)",
+          zona: "Estero San José and Laguna Manuela (Baja California)",
+        },
+        {
+          especie: "Pacific calico scallop (Argopecten ventricosus)",
+          zona: "Bahía Magdalena, Bahía Almejas and the estuaries next to López Mateos (Baja California Sur)",
+        },
+        {
+          especie: "Pacific calico scallop (Argopecten ventricosus)",
+          zona: "Sonora and the rest of Baja California and Baja California Sur",
+        },
+      ],
+      estrategia: "Catch quota and harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Spawning closure",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Under the LGPAS and NOM-004-SAG/PESC-2015, do not increase fishing effort in lagoon systems and fishing areas that are Maximally Sustainably Fished in Baja California and Baja California Sur.",

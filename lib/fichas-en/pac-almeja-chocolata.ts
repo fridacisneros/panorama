@@ -63,6 +63,28 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        { especie: "Chocolate clam", zona: "Estero San José and Laguna Manuela (Baja California)" },
+        {
+          especie: "Chocolate clam",
+          zona: "Bahía de La Paz, Bahía Almejas, Bahía Magdalena, Laguna San Ignacio, Laguna Ojo de Liebre and the Loreto coast (Baja California Sur)",
+        },
+        { especie: "Chocolate clam", zona: "Altata-Ensenada del Pabellón lagoon system (Sinaloa)" },
+        {
+          especie: "Chocolate clam",
+          zona: "Rest of Baja California, Baja California Sur, Sonora and Sinaloa",
+        },
+      ],
+      estrategia: "Catch quota and harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase fishing effort in lagoon systems and fishing areas that are Maximally Sustainably Fished in Baja California and Baja California Sur, or in the Altata-Ensenada del Pabellón lagoon system, Sinaloa.",

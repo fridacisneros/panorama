@@ -69,6 +69,16 @@ const ficha: TraduccionEspecie = {
         sustento: "Section 4.11, paragraphs C and E, of NOM-014-SAG/PESC-2015 (DOF: 07/12/2016).",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Jumbo squid (Dosidicus gigas)", zona: "Gulf of California" },
+        { especie: "Jumbo squid (Dosidicus gigas)", zona: "West coast of the Baja California Peninsula" },
+      ],
+      estrategia: "Proportional escapement of 40%.",
+      tacticas: [
+        "Fishing effort control (commercial fishing permits)",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Do not increase fishing effort in the Gulf of California; existing permits may only be extended as provided in the General Law of Sustainable Fisheries and Aquaculture.",

@@ -68,6 +68,28 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permit. Protected Natural Area declaration decrees and their management programs, and Fishery Refuge Zones.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Mangrove cockle (pata de mula)",
+          zona: "Estero San José and Laguna Manuela (Baja California)",
+        },
+        {
+          especie: "Mangrove cockle (pata de mula)",
+          zona: "Bahía Magdalena–Bahía Almejas lagoon complex, channels and estuaries of López Mateos, and Laguna San Ignacio (Baja California Sur)",
+        },
+        { especie: "Mangrove cockle (pata de mula)", zona: "Sinaloa" },
+        { especie: "Mangrove cockle (pata de mula)", zona: "Sonora and the rest of Baja California" },
+      ],
+      estrategia: "Catch quota and harvest rate.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Refuge zones",
+        "Seasonal spawning closure",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase the number of boats in lagoon systems and fishing areas that are Maximally Sustainably Fished, in Baja California, Baja California Sur and Sinaloa.",

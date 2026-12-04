@@ -105,10 +105,29 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits for large vessels. DOF: 16/04/2014.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Swordfish (Xiphias gladius)", zona: "Mexican Pacific" },
+      ],
+      estrategia: "International catch quota adopted within ICCAT: the catch quota allocated to Mexico for North Atlantic swordfish.",
+      tacticas: [
+        "Fishing effort control",
+        "Regulation of fishing gear and methods",
+        "Fishing areas",
+        "Minimum catch size",
+      ],
+      figuras: [
+        {
+          titulo: "Kobe plot — North Atlantic swordfish (Xiphias gladius)",
+          alt: "Kobe phase plot of the North Atlantic swordfish stock: the point estimate falls in the green quadrant, with biomass about 1.07 times the level at maximum sustainable yield and fishing mortality about 0.8 times the reference level. The uncertainty cloud extends into the red quadrant at the low-biomass, high-mortality end, and the pie chart sums up the probability of each quadrant: 63% green, 22% yellow and 15% red.",
+          nota: "Status of the North Atlantic swordfish stock, which Mexico shares (from ICCAT, 2022). The point estimate places the stock in the green quadrant —biomass above the level at maximum sustainable yield and fishing mortality below the reference level—, with a 63% probability of being in that condition against 22% for the yellow quadrant and 15% for the red one. The curves on the margins are the distributions of B/BMSY and F/FMSY, and the red lines mark the reference value of 1 on each axis.",
+        },
+      ],
+    },
     recomendaciones: [
-      { recomendacion: "Prepare the Fishery Management Plan for Gulf of Mexico swordfish.", avance: "No information on progress." },
-      { recomendacion: "Do not increase fishing effort.", avance: "No information on progress." },
-      { recomendacion: "Continue the Onboard Observer Program.", avance: "No information on progress." },
+      { recomendacion: "Prepare the Fishery Management Plan for Gulf of Mexico swordfish.", avance: "No information" },
+      { recomendacion: "Do not increase fishing effort.", avance: "No information" },
+      { recomendacion: "Continue the Onboard Observer Program.", avance: "No information" },
     ],
   },
 }

@@ -120,16 +120,27 @@ const ficha: TraduccionEspecie = {
         sustento: "NOM-002-SAG/PESC-2013 (DOF, 11/07/2013). Closure agreement published every year in the DOF.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Red and rock shrimp", zona: "Contoy fishing grounds, Quintana Roo" },
+      ],
+      estrategia: "In Quintana Roo, the reference point is that catches must not fall below the average since 2003: 76 tonnes whole weight for red shrimp and 260 tonnes for rock shrimp.",
+      tacticas: [
+        "Fishing effort control",
+        "Variable area and seasonal closure",
+        "Regulation of fishing gear and methods",
+      ],
+    },
     recomendaciones: [
-      { recomendacion: "Do not increase fishing effort.", avance: "No information on progress." },
-      { recomendacion: "Reduce effort where possible.", avance: "No information on progress." },
+      { recomendacion: "Do not increase fishing effort.", avance: "No information" },
+      { recomendacion: "Reduce effort where possible.", avance: "No information" },
       {
         recomendacion: "Keep close track of the implementation of the Fishery Management Plan for red and rock shrimp on the Contoy fishing grounds, Quintana Roo.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
       {
         recomendacion: "Step up inspection and enforcement in nursery areas and during offshore closures. Update the 2014 Management Plan.",
-        avance: "No information on progress.",
+        avance: "No information",
       },
     ],
   },

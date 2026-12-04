@@ -92,6 +92,26 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits. Protected Natural Area and Fishery Refuge Zone declaration decrees.",
       },
     ],
+    status: {
+      cards: [
+        {
+          especie: "Swimming crabs (Callinectes spp)",
+          zona: "Baja California Sur, Sonora, Sinaloa, Colima, Oaxaca and Chiapas",
+        },
+        {
+          especie: "Swimming crabs (Callinectes spp)",
+          zona: "Baja California, Nayarit, Jalisco and Michoacán",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Spawning closure",
+        "Refuge zones",
+        "Release of egg-bearing females and juveniles",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Under the LGPAS and NOM-039-PESC-2003, do not increase current fishing effort in lagoon systems and fishing areas that are Maximally Sustainably Fished in Baja California Sur, Sonora, Sinaloa, Colima, Oaxaca and Chiapas.",

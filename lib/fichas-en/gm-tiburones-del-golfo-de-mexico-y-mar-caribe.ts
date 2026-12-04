@@ -92,6 +92,25 @@ const ficha: TraduccionEspecie = {
         sustento: "DOF: 14/07/2007.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Blacktip shark (Carcharhinus limbatus)", zona: "Gulf of Mexico and Caribbean Sea" },
+        { especie: "Bull shark (Carcharhinus leucas)", zona: "Gulf of Mexico and Caribbean Sea" },
+        { especie: "Scalloped hammerhead (Sphyrna lewini)", zona: "Gulf of Mexico and Caribbean Sea" },
+        {
+          especie: "Atlantic sharpnose shark (Rhizoprionodon terraenovae)",
+          zona: "Gulf of Mexico and Caribbean Sea",
+        },
+        { especie: "Bonnethead shark (Sphyrna tiburo)", zona: "Gulf of Mexico and Caribbean Sea" },
+        { especie: "Blacknose shark (Carcharhinus acronotus)", zona: "Gulf of Mexico and Caribbean Sea" },
+      ],
+      estrategia: "Fishing effort must not increase, and closed seasons must be observed.",
+      tacticas: [
+        "Fishing effort control",
+        "Seasonal closure differing by state",
+        "Regulation of fishing gear under NOM-029-PESC-2006",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Publish the Fishery Management Plan for sharks and rays of the Gulf of Mexico and Caribbean Sea.",

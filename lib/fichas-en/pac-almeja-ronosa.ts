@@ -10,7 +10,7 @@ const ficha: TraduccionEspecie = {
     generalidades: {
       descripcion: [
         "Roñosa clams have shells ornamented with ribs forming thin concentric ridges. They are moderately compressed, in white, yellow and cream tones. Like other bivalves, they feed mainly on phytoplankton by filtering. Adults measure 4 to 7 centimeters in shell length.",
-        "Distribution varies by species, but in general they are found on the west coast of the Baja California peninsula and in lagoon systems within the Gulf of California. They live on fine sand, silt and mud bottoms, from the intertidal zone to 90 meters deep. In Mexico, roñosa clams are harvested in the northwest: Baja California, Baja California Sur, Sonora and Sinaloa.",
+        "Distribution varies by species, but in general they are found on the west coast of the Baja California Peninsula and in lagoon systems within the Gulf of California. They live on fine sand, silt and mud bottoms, from the intertidal zone to 90 meters deep. In Mexico, roñosa clams are harvested in the northwest: Baja California, Baja California Sur, Sonora and Sinaloa.",
       ],
       embarcaciones:
         "Small fiberglass boats with outboard engines and «hookah» surface-supplied diving gear with a compressor are used. Each boat carries up to three fishers (diver, line tender and boat operator). Clams are harvested by hand using a hook and collected in a mesh bag called a «jaba». Harvesting takes place down to 10 meters deep.",
@@ -64,6 +64,26 @@ const ficha: TraduccionEspecie = {
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        { especie: "Venus clams (Chione spp)", zona: "San Felipe (Baja California)" },
+        { especie: "Venus clams (Chione spp)", zona: "Bahía Magdalena (Baja California Sur)" },
+        { especie: "Venus clams (Chione spp)", zona: "Sinaloa" },
+        {
+          especie: "Venus clams (Chione spp)",
+          zona: "Rest of Baja California, Baja California Sur and Sonora",
+        },
+      ],
+      estrategia: "Harvest rate that keeps the population maximally sustainably fished.",
+      tacticas: [
+        "Catch quota",
+        "Fishing effort control",
+        "Minimum catch size",
+        "Bed rotation",
+        "Spawning closure",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       {
         recomendacion: "Under the LGPAS and the applicable regulations, do not increase the number of boats in lagoon systems and fishing areas that are Maximally Sustainably Fished in Baja California, Baja California Sur and Sinaloa.",

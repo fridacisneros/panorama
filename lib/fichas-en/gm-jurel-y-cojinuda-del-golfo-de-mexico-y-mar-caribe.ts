@@ -116,6 +116,20 @@ const ficha: TraduccionEspecie = {
         sustento: "Commercial fishing permits for marine finfish.",
       },
     ],
+    status: {
+      cards: [
+        { especie: "Jacks (Caranx hippos, Caranx latus)", zona: "Gulf of Mexico and Caribbean Sea" },
+        { especie: "Blue runner (Caranx crysos)", zona: "Gulf of Mexico and Caribbean Sea" },
+      ],
+      estrategia: "Variable harvest rate. Studies on the reproduction, recruitment and biomass of the commercially important jack (Carangidae) populations or stocks in the Gulf of Mexico are needed to determine whether closed seasons, quotas or fishery refuge zones and minimum catch sizes are possible and feasible, and the level of available biomass.",
+      tacticas: [
+        "Fishing effort control",
+        "Minimum catch size",
+        "Spawning closure",
+        "Regulation of fishing gear and methods",
+        "Fishery refuge zone",
+      ],
+    },
     recomendaciones: [
       { recomendacion: "Do not increase fishing effort.", avance: "No information" },
       {

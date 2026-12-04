@@ -5,11 +5,11 @@ const ficha: TraduccionEspecie = {
   nombre: "Wavy turban snail (caracol panocha)",
   zona: "Pacific coast",
   captura: "470 tonnes",
-  descripcion: "Herbivorous snails (Megastraea) of rocky areas on the west coast of the Baja California peninsula, harvested by diving",
+  descripcion: "Herbivorous snails (Megastraea) of rocky areas on the west coast of the Baja California Peninsula, harvested by diving",
   ficha: {
     generalidades: {
       descripcion: [
-        "The wavy turban snail (Megastraea undosa) and the turban snail (Megastraea turbanica) are opportunistic herbivores with high growth and fecundity rates, which makes them an attractive resource. They are typical of temperate seas and range in the northern hemisphere from Point Conception, California, United States, to Bahía Magdalena, Baja California Sur, Mexico. They are harvested on the west coast of the Baja California peninsula, especially from Tijuana, Baja California, to Punta Abreojos, Baja California Sur, including islands near the peninsula. They live in rocky areas and sandy areas next to rocks.",
+        "The wavy turban snail (Megastraea undosa) and the turban snail (Megastraea turbanica) are opportunistic herbivores with high growth and fecundity rates, which makes them an attractive resource. They are typical of temperate seas and range in the northern hemisphere from Point Conception, California, United States, to Bahía Magdalena, Baja California Sur, Mexico. They are harvested on the west coast of the Baja California Peninsula, especially from Tijuana, Baja California, to Punta Abreojos, Baja California Sur, including islands near the peninsula. They live in rocky areas and sandy areas next to rocks.",
       ],
       embarcaciones:
         "The turban snail (Megastraea turbanica) is caught mainly on Isla Natividad, Baja California Sur, where it makes up to 30% of the island's snail catch, while Megastraea undosa supports the fishery in general in the rest of the state. In Baja California the catch is not reported by species, but both are caught throughout the state.",
@@ -33,7 +33,7 @@ const ficha: TraduccionEspecie = {
       ],
     },
     ambiente: [
-      "Differences in size and age of the wavy turban snail along the Baja California peninsula show a latitudinal gradient related to temperature, which affects their food. A higher metabolic rate, probably due to rising temperatures, together with the availability or lower quality of food, can also harm weight growth. The wavy turban snail is highly sensitive to environmental variability and changes in water temperature. Between 2013 and 2015 an oceanographic phenomenon called «The Blob» formed between the Aleutians and the Gulf of Alaska, driven by high atmospheric pressure, strong solar radiation and weak winds over the sea surface, causing extreme positive temperature anomalies; carried south by the California Current, they combined with the 2015-2016 «El Niño» off the Baja California peninsula.",
+      "Differences in size and age of the wavy turban snail along the Baja California Peninsula show a latitudinal gradient related to temperature, which affects their food. A higher metabolic rate, probably due to rising temperatures, together with the availability or lower quality of food, can also harm weight growth. The wavy turban snail is highly sensitive to environmental variability and changes in water temperature. Between 2013 and 2015 an oceanographic phenomenon called «The Blob» formed between the Aleutians and the Gulf of Alaska, driven by high atmospheric pressure, strong solar radiation and weak winds over the sea surface, causing extreme positive temperature anomalies; carried south by the California Current, they combined with the 2015-2016 «El Niño» off the Baja California Peninsula.",
     ],
     normatividad: [
       { instrumento: "1. Official Mexican Standard (NOM)" },
@@ -67,13 +67,25 @@ const ficha: TraduccionEspecie = {
       },
       {
         instrumento: "10. Fishing area",
-        disposicion: "Marine waters under federal jurisdiction on the Pacific coast of the Baja California peninsula, in the areas set out in commercial fishing permits, observing the guidelines of the Management Programs of Protected Natural Areas and the Fishery Refuge Zones published in the DOF.",
+        disposicion: "Marine waters under federal jurisdiction on the Pacific coast of the Baja California Peninsula, in the areas set out in commercial fishing permits, observing the guidelines of the Management Programs of Protected Natural Areas and the Fishery Refuge Zones published in the DOF.",
         sustento: SUSTENTO.permisoAnp,
       },
     ],
+    status: {
+      cards: [
+        { especie: "Wavy turban snail (caracol panocha)", zona: "Baja California Sur" },
+        { especie: "Wavy turban snail (caracol panocha)", zona: "Baja California" },
+      ],
+      estrategia: "Harvest rate through catch quotas by area and bed.",
+      tacticas: [
+        "Fishing effort control",
+        "Spawning closure",
+        "Minimum catch size",
+      ],
+    },
     recomendaciones: [
       {
-        recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase fishing effort anywhere along the Pacific coast of the Baja California peninsula.",
+        recomendacion: "As provided in the LGPAS and the applicable regulations, do not increase fishing effort anywhere along the Pacific coast of the Baja California Peninsula.",
         avance: "No information",
       },
       REC.cuotas,
